@@ -436,3 +436,8 @@ section.intro-home.py-5 {
     font-size: 26px !important;
   }
 }
+
+/* Hero: título grande de todos los slides en azul oscuro (móvil y escritorio). Gana a la regla móvil de arriba. */
+.hero-section.hero-section.hero-section .hero-content .swiper-slide .hero-main-title.hero-main-title {
+  color: #2F5FA8 !important;
+}
