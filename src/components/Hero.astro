@@ -30,14 +30,32 @@
                            y tecnología de vanguardia para posicionar su empresa en los primeros lugares de Google.
                         </p>
                         <div class="hero-cta-group">
-                           <a class="btn border-2 btn-outline-light" href="/contacto">Cotiza tu página web <i class="ti ti-arrow-up-right"></i></a>
+                           <a class="btn border-2 btn-outline-light" href="/contacto">Cotiza tu web <i class="ti ti-arrow-up-right"></i></a>
                            <a class="hero-wa-btn" href="https://api.whatsapp.com/send?phone=56961765268&text=Hola,%20vi%20su%20contacto%20desde%20dise%C3%B1opaginas.cl%20y%20quiero%20cotizar%20una%20p%C3%A1gina%20web" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp" title="WhatsApp +56 9 6176 5268"><i class="ti ti-brand-whatsapp"></i></a>
                         </div>
                      </div>
                   </div>
                </div>
 
-               <!-- Slide 2 -->
+               <!-- Slide 2: diagnóstico web gratis (imagen provisoria: slider-3) -->
+               <div class="swiper-slide">
+                  <div class="row g-5">
+                     <div class="col-12 hero-single-col">
+                        <div class="hero-titles-container">
+                           <h2 class="mb-0 hero-main-title">
+                             ¿Aún no tienes tu sitio web?
+                           </h2>
+                           <h3 class="hero-subtitle">+14 años creando sitios web en Chile</h3>
+                        </div>
+                        <p>
+                           Ahora es el mejor momento para crearlo con ayuda de la IA. Y si ya tienes uno, descubre gratis cómo mejorar tu sitio a uno de calidad y profesional.
+                        </p>
+                        <button type="button" class="btn border-2 btn-outline-light" data-open-psi>Diagnóstico web gratis <i class="ti ti-arrow-up-right"></i></button>
+                     </div>
+                  </div>
+               </div>
+
+               <!-- Slide 3 -->
                <div class="swiper-slide">
                   <div class="row g-5">
                      <div class="col-12 hero-single-col">
@@ -53,25 +71,6 @@
                            confianza inmediata y conversiones reales</strong>.
                         </p>
                         <a class="btn border-2 btn-outline-light" href="/portafolio">Ver Portafolio <i class="ti ti-arrow-up-right"></i></a>
-                     </div>
-                  </div>
-               </div>
-
-               <!-- Slide 3 -->
-               <div class="swiper-slide">
-                  <div class="row g-5">
-                     <div class="col-12 hero-single-col">
-                        <div class="hero-titles-container">
-                           <h2 class="mb-0 hero-main-title">
-                              Su sitio web 2026 con IA
-                           </h2>
-                           <h3 class="hero-subtitle">Diseño Web con Inteligencia Artificial</h3>
-                        </div>
-                        <p>
-                           La IA nos ayuda a asegurar que tu sitio sea altamente funcional y fácil de navegar para tus usuarios. Si no tienes tiempo de describir al 100% tus servicios te ayudamos con las nuevas tecnologías de la IA
-                           a crear texto profesionales y acordes a tu marca.
-                        </p>
-                        <a class="btn border-2 btn-outline-light" href="/contacto">Solicitar Presupuesto <i class="ti ti-arrow-up-right"></i></a>
                      </div>
                   </div>
                </div>
@@ -113,6 +112,30 @@
    </div>
 
 </section>
+
+<!-- Diagnóstico web gratis: analiza con Google PageSpeed y envía el PDF por correo (no se muestra en pantalla) -->
+<div class="psi-modal" id="psi-modal" role="dialog" aria-modal="true" aria-labelledby="psi-title" hidden>
+   <div class="psi-box">
+      <button type="button" class="psi-close" data-psi-close aria-label="Cerrar">&times;</button>
+      <div id="psi-step-form">
+         <h2 id="psi-title">Diagnóstico web gratis</h2>
+         <p class="psi-lead">Revisamos tu sitio con Google: velocidad, accesibilidad, buenas prácticas, SEO, certificado de seguridad, título y descripción en Google, y cómo se ve en celular. Te enviamos el informe en PDF a tu correo.</p>
+         <form id="psi-form" class="psi-form" novalidate>
+            <input type="text" id="psi-url" inputmode="url" placeholder="Tu sitio web: tuempresa.cl" autocomplete="url" aria-label="Dirección de tu sitio web" required />
+            <input type="email" id="psi-email" placeholder="Tu correo (aquí llega el informe)" autocomplete="email" aria-label="Tu correo electrónico" required />
+            <input type="text" name="empresa_web" id="psi-hp" class="psi-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <button type="submit" id="psi-submit">Enviarme el diagnóstico</button>
+         </form>
+         <p class="psi-note">Usamos tu correo solo para enviarte el informe.</p>
+         <p class="psi-status" id="psi-status" role="status" aria-live="polite"></p>
+      </div>
+      <div id="psi-step-done" hidden>
+         <h2>¡Listo!</h2>
+         <p class="psi-lead" id="psi-done-msg">Te lo enviamos a tu correo.</p>
+         <button type="button" class="psi-ok" data-psi-close>Cerrar</button>
+      </div>
+   </div>
+</div>
 
 <style>
 /* Hero Slider */
@@ -588,6 +611,22 @@
     transform: none;
   }
 }
+/* Diagnóstico PageSpeed (modal) */
+.psi-modal { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(1, 28, 66, .65); backdrop-filter: blur(3px); }
+.psi-modal[hidden] { display: none; }
+.psi-box { position: relative; width: 100%; max-width: 560px; max-height: 92vh; overflow-y: auto; background: #fff; color: #1E2536; border-radius: 16px; padding: 32px 28px 26px; box-shadow: 0 30px 70px -20px rgba(0,0,0,.5); text-align: center; }
+.psi-box h2 { font-family: 'Sora', system-ui, sans-serif; font-size: 1.6rem; color: #2F5FA8; margin-bottom: .5rem; }
+.psi-lead { color: #5b6478; font-size: .98rem; margin-bottom: 1.25rem; line-height: 1.55; }
+.psi-close { position: absolute; top: 8px; right: 12px; background: none; border: 0; font-size: 30px; line-height: 1; color: #5b6478; cursor: pointer; }
+.psi-form { display: flex; flex-direction: column; gap: 10px; }
+.psi-form input[type="text"], .psi-form input[type="email"] { width: 100%; padding: 13px 14px; border: 1px solid #cfd6e4; border-radius: 8px; font-size: 16px; }
+.psi-hp { position: absolute !important; left: -9999px !important; width: 1px !important; height: 1px !important; opacity: 0; }
+.psi-form button { padding: 14px 22px; border: 0; border-radius: 8px; background: #2F5FA8; color: #fff; font-weight: 600; cursor: pointer; }
+.psi-form button:disabled { opacity: .6; cursor: wait; }
+.psi-note { margin: .7rem 0 0; font-size: .8rem; color: #8a93a6; }
+.psi-status { min-height: 1.4em; margin: .6rem 0 0; font-size: .92rem; color: #5b6478; }
+.psi-status.is-error { color: #c0392b; }
+.psi-ok { margin-top: .5rem; padding: 13px 30px; border: 0; border-radius: 8px; background: #2F5FA8; color: #fff; font-weight: 600; cursor: pointer; }
 </style>
 
 <script>
@@ -603,18 +642,18 @@ document.addEventListener('DOMContentLoaded', function() {
   const isDesktop = window.matchMedia('(min-width: 992px)');
   const mobileImages = [
     '/assets/img/heroes/slider-movil-1.webp',
-    '/assets/img/heroes/slider-movil-2.webp',
     '/assets/img/heroes/slider-movil-3.webp',
+    '/assets/img/heroes/slider-movil-2.webp',
     '/assets/img/heroes/slider-movil-1.webp'
   ];
   const desktopImages = [
     '/assets/img/heroes/slider-desktop-1.webp',
-    '/assets/img/heroes/slider-desktop-2.webp',
     '/assets/img/heroes/slider-desktop-3.webp',
+    '/assets/img/heroes/slider-desktop-2.webp',
     '/assets/img/heroes/slider-desktop-1.webp'
   ];
-  // Slides con fondo CLARO en desktop (texto oscuro): 0=slide1, 1=slide2, 3=slide4
-  const lightSlidesDesktop = [0, 1, 3];
+  // Slides con fondo CLARO en desktop (texto oscuro): slides 1, 3 y 5 (el 2 y el 4 usan slider-3, oscuro)
+  const lightSlidesDesktop = [0, 1, 2, 3];
   const mobileBgImages = isDesktop.matches ? desktopImages : mobileImages;
 
   // Clear any existing bullets first
@@ -715,7 +754,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
   function startSlider() {
     if (slideInterval) clearInterval(slideInterval);
-    slideInterval = setInterval(nextSlide, 5000);
+    slideInterval = setInterval(nextSlide, 6000);
   }
 
   // Marcar el slider como inicializado y mostrar el primer slide de inmediato
@@ -730,4 +769,225 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   }
 });
+
+// === Diagnóstico web gratis: PageSpeed + PDF + envío por correo (Resend vía PHP) ===
+(function () {
+  const modal = document.getElementById('psi-modal');
+  if (!modal) return;
+  const form = document.getElementById('psi-form');
+  const input = document.getElementById('psi-url');
+  const emailInput = document.getElementById('psi-email');
+  const honeypot = document.getElementById('psi-hp');
+  const submit = document.getElementById('psi-submit');
+  const statusEl = document.getElementById('psi-status');
+  const stepForm = document.getElementById('psi-step-form');
+  const stepDone = document.getElementById('psi-step-done');
+  const doneMsg = document.getElementById('psi-done-msg');
+  const KEY = import.meta.env.PUBLIC_PSI_KEY;
+  const ENDPOINT = '/enviar-diagnostico.php';
+  let openedAt = Date.now();
+
+  const open = () => {
+    openedAt = Date.now();
+    stepForm.hidden = false; stepDone.hidden = true;
+    modal.hidden = false; document.body.style.overflow = 'hidden';
+    setTimeout(() => input.focus(), 50);
+  };
+  const close = () => { modal.hidden = true; document.body.style.overflow = ''; };
+  document.querySelectorAll('[data-open-psi]').forEach(b => b.addEventListener('click', open));
+  modal.querySelectorAll('[data-psi-close]').forEach(b => b.addEventListener('click', close));
+  modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.hidden) close(); });
+
+  const setStatus = (msg, err) => { statusEl.textContent = msg; statusEl.classList.toggle('is-error', !!err); };
+
+  // Llama a PageSpeed (móvil). Lanza Error si Google no puede cargar el sitio.
+  async function runPsi(url) {
+    const api = new URL('https://www.googleapis.com/pagespeedonline/v5/runPagespeed');
+    api.searchParams.set('url', url);
+    api.searchParams.set('strategy', 'mobile');
+    api.searchParams.set('locale', 'es');
+    ['performance', 'accessibility', 'best-practices', 'seo'].forEach(c => api.searchParams.append('category', c));
+    if (KEY) api.searchParams.set('key', KEY);
+    const res = await fetch(api);
+    const data = await res.json();
+    if (!res.ok) throw new Error(data?.error?.message || 'Error ' + res.status);
+    return data;
+  }
+
+  // Convierte el resultado de Lighthouse en un informe simple (sin mostrarlo en pantalla)
+  function buildReport(data, url, httpsFallback) {
+    const lr = data.lighthouseResult, cats = lr.categories, a = lr.audits;
+    const pass = (id) => a[id] && a[id].score !== null && a[id].score !== undefined ? a[id].score >= 0.9 : null;
+    const score = (k) => Math.round((cats[k]?.score ?? 0) * 100);
+    const isHttps = !httpsFallback && /^https:/i.test(lr.finalUrl || url) && pass('is-on-https') !== false;
+    const viewport = pass('viewport'), font = pass('font-size'), taps = pass('tap-targets');
+    const mobileOk = viewport !== false && font !== false && taps !== false;
+    const mobileDetail = !mobileOk
+      ? [viewport === false ? 'falta la configuración para pantallas pequeñas' : null, font === false ? 'hay textos demasiado pequeños' : null, taps === false ? 'botones y enlaces muy juntos o chicos' : null].filter(Boolean).join('; ')
+      : '';
+    return {
+      url: lr.finalUrl || url,
+      date: new Date().toLocaleDateString('es-CL', { day: 'numeric', month: 'long', year: 'numeric' }),
+      scores: [['Rendimiento', score('performance')], ['Accesibilidad', score('accessibility')], ['Buenas prácticas', score('best-practices')], ['SEO', score('seo')]],
+      checks: [
+        ['Certificado de seguridad (https)', isHttps, isHttps ? 'Tu sitio carga de forma segura.' : 'Tu sitio no tiene certificado de seguridad activo: el navegador muestra "No seguro" y Google lo penaliza.'],
+        ['Título para Google (meta title)', pass('document-title') !== false, pass('document-title') !== false ? 'La página tiene título.' : 'Falta el título de la página: es lo primero que se ve en los resultados de Google.'],
+        ['Descripción para Google (meta description)', pass('meta-description') !== false, pass('meta-description') !== false ? 'La página tiene descripción.' : 'Falta la descripción: Google mostrará un texto cualquiera bajo tu título.'],
+        ['Se ve bien en celular', mobileOk, mobileOk ? 'El sitio está preparado para pantallas pequeñas.' : 'Problemas en celular: ' + mobileDetail + '.'],
+      ],
+      metrics: [['first-contentful-paint', 'Primer contenido visible'], ['largest-contentful-paint', 'Carga del contenido principal (LCP)'], ['total-blocking-time', 'Tiempo de bloqueo'], ['cumulative-layout-shift', 'Estabilidad visual (CLS)'], ['speed-index', 'Índice de velocidad']]
+        .map(([k, label]) => [label, a[k]?.displayValue ?? '-']),
+      screenshot: a['final-screenshot']?.details?.data || null,
+    };
+  }
+
+  const loadImage = (src) => new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => resolve(null);
+    img.src = src;
+  });
+
+  // Genera el PDF con la marca diseñopaginas.cl y lo devuelve como Blob
+  async function buildPdf(r) {
+    const { jsPDF } = await import('jspdf');
+    const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+    const W = 210, M = 16;
+    const blue = [47, 95, 168], dark = [30, 37, 54], grey = [91, 100, 120];
+    const colorFor = (n) => (n >= 90 ? [12, 160, 90] : n >= 50 ? [230, 140, 0] : [220, 60, 50]);
+
+    // Encabezado con logo
+    const logo = await loadImage('/assets/img/logo-disenopaginas.png');
+    if (logo) {
+      const c = document.createElement('canvas'); c.width = logo.naturalWidth; c.height = logo.naturalHeight;
+      c.getContext('2d').drawImage(logo, 0, 0);
+      doc.addImage(c.toDataURL('image/png'), 'PNG', M, 12, 40, 14.4);
+    } else {
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(16); doc.setTextColor(...blue); doc.text('diseñopaginas.cl', M, 20);
+    }
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(...grey);
+    doc.text(r.date, W - M, 16, { align: 'right' });
+    doc.text('Informe de diagnóstico web', W - M, 21, { align: 'right' });
+    doc.setDrawColor(...blue); doc.setLineWidth(0.8); doc.line(M, 30, W - M, 30);
+
+    let y = 42;
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(20); doc.setTextColor(...dark);
+    doc.text('Diagnóstico web gratis', M, y); y += 8;
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(11); doc.setTextColor(...blue);
+    doc.text(doc.splitTextToSize(r.url, W - 2 * M), M, y); y += 8;
+
+    // Puntajes
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(12); doc.setTextColor(...dark);
+    doc.text('Resultados de Google PageSpeed (versión celular)', M, y); y += 6;
+    const bw = (W - 2 * M - 9) / 4;
+    r.scores.forEach(([label, n], i) => {
+      const x = M + i * (bw + 3);
+      doc.setFillColor(...colorFor(n)); doc.roundedRect(x, y, bw, 22, 2, 2, 'F');
+      doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(20);
+      doc.text(String(n), x + bw / 2, y + 11, { align: 'center' });
+      doc.setFontSize(8); doc.setFont('helvetica', 'normal');
+      doc.text(label, x + bw / 2, y + 18, { align: 'center' });
+    });
+    y += 30;
+
+    // Revisión rápida
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(12); doc.setTextColor(...dark);
+    doc.text('Revisión rápida', M, y); y += 6;
+    r.checks.forEach(([label, ok, detail]) => {
+      const lines = doc.splitTextToSize(detail, W - 2 * M - 30);
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(10); doc.setTextColor(...dark);
+      doc.text(label, M, y);
+      doc.setTextColor(...(ok ? [12, 160, 90] : [220, 60, 50]));
+      doc.text(ok ? 'CORRECTO' : 'A MEJORAR', W - M, y, { align: 'right' });
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(...grey);
+      doc.text(lines, M, y + 5);
+      y += 5 + lines.length * 4.2 + 3;
+      doc.setDrawColor(227, 231, 239); doc.setLineWidth(0.2); doc.line(M, y - 2, W - M, y - 2);
+    });
+    y += 3;
+
+    // Métricas
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(12); doc.setTextColor(...dark);
+    doc.text('Velocidad de carga', M, y); y += 6;
+    doc.setFontSize(10);
+    r.metrics.forEach(([label, val]) => {
+      doc.setFont('helvetica', 'normal'); doc.setTextColor(...grey); doc.text(label, M, y);
+      doc.setFont('helvetica', 'bold'); doc.setTextColor(...dark); doc.text(String(val), W - M, y, { align: 'right' });
+      y += 6;
+    });
+
+    // Captura en celular (si hay espacio, si no, en página nueva)
+    if (r.screenshot) {
+      const img = await loadImage(r.screenshot);
+      if (img) {
+        const h = 62, w = h * (img.naturalWidth / img.naturalHeight);
+        if (y + h + 40 > 297) { doc.addPage(); y = 20; } else { y += 4; }
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(12); doc.setTextColor(...dark);
+        doc.text('Así se ve tu sitio en un celular', M, y); y += 4;
+        doc.addImage(r.screenshot, 'JPEG', M, y, w, h); y += h;
+      }
+    }
+
+    // Pie con la marca en la última página
+    const pages = doc.getNumberOfPages();
+    for (let p = 1; p <= pages; p++) {
+      doc.setPage(p);
+      doc.setFillColor(...blue); doc.rect(0, 280, W, 17, 'F');
+      doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(10);
+      doc.text('diseñopaginas.cl', M, 288);
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(9);
+      doc.text('+14 años creando sitios web en Chile  ·  WhatsApp +56 9 6176 5268', W - M, 288, { align: 'right' });
+    }
+    return doc.output('blob');
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    let url = input.value.trim();
+    const email = emailInput.value.trim();
+    if (!url) { setStatus('Escribe la dirección de tu sitio web.', true); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { setStatus('Escribe un correo válido para enviarte el informe.', true); return; }
+    const hadScheme = /^https?:\/\//i.test(url);
+    if (!hadScheme) url = 'https://' + url;
+    try { new URL(url); } catch { setStatus('Esa dirección no parece válida.', true); return; }
+
+    submit.disabled = true;
+    try {
+      setStatus('Analizando tu sitio… puede tardar hasta 30 segundos.');
+      let data, httpsFallback = false;
+      try {
+        data = await runPsi(url);
+      } catch (err) {
+        // Sin esquema escrito: si https falla, probamos http para detectar que no tiene certificado
+        if (hadScheme) throw err;
+        data = await runPsi(url.replace(/^https:/, 'http:'));
+        httpsFallback = true;
+      }
+      setStatus('Preparando tu informe en PDF…');
+      const report = buildReport(data, url, httpsFallback);
+      const pdf = await buildPdf(report);
+
+      setStatus('Enviando el informe a tu correo…');
+      const fd = new FormData();
+      fd.append('url', report.url);
+      fd.append('email', email);
+      fd.append('empresa_web', honeypot.value);
+      fd.append('t', String(openedAt));
+      fd.append('pdf', pdf, 'diagnostico.pdf');
+      const res = await fetch(ENDPOINT, { method: 'POST', body: fd });
+      let out = null;
+      try { out = await res.json(); } catch { /* respuesta no JSON */ }
+      if (!res.ok || !out?.success) throw new Error(out?.error || 'No pudimos enviar el correo.');
+
+      doneMsg.textContent = 'Te lo enviamos a ' + email + '. Si no lo ves en unos minutos, revisa tu carpeta de spam.';
+      stepForm.hidden = true; stepDone.hidden = false;
+      setStatus('');
+    } catch (err) {
+      setStatus('No pudimos completar el diagnóstico: ' + (err.message || 'error') + ' Revisa los datos e inténtalo de nuevo.', true);
+    } finally {
+      submit.disabled = false;
+    }
+  });
+})();
 </script>

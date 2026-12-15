@@ -1,0 +1,9 @@
+<?php
+/**
+ * Clave de Resend para enviar-diagnostico.php.
+ *
+ * Copia este archivo como "resend-key.php" (sin ".example") en la misma
+ * carpeta, pega tu clave y súbelo por FTP a la raíz del hosting.
+ * NUNCA se sube a git (está en .gitignore), igual que gemini-key.php.
+ */
+define('RESEND_API_KEY', 're_xxxxxxxxxxxxxxxxxxxxxxxx');
