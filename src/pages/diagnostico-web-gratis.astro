@@ -3,6 +3,8 @@ import Layout from '../layouts/Layout.astro';
 import DiagnosticoForm from '../components/DiagnosticoForm.astro';
 
 const URL_PAGINA = 'https://diseñopaginas.cl/diagnostico-web-gratis';
+const URL_CANONICAL = URL_PAGINA + '/'; // build.format 'directory': la URL final lleva barra
+const OG_IMG = 'https://diseñopaginas.cl/assets/img/og-diagnostico-web-gratis.jpg';
 const WA = 'https://api.whatsapp.com/send?phone=56961765268&text=' + encodeURIComponent('Hola, hice el diagnóstico web gratis en diseñopaginas.cl y quiero que me ayuden a mejorar mi sitio.');
 
 // Iconos en SVG propio (no dependen de la fuente de iconos del sitio)
@@ -45,27 +47,51 @@ const faqLd = {
   '@type': 'FAQPage',
   mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
 };
+const pasosLd = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: 'Cómo hacer un diagnóstico web gratis',
+  description: 'Pide el análisis de velocidad y la auditoría web gratis de tu sitio y recibe el informe en PDF por correo.',
+  totalTime: 'PT1M',
+  step: pasos.map((p, i) => ({ '@type': 'HowToStep', position: i + 1, name: p.t, text: p.d, url: URL_CANONICAL + '#diagnostico' })),
+};
+const webPageLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': URL_CANONICAL,
+  url: URL_CANONICAL,
+  name: 'Diagnóstico web gratis: auditoría y análisis de velocidad web',
+  inLanguage: 'es-CL',
+  isPartOf: { '@type': 'WebSite', name: 'DiseñoPaginas.cl', url: 'https://diseñopaginas.cl/' },
+  primaryImageOfPage: { '@type': 'ImageObject', url: OG_IMG, width: 1200, height: 630 },
+  about: 'Diagnóstico web gratis',
+};
 const serviceLd = {
   '@context': 'https://schema.org',
   '@type': 'Service',
   name: 'Diagnóstico web gratis',
-  serviceType: 'Auditoría web',
+  serviceType: 'Auditoría web y análisis de velocidad web',
+  alternateName: ['Auditoría web gratis', 'Análisis de velocidad web'],
   description: 'Revisión gratuita de una página web: velocidad en celular, certificado https, título y descripción para Google, adaptación a celular e imágenes. Informe en PDF por correo.',
   areaServed: { '@type': 'Country', name: 'Chile' },
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'CLP' },
-  url: URL_PAGINA,
+  url: URL_CANONICAL,
   provider: { '@type': 'Organization', name: 'DiseñoPaginas.cl', url: 'https://diseñopaginas.cl/', telephone: '+56961765268' },
 };
 ---
 
 <Layout
-  title="Diagnóstico web gratis: revisa tu página web en minutos | diseñopaginas.cl"
-  description="Diagnóstico web gratis: revisamos la velocidad en celular, el https, tu título y descripción en Google. Informe en PDF a tu correo. Auditoría web en Chile."
-  keywords="diagnóstico web gratis, revisar mi página web, por qué mi web es lenta, auditoría web gratis Chile, analizar página web, velocidad de mi página web, revisar sitio web gratis"
-  breadcrumbs={[{ name: 'Diagnóstico web gratis', url: URL_PAGINA }]}
+  title="Diagnóstico web gratis | Auditoría y velocidad de tu web"
+  description="Diagnóstico web gratis: auditoría web y análisis de velocidad de tu página en celular, https y Google. Recibe el informe en PDF por correo, sin costo."
+  keywords="diagnóstico web gratis, auditoría web gratis, análisis de velocidad web, revisar mi página web, por qué mi web es lenta, auditoría web gratis Chile, analizar página web, velocidad de mi página web, revisar sitio web gratis"
+  canonical={URL_CANONICAL}
+  ogImage={OG_IMG}
+  breadcrumbs={[{ name: 'Diagnóstico web gratis', url: URL_CANONICAL }]}
 >
   <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
   <script type="application/ld+json" set:html={JSON.stringify(serviceLd)} />
+  <script type="application/ld+json" set:html={JSON.stringify(pasosLd)} />
+  <script type="application/ld+json" set:html={JSON.stringify(webPageLd)} />
 
   <div class="dg">
     <!-- HERO -->
@@ -74,9 +100,9 @@ const serviceLd = {
       <span class="dg-blob dg-blob--2" aria-hidden="true"></span>
       <div class="dg-wrap dg-hero__grid">
         <div class="dg-hero__txt">
-          <span class="dg-eyebrow"><i></i> Auditoría web gratis · Chile</span>
+          <span class="dg-eyebrow"><i></i> Auditoría web gratis · Análisis de velocidad web</span>
           <h1>Diagnóstico web <em>gratis</em></h1>
-          <p class="dg-lead">Revisa tu página web en minutos y descubre por qué es lenta o por qué Google no te muestra. Te enviamos el informe en PDF a tu correo, explicado sin tecnicismos.</p>
+          <p class="dg-lead">Haz una <strong>auditoría web gratis</strong> y un <strong>análisis de velocidad web</strong> en minutos: descubre por qué tu página es lenta o por qué Google no te muestra. Te enviamos el informe en PDF a tu correo, explicado sin tecnicismos.</p>
           <ul class="dg-chips">
             <li>Sin costo ni compromiso</li>
             <li>Con Google PageSpeed</li>
@@ -109,8 +135,8 @@ const serviceLd = {
       <div class="dg-wrap">
         <header class="dg-head rv">
           <span class="dg-kicker">Qué revisamos</span>
-          <h2>Lo que hace que tu web venda o se pierda</h2>
-          <p>Cinco puntos que Google y tus visitas miran antes de decidir si tu sitio vale la pena.</p>
+          <h2>Qué revisa tu diagnóstico web gratis</h2>
+          <p>Cinco puntos que Google y tus visitas miran antes de decidir si tu sitio vale la pena. Si necesitas partir de cero, mira nuestro <a href="/servicios/diseno-web-chile">diseño de páginas web en Chile</a>.</p>
         </header>
         <div class="dg-grid">
           {revisamos.map((r, i) => (
@@ -129,7 +155,7 @@ const serviceLd = {
       <div class="dg-wrap">
         <header class="dg-head rv">
           <span class="dg-kicker">Cómo funciona</span>
-          <h2>Tu diagnóstico en 3 pasos</h2>
+          <h2>Cómo funciona la auditoría web gratis, en 3 pasos</h2>
         </header>
         <ol class="dg-steps">
           {pasos.map((p, i) => (
@@ -149,7 +175,7 @@ const serviceLd = {
       <div class="dg-wrap dg-example">
         <div class="dg-example__txt rv">
           <span class="dg-kicker">Ejemplo del informe</span>
-          <h2>Un PDF claro, para entender qué arreglar primero</h2>
+          <h2>Ejemplo del informe de análisis de velocidad web</h2>
           <ul class="dg-list">
             <li><b>Una nota de 0 a 100</b> con el detalle de dónde sale, punto por punto.</li>
             <li><b>Los 3 hallazgos más importantes</b>, en palabras simples.</li>
@@ -176,7 +202,7 @@ const serviceLd = {
           </div>
           <div class="dg-paper" aria-hidden="true">
             <div class="dg-paper__top">
-              <img src="/assets/img/logo-disenopaginas.png" alt="" width="86" height="31" loading="lazy" />
+              <img src="/assets/img/logo-disenopaginas.png" alt="Logo de DiseñoPaginas.cl en el informe de diagnóstico web" width="86" height="31" loading="lazy" />
               <span>Informe para ejemplo.cl<br /><small>15 de diciembre de 2026</small></span>
             </div>
             <div class="dg-paper__title">Diagnóstico del sitio ejemplo.cl</div>
@@ -209,7 +235,7 @@ const serviceLd = {
       <div class="dg-wrap dg-wrap--narrow">
         <header class="dg-head rv">
           <span class="dg-kicker">Preguntas frecuentes</span>
-          <h2>Todo lo que quieres saber antes de revisar tu web</h2>
+          <h2>Preguntas frecuentes sobre el diagnóstico web gratis</h2>
         </header>
         <div class="dg-faq">
           {faq.map((f) => (
@@ -227,7 +253,7 @@ const serviceLd = {
       <div class="dg-wrap">
         <div class="dg-final__box rv">
           <h2>¿Quieres que te ayude a mejorarlo?</h2>
-          <p>Si el informe te muestra cosas por arreglar, escríbenos y vemos juntos cómo dejar tu sitio rápido, seguro y visible en Google. Más de 14 años creando sitios web en Chile.</p>
+          <p>Si el informe te muestra cosas por arreglar, escríbenos y vemos juntos cómo dejar tu sitio rápido, seguro y visible en Google. Más de 14 años creando sitios web en Chile: <a href="/servicios/paginas-rapida-astro">páginas rápidas con Astro</a>, <a href="/servicios/posicionamiento-web-seo">posicionamiento SEO</a> y <a href="/servicios/mantenimiento-web">mantenimiento web</a>. Mira también nuestras <a href="/tarifas">tarifas</a> y el <a href="/portafolio">portafolio</a>.</p>
           <div class="dg-final__btns">
             <a class="dg-btn dg-btn--wa" href={WA} target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={ico.whatsapp}></svg>
@@ -425,6 +451,10 @@ const serviceLd = {
   .dg-final { padding: 0 0 104px; }
   .dg-final__box { position: relative; overflow: hidden; text-align: center; color: #fff; padding: 4.2rem 2rem; border-radius: 32px; background: radial-gradient(90% 120% at 100% 0%, #3A4DD8 0%, transparent 60%), radial-gradient(80% 110% at 0% 100%, #0E9FB8 0%, transparent 55%), var(--ink); }
   .dg-final__box h2 { font-size: clamp(1.8rem, 4.2vw, 2.8rem); font-weight: 800; line-height: 1.12; color: #fff; }
+  .dg-final__box p a { color: #fff; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255,255,255,.45); }
+  .dg-final__box p a:hover { text-decoration-color: #fff; }
+  .dg-head p a { color: var(--brand); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .dg-lead strong { color: #fff; font-weight: 700; }
   .dg-final__box p { max-width: 38rem; margin: 1.1rem auto 0; color: #D0D9F7; font-size: 1.08rem; line-height: 1.65; }
   .dg-final__btns { display: flex; flex-wrap: wrap; gap: .9rem; justify-content: center; margin-top: 2.1rem; }
   .dg-btn--wa { background: #25D366; color: #06220F !important; box-shadow: 0 16px 32px -14px rgba(37,211,102,.7); }
