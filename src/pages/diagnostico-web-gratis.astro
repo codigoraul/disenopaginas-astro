@@ -1,0 +1,531 @@
+---
+import Layout from '../layouts/Layout.astro';
+import DiagnosticoForm from '../components/DiagnosticoForm.astro';
+
+const URL_PAGINA = 'https://diseñopaginas.cl/diagnostico-web-gratis';
+const WA = 'https://api.whatsapp.com/send?phone=56961765268&text=' + encodeURIComponent('Hola, hice el diagnóstico web gratis en diseñopaginas.cl y quiero que me ayuden a mejorar mi sitio.');
+
+// Iconos en SVG propio (no dependen de la fuente de iconos del sitio)
+const ico = {
+  rayo: '<path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/>',
+  candado: '<rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+  lupa: '<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>',
+  celular: '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+  imagen: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.7"/><path d="m4 18 5-5 4 4 3-3 4 4"/>',
+  whatsapp: '<path d="M3.5 20.5 5 16A8.5 8.5 0 1 1 8 19l-4.5 1.5Z"/><path d="M9 9.5c.3 2.4 2.8 4.9 5.5 5.5l1.2-1.3-2.2-1-.9.8c-.8-.4-1.7-1.3-2.1-2.1l.8-.9-1-2.2L9 9.5Z"/>',
+  flecha: '<path d="M5 12h14m-6-6 6 6-6 6"/>',
+};
+
+const revisamos = [
+  { ico: 'rayo', color: 'amber', t: 'Velocidad en celular', d: 'Medimos cuánto tarda en aparecer tu contenido en un teléfono. Si tu web es lenta, tus visitas se van antes de verla.' },
+  { ico: 'candado', color: 'mint', t: 'Seguridad (https)', d: 'Revisamos si tu sitio tiene certificado de seguridad. Sin el candado, el navegador avisa «No seguro» y Google lo penaliza.' },
+  { ico: 'lupa', color: 'brand', t: 'Cómo te ve Google', d: 'Comprobamos que tengas título y descripción para los resultados de búsqueda y que Google pueda leer tu página.' },
+  { ico: 'celular', color: 'cyan', t: 'Se adapta al celular', d: 'Verificamos que el sitio se vea ordenado en pantallas chicas, con letra legible y botones fáciles de tocar.' },
+  { ico: 'imagen', color: 'rose', t: 'Imágenes', d: 'Detectamos imágenes demasiado pesadas o sin descripción, una de las causas más comunes de webs lentas.' },
+];
+
+const pasos = [
+  { n: '01', t: 'Ingresas tu web', d: 'Escribes la dirección de tu sitio y el correo donde quieres recibir el informe. Toma menos de un minuto.' },
+  { n: '02', t: 'Analizamos con Google PageSpeed', d: 'Usamos la herramienta de Google para medir tu sitio como lo vería un visitante desde un celular.' },
+  { n: '03', t: 'Te llega el informe PDF', d: 'Recibes en tu correo un PDF con tu nota, lo que está bien y los arreglos concretos, explicado sin tecnicismos.' },
+];
+
+const faq = [
+  { q: '¿El diagnóstico web es realmente gratis?', a: 'Sí. Revisar tu sitio y enviarte el informe en PDF no tiene costo ni compromiso. Si después quieres que te ayudemos a aplicar las mejoras, te cotizamos aparte.' },
+  { q: '¿Qué revisa el diagnóstico?', a: 'La velocidad de carga en celular, el certificado de seguridad (https), el título y la descripción que ve Google, si tu página se adapta al celular y el estado de tus imágenes. También incluye accesibilidad y buenas prácticas básicas.' },
+  { q: '¿Por qué mi web es lenta?', a: 'Las causas más comunes son imágenes demasiado pesadas, demasiado código que se carga sin necesitarlo, plugins de más y un hosting lento. El informe te muestra cuáles de estos problemas tiene tu sitio y en qué orden conviene arreglarlos.' },
+  { q: '¿Cuánto demora en llegar el informe?', a: 'El análisis toma hasta 30 segundos y el informe se envía al correo que ingresaste. Si no lo ves en unos minutos, revisa tu carpeta de spam.' },
+  { q: '¿Qué hacen con mi correo?', a: 'Lo usamos solo para enviarte el informe. No te suscribimos a ningún boletín.' },
+  { q: '¿Sirve para cualquier tipo de sitio web?', a: 'Sí, funciona con cualquier página pública, hecha en WordPress, Wix, Shopify, a medida o en otra plataforma. Si tu sitio pide contraseña o no está publicado, Google no puede analizarlo.' },
+  { q: '¿Es lo mismo que una auditoría web completa?', a: 'No. Es una revisión técnica orientativa de lo que se ve desde fuera, basada en Google PageSpeed. Sirve para saber en qué estado está tu sitio y por dónde empezar; una auditoría completa revisa además contenido, posicionamiento y conversión.' },
+];
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+const serviceLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Diagnóstico web gratis',
+  serviceType: 'Auditoría web',
+  description: 'Revisión gratuita de una página web: velocidad en celular, certificado https, título y descripción para Google, adaptación a celular e imágenes. Informe en PDF por correo.',
+  areaServed: { '@type': 'Country', name: 'Chile' },
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'CLP' },
+  url: URL_PAGINA,
+  provider: { '@type': 'Organization', name: 'DiseñoPaginas.cl', url: 'https://diseñopaginas.cl/', telephone: '+56961765268' },
+};
+---
+
+<Layout
+  title="Diagnóstico web gratis: revisa tu página web en minutos | diseñopaginas.cl"
+  description="Diagnóstico web gratis: revisamos la velocidad en celular, el https, tu título y descripción en Google. Informe en PDF a tu correo. Auditoría web en Chile."
+  keywords="diagnóstico web gratis, revisar mi página web, por qué mi web es lenta, auditoría web gratis Chile, analizar página web, velocidad de mi página web, revisar sitio web gratis"
+  breadcrumbs={[{ name: 'Diagnóstico web gratis', url: URL_PAGINA }]}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+  <script type="application/ld+json" set:html={JSON.stringify(serviceLd)} />
+
+  <div class="dg">
+    <!-- HERO -->
+    <section class="dg-hero">
+      <span class="dg-blob dg-blob--1" aria-hidden="true"></span>
+      <span class="dg-blob dg-blob--2" aria-hidden="true"></span>
+      <div class="dg-wrap dg-hero__grid">
+        <div class="dg-hero__txt">
+          <span class="dg-eyebrow"><i></i> Auditoría web gratis · Chile</span>
+          <h1>Diagnóstico web <em>gratis</em></h1>
+          <p class="dg-lead">Revisa tu página web en minutos y descubre por qué es lenta o por qué Google no te muestra. Te enviamos el informe en PDF a tu correo, explicado sin tecnicismos.</p>
+          <ul class="dg-chips">
+            <li>Sin costo ni compromiso</li>
+            <li>Con Google PageSpeed</li>
+            <li>Informe PDF en tu correo</li>
+          </ul>
+        </div>
+        <div class="dg-card dg-card--form" id="diagnostico">
+          <DiagnosticoForm>
+            <h2 class="dg-card__t">Pide tu informe gratis</h2>
+            <p class="dg-card__s">Escribe tu sitio y tu correo. El análisis toma unos 30 segundos.</p>
+          </DiagnosticoForm>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTADORES -->
+    <section class="dg-stats-sec" aria-label="Datos del diagnóstico">
+      <div class="dg-wrap">
+        <ul class="dg-stats">
+          <li class="rv"><b><span data-count="14">14</span></b><span>puntos revisados en tu sitio</span></li>
+          <li class="rv" style="--d:80ms"><b><span data-count="30" data-suffix=" s">30 s</span></b><span>de análisis, aprox.</span></li>
+          <li class="rv" style="--d:160ms"><b><span data-count="0" data-prefix="$">$0</span></b><span>costo, sin compromiso</span></li>
+          <li class="rv" style="--d:240ms"><b><span data-count="14" data-prefix="+">+14</span></b><span>años creando sitios web</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- QUÉ REVISAMOS -->
+    <section class="dg-sec">
+      <div class="dg-wrap">
+        <header class="dg-head rv">
+          <span class="dg-kicker">Qué revisamos</span>
+          <h2>Lo que hace que tu web venda o se pierda</h2>
+          <p>Cinco puntos que Google y tus visitas miran antes de decidir si tu sitio vale la pena.</p>
+        </header>
+        <div class="dg-grid">
+          {revisamos.map((r, i) => (
+            <article class={`dg-tile dg-tile--${r.color} rv`} style={`--d:${i * 70}ms`}>
+              <span class="dg-tile__ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={ico[r.ico]}></svg></span>
+              <h3>{r.t}</h3>
+              <p>{r.d}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- CÓMO FUNCIONA -->
+    <section class="dg-sec dg-sec--soft">
+      <div class="dg-wrap">
+        <header class="dg-head rv">
+          <span class="dg-kicker">Cómo funciona</span>
+          <h2>Tu diagnóstico en 3 pasos</h2>
+        </header>
+        <ol class="dg-steps">
+          {pasos.map((p, i) => (
+            <li class="dg-step rv" style={`--d:${i * 90}ms`}>
+              <span class="dg-step__n">{p.n}</span>
+              <h3>{p.t}</h3>
+              <p>{p.d}</p>
+            </li>
+          ))}
+        </ol>
+        <p class="dg-center rv"><a class="dg-btn" href="#diagnostico">Hacer mi diagnóstico <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={ico.flecha}></svg></a></p>
+      </div>
+    </section>
+
+    <!-- EJEMPLO DEL INFORME -->
+    <section class="dg-sec">
+      <div class="dg-wrap dg-example">
+        <div class="dg-example__txt rv">
+          <span class="dg-kicker">Ejemplo del informe</span>
+          <h2>Un PDF claro, para entender qué arreglar primero</h2>
+          <ul class="dg-list">
+            <li><b>Una nota de 0 a 100</b> con el detalle de dónde sale, punto por punto.</li>
+            <li><b>Los 3 hallazgos más importantes</b>, en palabras simples.</li>
+            <li><b>Cómo se ve tu sitio en un celular</b> y qué tan rápido carga, en segundos.</li>
+            <li><b>Lo que está bien</b> y una lista de arreglos concretos en orden de importancia.</li>
+          </ul>
+          <p class="dg-fine">Ejemplo ilustrativo con datos de muestra.</p>
+        </div>
+        <div class="dg-paper-wrap rv" role="img" aria-label="Ejemplo de la primera página del informe: nota 58 de 100, tres hallazgos principales y la tabla de puntos revisados">
+          <div class="dg-meter" aria-hidden="true">
+            <div class="dg-gauge">
+              <svg viewBox="0 0 120 120" width="112" height="112">
+                <circle class="dg-gauge__bg" cx="60" cy="60" r="50" pathLength="100" />
+                <circle class="dg-gauge__fg" cx="60" cy="60" r="50" pathLength="100" />
+              </svg>
+              <span class="dg-gauge__n"><b data-count="58">58</b><small>de 100</small></span>
+            </div>
+            <ul class="dg-bars">
+              <li><span>Rendimiento</span><span class="dg-bar bad" style="--v:42%"><i></i></span><em>42</em></li>
+              <li><span>Accesibilidad</span><span class="dg-bar good" style="--v:91%"><i></i></span><em>91</em></li>
+              <li><span>Buenas prácticas</span><span class="dg-bar good" style="--v:92%"><i></i></span><em>92</em></li>
+              <li><span>SEO</span><span class="dg-bar mid" style="--v:75%"><i></i></span><em>75</em></li>
+            </ul>
+          </div>
+          <div class="dg-paper" aria-hidden="true">
+            <div class="dg-paper__top">
+              <img src="/assets/img/logo-disenopaginas.png" alt="" width="86" height="31" loading="lazy" />
+              <span>Informe para ejemplo.cl<br /><small>15 de diciembre de 2026</small></span>
+            </div>
+            <div class="dg-paper__title">Diagnóstico del sitio ejemplo.cl</div>
+            <div class="dg-paper__sub">Lo que se ve desde fuera, sin tecnicismos.</div>
+            <div class="dg-paper__short">
+              <div class="dg-paper__score"><b>58</b><i></i><small>de 100<br />en nuestra revisión</small></div>
+              <div class="dg-paper__find">
+                <small>LO MÁS IMPORTANTE</small>
+                <p><span>1</span><b>El sitio carga lento en el celular</b></p>
+                <p><span>2</span><b>Falta la descripción que ve Google</b></p>
+                <p><span>3</span><b>Letra demasiado chica en celular</b></p>
+              </div>
+            </div>
+            <div class="dg-paper__grid">
+              <p><i class="ok"></i>Certificado de seguridad<em>1</em></p>
+              <p><i class="no"></i>Velocidad en celular<em class="r">0</em></p>
+              <p><i class="ok"></i>Título para Google<em>1</em></p>
+              <p><i class="no"></i>Descripción para Google<em class="r">0</em></p>
+              <p><i class="ok"></i>Se adapta al celular<em>1</em></p>
+              <p><i class="mid"></i>Imágenes livianas<em class="a">½</em></p>
+            </div>
+            <div class="dg-paper__sum">5 cumplidos + 1 a medias = 5,5 de 9 puntos = nota 58 de 100</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="dg-sec dg-sec--soft" id="preguntas">
+      <div class="dg-wrap dg-wrap--narrow">
+        <header class="dg-head rv">
+          <span class="dg-kicker">Preguntas frecuentes</span>
+          <h2>Todo lo que quieres saber antes de revisar tu web</h2>
+        </header>
+        <div class="dg-faq">
+          {faq.map((f) => (
+            <details class="dg-faq__i rv">
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- CIERRE -->
+    <section class="dg-final">
+      <div class="dg-wrap">
+        <div class="dg-final__box rv">
+          <h2>¿Quieres que te ayude a mejorarlo?</h2>
+          <p>Si el informe te muestra cosas por arreglar, escríbenos y vemos juntos cómo dejar tu sitio rápido, seguro y visible en Google. Más de 14 años creando sitios web en Chile.</p>
+          <div class="dg-final__btns">
+            <a class="dg-btn dg-btn--wa" href={WA} target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={ico.whatsapp}></svg>
+              Escríbenos por WhatsApp
+            </a>
+            <a class="dg-btn dg-btn--ghost" href="/contacto">Cotiza tu web</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <a class="dg-fab" href="#diagnostico" aria-label="Ir al formulario del diagnóstico web gratis">Diagnóstico gratis</a>
+
+  <script>
+    import { initDiagnostico } from '../scripts/diagnostico.js';
+
+    const root = document.querySelector('.dg-card [data-dx]');
+    if (root) initDiagnostico(root);
+
+    // ---- Movimiento: solo si el usuario no pidió menos animación ----
+    const dg = document.querySelector('.dg');
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Contadores (cuentan de 0 al valor cuando entran en pantalla)
+    const count = (el) => {
+      const to = Number(el.dataset.count), pre = el.dataset.prefix || '', suf = el.dataset.suffix || '';
+      if (calm) { el.textContent = pre + to + suf; return; }
+      const t0 = performance.now(), dur = 1100;
+      const tick = (t) => {
+        const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+        el.textContent = pre + Math.round(to * e) + suf;
+        if (k < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+
+    const items = document.querySelectorAll('.dg .rv');
+    if ('IntersectionObserver' in window && !calm) {
+      dg?.classList.add('dg-anim');
+      document.querySelectorAll('.dg [data-count]').forEach((el) => { el.textContent = (el.dataset.prefix || '') + '0' + (el.dataset.suffix || ''); });
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          e.target.classList.add('in');
+          e.target.querySelectorAll('[data-count]').forEach(count);
+          io.unobserve(e.target);
+        });
+      }, { threshold: 0.15 });
+      items.forEach((el) => io.observe(el));
+    }
+
+    // Brillo que sigue al cursor en las tarjetas (solo con mouse)
+    if (matchMedia('(hover: hover)').matches && !calm) {
+      document.querySelectorAll('.dg-tile').forEach((el) => {
+        el.addEventListener('pointermove', (e) => {
+          const r = el.getBoundingClientRect();
+          el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+          el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+        });
+      });
+    }
+
+    // Botón flotante (solo celular): aparece al pasar el formulario del hero y se oculta ante el cierre
+    const fab = document.querySelector('.dg-fab');
+    if (fab && 'IntersectionObserver' in window) {
+      const seen = new Set();
+      const io2 = new IntersectionObserver((entries) => {
+        entries.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)));
+        fab.classList.toggle('on', seen.size === 0 && window.scrollY > 300);
+      });
+      [document.querySelector('.dg-card'), document.querySelector('.dg-final')].forEach((el) => el && io2.observe(el));
+    }
+  </script>
+</Layout>
+
+<style is:global>
+  .dg {
+    --ink: #0A1128; --ink2: #121C3F; --brand: #4F6BFF; --brand2: #22D3EE; --mint: #34D399; --amber: #FBBF24; --rose: #FB7185;
+    --bg: #F5F7FF; --line: #E4E8F5; --txt: #1B2447; --mut: #5E6A8D;
+    font-family: 'Inter', system-ui, sans-serif; color: var(--txt); background: #fff; overflow-x: clip;
+  }
+  .dg h1, .dg h2, .dg h3 { font-family: 'Sora', system-ui, sans-serif; letter-spacing: -0.025em; margin: 0; color: inherit; }
+  .dg p { margin: 0; }
+  .dg-wrap { width: min(1160px, 100% - 2.5rem); margin-inline: auto; }
+  .dg-wrap--narrow { width: min(860px, 100% - 2.5rem); }
+  .dg-center { text-align: center; margin-top: 2.5rem; }
+
+  /* ===== HERO ===== */
+  .dg-hero { position: relative; overflow: hidden; color: #fff; padding: 170px 0 96px; background-color: #1F3A9A;
+    /* velo suave (más claro hacia la derecha, donde se ve la imagen) + imagen de fondo */
+    background-image: linear-gradient(90deg, rgba(12, 26, 78, .78) 0%, rgba(22, 46, 128, .52) 46%, rgba(34, 64, 170, .16) 100%), url('/assets/img/diagnostico-hero.webp');
+    background-size: cover; background-position: center right; background-repeat: no-repeat; }
+  .dg-blob { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .28; pointer-events: none; }
+  .dg-blob--1 { width: 460px; height: 460px; background: var(--brand); top: -140px; left: -120px; animation: dgFloat 14s ease-in-out infinite; }
+  .dg-blob--2 { width: 380px; height: 380px; background: var(--brand2); bottom: -160px; right: 8%; opacity: .2; animation: dgFloat 18s ease-in-out infinite reverse; }
+  @keyframes dgFloat { 0%,100% { transform: translate(0,0); } 50% { transform: translate(30px,26px); } }
+  .dg-hero__grid { position: relative; display: grid; grid-template-columns: 1.1fr .9fr; gap: 3.5rem; align-items: center; }
+  .dg-eyebrow { display: inline-flex; align-items: center; gap: .6rem; padding: .45rem .95rem; border-radius: 999px; background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.16); font-size: .82rem; font-weight: 600; letter-spacing: .02em; color: #D7DFFF; }
+  .dg-eyebrow i { width: 8px; height: 8px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 4px rgba(52,211,153,.25); }
+  .dg-hero h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); font-weight: 800; line-height: 1.04; margin: 1.1rem 0 1.2rem; color: #fff; }
+  .dg-hero h1 em { font-style: normal; background: linear-gradient(90deg, var(--brand2), #8AA2FF 60%, var(--mint)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .dg-lead { font-size: clamp(1.02rem, 1.6vw, 1.2rem); line-height: 1.7; color: #C5CFF0; max-width: 33rem; }
+  .dg-chips { list-style: none; padding: 0; margin: 1.7rem 0 0; display: flex; flex-wrap: wrap; gap: .6rem; }
+  .dg-chips li { display: flex; align-items: center; gap: .5rem; font-size: .88rem; font-weight: 500; color: #E4EAFF; padding: .5rem .9rem; border-radius: 12px; background: rgba(255,255,255,.07); }
+  .dg-chips li::before { content: ''; width: 16px; height: 16px; border-radius: 50%; background: var(--mint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230A1128' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E") center/70% no-repeat; flex: none; }
+
+  .dg-card--form {
+    --dx-ink: var(--ink); --dx-muted: #6B7699; --dx-radius: 14px; --dx-field-bg: #F4F6FF; --dx-field-border: #DDE3F7;
+    --dx-accent: linear-gradient(135deg, var(--brand), #6D5BFF); --dx-accent-text: #fff;
+    background: rgba(255,255,255,.93); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: var(--ink); border-radius: 26px; padding: 2rem 1.8rem 1.6rem; box-shadow: 0 40px 90px -30px rgba(0,0,0,.65), 0 0 0 1px rgba(255,255,255,.4) inset;
+  }
+  .dg-card__t { font-size: 1.55rem; font-weight: 800; color: var(--ink); }
+  .dg-card__s { color: var(--mut); font-size: .96rem; line-height: 1.55; margin: .5rem 0 1.2rem; }
+  .dg-card--form .dx-form input[type="text"], .dg-card--form .dx-form input[type="email"] { padding: 15px 16px; transition: border-color .2s, box-shadow .2s; }
+  .dg-card--form .dx-form input:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 4px rgba(79,107,255,.18); }
+  .dg-card--form .dx-form button { padding: 16px 22px; font-size: 1.02rem; box-shadow: 0 14px 30px -12px rgba(79,107,255,.8); transition: transform .2s, box-shadow .2s; }
+  .dg-card--form .dx-form button:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 18px 34px -12px rgba(79,107,255,.9); }
+
+  /* ===== SECCIONES ===== */
+  .dg-sec { padding: 104px 0; }
+  .dg-sec--soft { background: var(--bg); }
+  .dg-head { max-width: 44rem; margin: 0 auto 3.2rem; text-align: center; }
+  .dg-kicker { display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--brand); margin-bottom: .8rem; }
+  .dg-head h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800; line-height: 1.12; color: var(--ink); }
+  .dg-head p { margin-top: 1rem; color: var(--mut); font-size: 1.08rem; line-height: 1.65; }
+
+  .dg-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.2rem; }
+  .dg-tile { grid-column: span 2; position: relative; padding: 1.8rem 1.6rem 1.7rem; border-radius: 22px; background: #fff; border: 1px solid var(--line); transition: transform .3s, box-shadow .3s, border-color .3s; overflow: hidden; }
+  .dg-tile:nth-child(4), .dg-tile:nth-child(5) { grid-column: span 3; }
+  .dg-tile::after { content: ''; position: absolute; inset: auto -30% -60% auto; width: 180px; height: 180px; border-radius: 50%; background: var(--c); opacity: .09; transition: opacity .3s, transform .4s; }
+  .dg-tile:hover { transform: translateY(-6px); box-shadow: 0 28px 50px -28px rgba(30,45,120,.35); border-color: transparent; }
+  .dg-tile:hover::after { opacity: .16; transform: scale(1.25); }
+  .dg-tile--amber { --c: var(--amber); } .dg-tile--mint { --c: var(--mint); } .dg-tile--brand { --c: var(--brand); }
+  .dg-tile--cyan { --c: var(--brand2); } .dg-tile--rose { --c: var(--rose); }
+  .dg-tile__ico { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 16px; color: var(--ink); background: var(--c); margin-bottom: 1.2rem; }
+  .dg-tile h3 { font-size: 1.22rem; font-weight: 700; color: var(--ink); margin-bottom: .55rem; }
+  .dg-tile p { color: var(--mut); line-height: 1.65; font-size: .98rem; position: relative; z-index: 1; }
+
+  .dg-steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; counter-reset: s; }
+  .dg-step { position: relative; padding: 2rem 1.8rem; border-radius: 24px; background: #fff; border: 1px solid var(--line); }
+  .dg-step:not(:last-child)::after { content: ''; position: absolute; top: 3.1rem; right: -1.4rem; width: 1.4rem; height: 2px; background: linear-gradient(90deg, var(--brand), transparent); }
+  .dg-step__n { display: block; font-family: 'Sora', sans-serif; font-size: 3.4rem; font-weight: 800; line-height: 1; margin-bottom: 1rem; background: linear-gradient(135deg, var(--brand), var(--brand2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .dg-step h3 { font-size: 1.25rem; font-weight: 700; color: var(--ink); margin-bottom: .55rem; }
+  .dg-step p { color: var(--mut); line-height: 1.65; }
+
+  .dg-btn { display: inline-flex; align-items: center; gap: .6rem; padding: 1rem 1.7rem; border-radius: 14px; font-weight: 700; font-size: 1rem; text-decoration: none; color: #fff !important; background: linear-gradient(135deg, var(--brand), #6D5BFF); box-shadow: 0 16px 32px -14px rgba(79,107,255,.8); transition: transform .2s, box-shadow .2s; }
+  .dg-btn:hover { transform: translateY(-3px); box-shadow: 0 22px 38px -14px rgba(79,107,255,.9); }
+
+  /* Ejemplo del informe */
+  .dg-example { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .dg-example__txt h2 { font-size: clamp(1.8rem, 3.6vw, 2.5rem); font-weight: 800; line-height: 1.14; color: var(--ink); margin-bottom: 1.4rem; }
+  .dg-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
+  .dg-list li { position: relative; padding-left: 2rem; line-height: 1.6; color: var(--mut); }
+  .dg-list li b { color: var(--ink); }
+  .dg-list li::before { content: ''; position: absolute; left: 0; top: .22rem; width: 20px; height: 20px; border-radius: 50%; background: var(--brand) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E") center/70% no-repeat; }
+  .dg-fine { margin-top: 1.4rem; font-size: .85rem; color: #8A94B5; }
+  .dg-paper-wrap { display: flex; justify-content: center; padding: 1rem; background: radial-gradient(70% 70% at 50% 50%, rgba(79,107,255,.14), transparent 70%); }
+  .dg-paper { width: min(420px, 100%); background: #fff; border-radius: 10px; padding: 22px 22px 18px; box-shadow: 0 50px 80px -30px rgba(20,30,90,.45), 0 0 0 1px var(--line); transform: rotate(2.4deg); transition: transform .5s ease; font-size: 11px; color: #1E2536; }
+  .dg-paper-wrap:hover .dg-paper { transform: rotate(0deg) scale(1.02); }
+  .dg-paper__top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; border-bottom: 1px solid #E3E7EF; }
+  .dg-paper__top img { height: 31px; width: auto; }
+  .dg-paper__top span { text-align: right; font-weight: 700; font-size: 10px; line-height: 1.5; }
+  .dg-paper__top small { font-weight: 400; color: #6B7699; font-size: 9px; }
+  .dg-paper__title { font-family: 'Sora', sans-serif; font-weight: 800; font-size: 17px; margin-top: 14px; color: #1E2536; }
+  .dg-paper__sub { color: #6B7699; margin: 3px 0 12px; }
+  .dg-paper__short { display: grid; grid-template-columns: 112px 1fr; gap: 8px; }
+  .dg-paper__score { background: #1E2536; color: #fff; border-radius: 10px; padding: 12px 6px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .dg-paper__score b { font-family: 'Sora', sans-serif; font-size: 40px; line-height: 1; }
+  .dg-paper__score i { display: block; width: 30px; height: 3px; border-radius: 2px; background: #E68C00; margin: 6px 0; }
+  .dg-paper__score small { font-size: 8.5px; color: #C8D0E1; line-height: 1.4; }
+  .dg-paper__find { background: #F4F6FA; border-radius: 10px; padding: 9px 10px; }
+  .dg-paper__find small { font-weight: 700; color: #6B7699; font-size: 8px; letter-spacing: .06em; }
+  .dg-paper__find p { display: flex; align-items: center; gap: 6px; margin-top: 7px; font-size: 9.5px; line-height: 1.3; }
+  .dg-paper__find span { flex: none; width: 15px; height: 15px; border-radius: 50%; background: #2F5FA8; color: #fff; font-size: 8.5px; font-weight: 700; display: grid; place-items: center; }
+  .dg-paper__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 10px; }
+  .dg-paper__grid p { display: flex; align-items: center; gap: 6px; border: 1px solid #E3E7EF; border-radius: 6px; padding: 6px 7px; font-weight: 700; font-size: 9px; line-height: 1.25; }
+  .dg-paper__grid i { flex: none; width: 12px; height: 12px; border-radius: 50%; }
+  .dg-paper__grid i.ok { background: #0CA05A; } .dg-paper__grid i.no { background: #DC3C32; } .dg-paper__grid i.mid { background: #E68C00; }
+  .dg-paper__grid em { margin-left: auto; font-style: normal; font-size: 11px; color: #0CA05A; }
+  .dg-paper__grid em.r { color: #DC3C32; } .dg-paper__grid em.a { color: #E68C00; }
+  .dg-paper__sum { margin-top: 9px; padding: 8px 10px; border-radius: 7px; background: #E8EFFA; color: #2F5FA8; font-weight: 700; font-size: 9.5px; }
+
+  /* FAQ */
+  .dg-faq { display: grid; gap: .85rem; }
+  .dg-faq__i { background: #fff; border: 1px solid var(--line); border-radius: 18px; transition: border-color .2s, box-shadow .2s; }
+  .dg-faq__i[open] { border-color: #C9D2FF; box-shadow: 0 18px 40px -26px rgba(79,107,255,.55); }
+  .dg-faq__i summary { cursor: pointer; list-style: none; padding: 1.25rem 3.2rem 1.25rem 1.5rem; font-family: 'Sora', sans-serif; font-weight: 700; font-size: 1.04rem; color: var(--ink); position: relative; }
+  .dg-faq__i summary::-webkit-details-marker { display: none; }
+  .dg-faq__i summary::after { content: '+'; position: absolute; right: 1.3rem; top: 50%; translate: 0 -50%; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--bg); color: var(--brand); font-size: 1.3rem; font-weight: 500; transition: transform .25s, background .25s; }
+  .dg-faq__i[open] summary::after { transform: rotate(45deg); background: var(--brand); color: #fff; }
+  .dg-faq__i p { padding: 0 1.5rem 1.4rem; color: var(--mut); line-height: 1.7; }
+
+  /* Cierre */
+  .dg-final { padding: 0 0 104px; }
+  .dg-final__box { position: relative; overflow: hidden; text-align: center; color: #fff; padding: 4.2rem 2rem; border-radius: 32px; background: radial-gradient(90% 120% at 100% 0%, #3A4DD8 0%, transparent 60%), radial-gradient(80% 110% at 0% 100%, #0E9FB8 0%, transparent 55%), var(--ink); }
+  .dg-final__box h2 { font-size: clamp(1.8rem, 4.2vw, 2.8rem); font-weight: 800; line-height: 1.12; color: #fff; }
+  .dg-final__box p { max-width: 38rem; margin: 1.1rem auto 0; color: #D0D9F7; font-size: 1.08rem; line-height: 1.65; }
+  .dg-final__btns { display: flex; flex-wrap: wrap; gap: .9rem; justify-content: center; margin-top: 2.1rem; }
+  .dg-btn--wa { background: #25D366; color: #06220F !important; box-shadow: 0 16px 32px -14px rgba(37,211,102,.7); }
+  .dg-btn--wa:hover { box-shadow: 0 22px 38px -14px rgba(37,211,102,.85); }
+  .dg-btn--ghost { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.3); box-shadow: none; }
+  .dg-btn--ghost:hover { background: rgba(255,255,255,.18); box-shadow: none; }
+
+
+  /* ===== Contadores ===== */
+  .dg-stats-sec { position: relative; z-index: 2; margin-top: -48px; }
+  .dg-stats { list-style: none; margin: 0; padding: 1.1rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; background: #fff; border-radius: 24px; box-shadow: 0 30px 60px -30px rgba(20,30,90,.35), 0 0 0 1px var(--line); }
+  .dg-stats li { text-align: center; padding: .9rem .5rem; position: relative; }
+  .dg-stats li + li::before { content: ''; position: absolute; left: 0; top: 22%; height: 56%; width: 1px; background: var(--line); }
+  .dg-stats b { display: block; font-family: 'Sora', sans-serif; font-size: clamp(1.8rem, 3.6vw, 2.6rem); font-weight: 800; line-height: 1.1; background: linear-gradient(135deg, var(--brand), var(--brand2)); -webkit-background-clip: text; background-clip: text; color: transparent; font-variant-numeric: tabular-nums; }
+  .dg-stats li > span { display: block; margin-top: .3rem; font-size: .86rem; color: var(--mut); }
+  .dg-stats-sec + .dg-sec { padding-top: 88px; }
+
+  /* ===== Brillo en tarjetas ===== */
+  .dg-tile::before { content: ''; position: absolute; inset: 0; background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), rgba(79,107,255,.13), transparent 60%); opacity: 0; transition: opacity .3s; pointer-events: none; }
+  .dg-tile:hover::before { opacity: 1; }
+  .dg-tile__ico { transition: transform .35s cubic-bezier(.3,1.6,.5,1); }
+  .dg-tile:hover .dg-tile__ico { transform: rotate(-8deg) scale(1.1); }
+  .dg-step { transition: transform .3s, box-shadow .3s; }
+  .dg-step:hover { transform: translateY(-6px); box-shadow: 0 28px 50px -28px rgba(30,45,120,.35); }
+
+  /* ===== Medidor de nota y barras ===== */
+  .dg-paper-wrap { position: relative; flex-direction: column; align-items: center; gap: 1.2rem; }
+  .dg-meter { display: flex; align-items: center; gap: 1.2rem; width: min(420px, 100%); padding: 1rem 1.2rem; background: #fff; border-radius: 20px; box-shadow: 0 24px 50px -24px rgba(20,30,90,.4), 0 0 0 1px var(--line); animation: dgBob 6s ease-in-out infinite; }
+  @keyframes dgBob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+  .dg-gauge { position: relative; flex: none; width: 112px; height: 112px; }
+  .dg-gauge svg { transform: rotate(-90deg); display: block; }
+  .dg-gauge circle { fill: none; stroke-width: 10; stroke-linecap: round; }
+  .dg-gauge__bg { stroke: #E9EDFB; }
+  .dg-gauge__fg { stroke: var(--amber); stroke-dasharray: 100; stroke-dashoffset: 42; transition: stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1) .2s; filter: drop-shadow(0 4px 8px rgba(251,191,36,.45)); }
+  .dg-gauge__n { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+  .dg-gauge__n b { font-family: 'Sora', sans-serif; font-size: 2.1rem; font-weight: 800; line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .dg-gauge__n small { font-size: .7rem; color: var(--mut); margin-top: 2px; }
+  .dg-bars { list-style: none; margin: 0; padding: 0; flex: 1; display: grid; gap: .55rem; }
+  .dg-bars li { display: grid; grid-template-columns: 1fr 34px; grid-template-areas: "l v" "b b"; align-items: center; row-gap: 3px; font-size: .74rem; color: var(--mut); font-weight: 600; }
+  .dg-bars li > span:first-child { grid-area: l; }
+  .dg-bars em { grid-area: v; font-style: normal; text-align: right; color: var(--ink); font-weight: 700; }
+  .dg-bar { grid-area: b; display: block; height: 7px; border-radius: 99px; background: #EEF1FB; overflow: hidden; }
+  .dg-bar i { display: block; height: 100%; width: var(--v); border-radius: 99px; transition: width 1.2s cubic-bezier(.2,.8,.2,1) .3s; }
+  .dg-bar.good i { background: linear-gradient(90deg, #10B981, var(--mint)); }
+  .dg-bar.mid i { background: linear-gradient(90deg, #F59E0B, var(--amber)); }
+  .dg-bar.bad i { background: linear-gradient(90deg, #F43F5E, var(--rose)); }
+  .dg-anim .dg-bar i { width: 0; }
+  .dg-anim .in .dg-bar i { width: var(--v); }
+  .dg-anim .dg-gauge__fg { stroke-dashoffset: 100; }
+  .dg-anim .in .dg-gauge__fg { stroke-dashoffset: 42; }
+
+  /* ===== Detalles ===== */
+  .dg-hero h1 em { background-size: 200% 100%; animation: dgShine 6s ease-in-out infinite alternate; }
+  @keyframes dgShine { to { background-position: 100% 0; } }
+  .dg-card--form { position: relative; }
+  .dg-card--form::before { content: ''; position: absolute; inset: -2px; border-radius: 28px; background: linear-gradient(135deg, rgba(34,211,238,.7), rgba(79,107,255,.7), rgba(52,211,153,.6)); z-index: -1; filter: blur(14px); opacity: .55; }
+  .dg-faq__i[open] p { animation: dgFade .35s ease; }
+  @keyframes dgFade { from { opacity: 0; transform: translateY(-6px); } }
+  .dg-step:not(:last-child)::after { transform-origin: left; transition: transform .8s ease .4s; }
+  .dg-anim .dg-step:not(:last-child)::after { transform: scaleX(0); }
+  .dg-anim .dg-step.in:not(:last-child)::after { transform: scaleX(1); }
+  .dg-btn svg { transition: transform .25s; }
+  .dg-btn:hover svg { transform: translateX(4px); }
+
+  /* Botón flotante (celular) */
+  .dg-fab { position: fixed; left: 50%; bottom: 16px; z-index: 1500; display: none; translate: -50% 140%; padding: .85rem 1.5rem; border-radius: 999px; font-weight: 700; font-size: .95rem; color: #fff !important; text-decoration: none; background: linear-gradient(135deg, #4F6BFF, #6D5BFF, #22D3EE); box-shadow: 0 18px 36px -12px rgba(79,107,255,.8); transition: translate .4s cubic-bezier(.2,.9,.3,1.2); }
+  @media (max-width: 991px) { .dg-fab { display: block; } .dg-fab.on { translate: -50% 0; } }
+
+  /* Animación de aparición (solo si hay JS y movimiento permitido) */
+  .dg-anim .rv { opacity: 0; transform: translateY(22px); transition: opacity .7s ease var(--d, 0ms), transform .7s ease var(--d, 0ms); }
+  .dg-anim .rv.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .dg-blob, .dg-meter, .dg-hero h1 em { animation: none; } .dg-paper, .dg-tile, .dg-step, .dg-fab { transition: none; } }
+
+  /* ===== Celular y tablet ===== */
+  @media (max-width: 991px) {
+    .dg-hero { padding: 120px 0 64px; background-image: linear-gradient(180deg, rgba(12, 26, 78, .72) 0%, rgba(22, 46, 128, .5) 55%, rgba(22, 46, 128, .62) 100%), url('/assets/img/diagnostico-hero-movil.webp'); background-position: 68% center; }
+    .dg-hero__grid { grid-template-columns: 1fr; gap: 2.2rem; }
+    .dg-lead { max-width: none; }
+    .dg-sec { padding: 72px 0; }
+    .dg-grid { grid-template-columns: 1fr 1fr; }
+    .dg-tile, .dg-tile:nth-child(4), .dg-tile:nth-child(5) { grid-column: span 1; }
+    .dg-tile:nth-child(5) { grid-column: span 2; }
+    .dg-steps { grid-template-columns: 1fr; }
+    .dg-step:not(:last-child)::after { display: none; }
+    .dg-example { grid-template-columns: 1fr; gap: 2.5rem; }
+    .dg-final { padding-bottom: 72px; }
+    .dg-stats { grid-template-columns: 1fr 1fr; }
+    .dg-stats li:nth-child(3)::before { display: none; }
+    .dg-stats-sec { margin-top: -32px; }
+  }
+  @media (max-width: 575px) {
+    .dg-hero { padding: 104px 0 52px; }
+    .dg-card--form { padding: 1.6rem 1.2rem 1.3rem; border-radius: 22px; }
+    .dg-grid { grid-template-columns: 1fr; }
+    .dg-tile:nth-child(5) { grid-column: span 1; }
+    .dg-head { margin-bottom: 2.2rem; }
+    .dg-paper { transform: none; }
+    .dg-meter { gap: .9rem; padding: .9rem; }
+    .dg-gauge, .dg-gauge svg { width: 92px; height: 92px; }
+    .dg-gauge__n b { font-size: 1.75rem; }
+    .dg-final__box { padding: 3rem 1.3rem; border-radius: 24px; }
+    .dg-btn { width: 100%; justify-content: center; }
+  }
+</style>

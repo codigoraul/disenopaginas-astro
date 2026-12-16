@@ -10,9 +10,8 @@
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 
-const FROM_EMAIL   = 'diseñopaginas.cl <diagnostico@disenopaginas.cl>';
+const FROM_EMAIL   = 'Diagnóstico web <diagnostico@disenopaginas.cl>';
 const OWNER_COPY   = 'codigoraul@gmail.com';   // copia de cada diagnóstico enviado
-const ALLOWED_HOST = 'disenopaginas.cl';        // dominio del sitio (también acepta www y localhost)
 const MAX_PDF      = 3 * 1024 * 1024;           // 3 MB
 const MIN_SECONDS  = 8;                         // un humano tarda más que esto (el análisis dura 10-30 s)
 const LIMIT_IP_HR  = 3;                         // envíos por IP por hora
@@ -30,7 +29,10 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') fail(405, 'Método no permiti
 // Mismo origen
 $origin = $_SERVER['HTTP_ORIGIN'] ?? ($_SERVER['HTTP_REFERER'] ?? '');
 $host = strtolower((string) parse_url($origin, PHP_URL_HOST));
-$okHost = $host === ALLOWED_HOST || $host === 'www.' . ALLOWED_HOST || $host === 'localhost' || $host === '127.0.0.1';
+// El sitio publicado es diseñopaginas.cl: el navegador envía el Origin en punycode (xn--...).
+// Se aceptan ambas formas, con y sin www, el dominio sin ñ y localhost para pruebas.
+$allowedHosts = ['xn--diseopaginas-dhb.cl', 'diseñopaginas.cl', 'disenopaginas.cl', 'localhost', '127.0.0.1'];
+$okHost = in_array(preg_replace('/^www\./', '', $host), $allowedHosts, true);
 if (!$okHost) fail(403, 'Solicitud no permitida.');
 
 // Honeypot y tiempo mínimo (si es un bot, respondemos "ok" sin enviar nada)
@@ -72,6 +74,8 @@ $keyFile = __DIR__ . '/resend-key.php';
 if (!is_file($keyFile)) { flock($fh, LOCK_UN); fclose($fh); fail(500, 'El envío no está configurado.'); }
 require $keyFile;
 
+$domain = preg_replace('/^www\./i', '', (string) parse_url($site, PHP_URL_HOST));
+if ($domain === '') $domain = $site;
 $siteHtml = htmlspecialchars($site, ENT_QUOTES, 'UTF-8');
 $html = '<div style="font-family:Arial,sans-serif;color:#1E2536;max-width:560px">'
   . '<h2 style="color:#2F5FA8">Tu diagnóstico web gratis</h2>'
@@ -85,7 +89,7 @@ $payload = json_encode([
     'to' => [$email],
     'bcc' => [OWNER_COPY],
     'reply_to' => OWNER_COPY,
-    'subject' => 'Tu diagnóstico web gratis · diseñopaginas.cl',
+    'subject' => 'Tu diagnóstico web: ' . $domain,
     'html' => $html,
     'attachments' => [['filename' => 'diagnostico-web-disenopaginas.pdf', 'content' => base64_encode($pdf)]],
 ]);

@@ -1,0 +1,44 @@
+---
+// Formulario del "Diagnóstico web gratis" (sitio web + correo). La lógica está en
+// src/scripts/diagnostico.js: cada página que lo use debe llamar a initDiagnostico() sobre [data-dx].
+// Slots: por defecto = encabezado/introducción sobre el formulario; "done-actions" = botones bajo el "¡Listo!".
+// Se puede retocar con variables CSS: --dx-accent, --dx-accent-text, --dx-radius, --dx-field-bg, --dx-field-border, --dx-ink, --dx-muted.
+---
+<div class="dx" data-dx>
+   <div data-dx-step-form>
+      <slot />
+      <form class="dx-form" data-dx-form novalidate>
+         <input type="text" data-dx-url inputmode="url" placeholder="Tu sitio web: tuempresa.cl" autocomplete="url" aria-label="Dirección de tu sitio web" required />
+         <input type="email" data-dx-email placeholder="Tu correo (aquí llega el informe)" autocomplete="email" aria-label="Tu correo electrónico" required />
+         <input type="text" name="empresa_web" data-dx-hp class="dx-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+         <button type="submit" data-dx-submit>Enviarme el diagnóstico</button>
+      </form>
+      <p class="dx-note">Usamos tu correo solo para enviarte el informe.</p>
+      <p class="dx-status" data-dx-status role="status" aria-live="polite"></p>
+   </div>
+   <div data-dx-step-done hidden>
+      <h2 class="dx-done-title">¡Listo!</h2>
+      <p class="dx-done-msg" data-dx-done-msg>Te lo enviamos a tu correo.</p>
+      <slot name="done-actions" />
+   </div>
+</div>
+
+<style>
+.dx-form { display: flex; flex-direction: column; gap: 10px; }
+.dx-form input[type="text"], .dx-form input[type="email"] {
+  width: 100%; padding: 13px 14px; font-size: 16px; color: var(--dx-ink, #1E2536);
+  background: var(--dx-field-bg, #fff); border: 1px solid var(--dx-field-border, #cfd6e4); border-radius: var(--dx-radius, 8px);
+}
+.dx-form input::placeholder { color: var(--dx-muted, #8a93a6); }
+.dx-hp { position: absolute !important; left: -9999px !important; width: 1px !important; height: 1px !important; opacity: 0; }
+.dx-form button {
+  padding: 14px 22px; border: 0; border-radius: var(--dx-radius, 8px); font-weight: 600; cursor: pointer;
+  background: var(--dx-accent, #2F5FA8); color: var(--dx-accent-text, #fff);
+}
+.dx-form button:disabled { opacity: .6; cursor: wait; }
+.dx-note { margin: .7rem 0 0; font-size: .8rem; color: var(--dx-muted, #8a93a6); }
+.dx-status { min-height: 1.4em; margin: .6rem 0 0; font-size: .92rem; color: var(--dx-muted, #5b6478); }
+.dx-status.is-error { color: #c0392b; }
+.dx-done-title { font-family: 'Sora', system-ui, sans-serif; font-size: 1.6rem; color: var(--dx-ink, #2F5FA8); margin-bottom: .5rem; }
+.dx-done-msg { color: var(--dx-muted, #5b6478); font-size: .98rem; margin-bottom: 1.25rem; line-height: 1.55; }
+</style>
