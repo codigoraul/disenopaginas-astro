@@ -11,3 +11,4 @@ public/gemini-key.php
 public/data/*.sqlite
 public/admin-config.php
 public/resend-key.php
+*.zip
