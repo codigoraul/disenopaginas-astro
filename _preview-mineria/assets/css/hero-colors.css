@@ -1,0 +1,308 @@
+/* Solo cambiar la palabra "Páginas Web" al color terciario */
+.hero-section .hero-content h1 span {
+   color: #2F5FA8 !important;
+}
+
+/* Estilos para el título principal en móvil */
+.hero-section .hero-content h1 {
+   color: #2F5FA8 !important;
+   font-size: 48px !important;
+   font-weight: 600 !important;
+   line-height: 1.15 !important;
+   margin-bottom: 20px !important;
+   text-shadow: 2px 2px 2px snow;
+}
+
+/* Reducir espacio en móviles */
+@media (max-width: 767px) {
+   .hero-section .hero-content h1 {
+      margin-bottom: 0 !important;
+   }
+   .hero-section .hero-content p {
+      margin: 0 !important;
+      padding: 0;
+   }
+   .hero-section .hero-content .hero-titles-container {
+      margin-bottom: 0 !important;
+   }
+   .hero-section .hero-content .col-lg-5 {
+      margin-top: 0 !important;
+   }
+}
+
+/* Estilo base para el h2 del hero (slide 1) */
+.hero-section .hero-content .hero-subtitle {
+   color: #fff !important;
+   text-shadow: 1px 1px #717171;
+   font-weight: 500 !important;
+   line-height: 1.3 !important;
+   margin-bottom: 14px !important;
+   font-size: 14px !important;
+}
+
+/* Responsive para hero-subtitle (h2 del slide 1) */
+@media only screen and (min-width: 576px) {
+   .hero-section .hero-content .hero-subtitle {
+      font-size: 14px !important;
+   }
+}
+
+@media only screen and (min-width: 768px) {
+   .hero-section .hero-content .hero-subtitle {
+      font-size: 14px !important;
+   }
+}
+
+@media only screen and (min-width: 992px) {
+   .hero-section .hero-content .hero-subtitle {
+      font-size: 15px !important;
+   }
+}
+
+@media only screen and (min-width: 1200px) {
+   .hero-section .hero-content .hero-subtitle {
+      font-size: 16px !important;
+   }
+}
+
+@media only screen and (min-width: 1400px) {
+   body .hero-section .hero-content .hero-subtitle {
+      font-size: 16px !important;
+   }
+}
+
+/* Estilo específico para h2 de slides 2 y 3 - MISMOS ESTILOS QUE H1 */
+.hero-section .hero-content .swiper-slide:nth-child(2) h2,
+.hero-section .hero-content .swiper-slide:nth-child(3) h2,
+.hero-section .hero-content .swiper-slide:nth-child(4) h2 {
+   color: #2F5FA8 !important;
+   font-size: 48px !important;
+   font-weight: 600 !important;
+   line-height: 1.15 !important;
+   margin-bottom: 20px !important;
+   text-shadow: 2px 2px 2px snow;
+}
+
+/* Responsive específico para h2 de slides 2 y 3 */
+@media only screen and (min-width: 576px) {
+   .hero-section .hero-content .swiper-slide:nth-child(2) h2,
+   .hero-section .hero-content .swiper-slide:nth-child(3) h2,
+   .hero-section .hero-content .swiper-slide:nth-child(4) h2 {
+      font-size: 36px !important;
+   }
+}
+
+@media only screen and (min-width: 768px) {
+   .hero-section .hero-content .swiper-slide:nth-child(2) h2,
+   .hero-section .hero-content .swiper-slide:nth-child(3) h2,
+   .hero-section .hero-content .swiper-slide:nth-child(4) h2 {
+      font-size: 47px !important;
+   }
+}
+
+@media only screen and (min-width: 992px) {
+   .hero-section .hero-content .swiper-slide:nth-child(2) h2,
+   .hero-section .hero-content .swiper-slide:nth-child(3) h2,
+   .hero-section .hero-content .swiper-slide:nth-child(4) h2 {
+      font-size: 60px !important;
+   }
+}
+
+@media only screen and (min-width: 1400px) {
+   .hero-section .hero-content .swiper-slide:nth-child(2) h2,
+   .hero-section .hero-content .swiper-slide:nth-child(3) h2,
+   .hero-section .hero-content .swiper-slide:nth-child(4) h2 {
+      font-size: 60px !important;
+   }
+}
+
+/* Estilo para h3 de slides 2 y 3 */
+.hero-section .hero-content h3 {
+   color: #2F5FA8 !important;
+   font-size: 24px !important;
+   font-weight: 500 !important;
+   line-height: 1.3 !important;
+   margin-bottom: 16px !important;
+}
+
+/* Responsive para h3 de slides 2 y 3 */
+@media only screen and (min-width: 576px) {
+   .hero-section .hero-content h3 {
+      font-size: 28px !important;
+   }
+}
+
+@media only screen and (min-width: 768px) {
+   .hero-section .hero-content h3 {
+      font-size: 32px !important;
+   }
+}
+
+@media only screen and (min-width: 992px) {
+   .hero-section .hero-content h3 {
+      font-size: 36px !important;
+   }
+}
+
+@media only screen and (min-width: 1200px) {
+   .hero-section .hero-content h3 {
+      font-size: 40px !important;
+   }
+}
+
+@media only screen and (min-width: 1400px) {
+   body .hero-section .hero-content h3 {
+      font-size: 34px !important;
+   }
+}
+
+.hero-section .hero-content p {
+   color: #fff !important;
+}
+
+/* Solo el color de fondo */
+.hero-section {
+   background: linear-gradient(315deg, #99BFF6 0%, rgba(161, 224, 255, 0.19) 100%) !important;
+   padding-bottom: 50px !important;
+}
+
+
+@media only screen and (min-width: 576px) {
+   body .hero-section .hero-content h1 {
+      font-size: 46px !important;
+   }
+}
+
+@media only screen and (min-width: 768px) {
+   body .hero-section .hero-content h1 {
+      font-size: 64px !important;
+   }
+}
+
+@media only screen and (min-width: 992px) {
+   body .hero-section .hero-content h1 {
+      font-size: 60px !important;
+   }
+}
+
+
+
+/* MÓVIL: título del slider en blanco para que contraste con el overlay oscuro
+   (en desktop sigue siendo #444f67 sobre el fondo claro) */
+@media (max-width: 991px) {
+   .hero-section .hero-content h1,
+   .hero-section .hero-content .swiper-slide:nth-child(2) h2,
+   .hero-section .hero-content .swiper-slide:nth-child(3) h2,
+   .hero-section .hero-content .swiper-slide:nth-child(4) h2 {
+      color: #ffffff !important;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.40) !important;
+      font-weight: 600 !important;
+      letter-spacing: 0.2px;
+      line-height: 1.12 !important;
+   }
+}
+
+/* Slide 4 (título largo "¿Qué necesito...?"): más pequeño y compacto en móvil
+   para reducir la altura y que el botón suba */
+@media (max-width: 575px) {
+   .hero-section .hero-content .swiper-slide:nth-child(4) h2 {
+      font-size: 33px !important;
+      line-height: 1.05 !important;
+      margin-bottom: 14px !important;
+   }
+}
+
+/* Estilos para el Hero Slider */
+.hero-swiper {
+   width: 100%;
+   height: 100%;
+}
+
+.hero-swiper .swiper-slide {
+   display: flex;
+   align-items: center;
+   justify-content: center;
+}
+
+/* Pagination del Hero - SELECTOR MUY ESPECÍFICO */
+body .hero-section .hero-swiper .swiper-pagination.hero-pagination {
+   bottom: -48px !important;
+   position: absolute !important;
+   top: auto !important;
+   transform: none !important;
+}
+
+.hero-pagination .swiper-pagination-bullet {
+   background: #2F5FA8 !important;
+   opacity: 0.6 !important;
+}
+
+.hero-pagination .swiper-pagination-bullet-active {
+   background: #2F5FA8 !important;
+   opacity: 1 !important;
+}
+
+/* Navigation del Hero - CÍRCULO ORIGINAL, FLECHAS MÁS PEQUEÑAS */
+.hero-button-next,
+.hero-button-prev {
+   color: #ffffff;
+   background: #2F5FA8;
+   width: 50px;
+   height: 50px;
+   border-radius: 50%;
+   backdrop-filter: blur(10px);
+}
+
+/* Posicionamiento específico para el botón prev */
+.hero-button-prev {
+   left: auto !important;
+   right: 80px !important;
+}
+
+.hero-button-next::after,
+.hero-button-prev::after {
+   font-size: 14px !important;
+}
+
+.hero-button-next:hover,
+.hero-button-prev:hover {
+   background: #1E3A8A;
+   color: #ffffff;
+}
+
+/* Botón grande del slider */
+.hero-section .btn-outline-light {
+   border: 2px solid #2F5FA8 !important;
+   color: #2F5FA8 !important;
+   background: transparent !important;
+   transition: all 0.3s ease;
+}
+
+.hero-section .btn-outline-light:hover {
+   background: #2F5FA8 !important;
+   color: #ffffff !important;
+   border-color: #2F5FA8 !important;
+}
+
+/* Clase para h3 en Services */
+.pe-h3 {
+   font-size: 22px;
+   color: #2F5FA8;
+   font-weight: 400;
+}
+/* Slide 3: fondo claro en desktop, texto de descripción oscuro para contraste */
+@media only screen and (min-width: 992px) {
+   .hero-section .hero-content .swiper-slide:nth-child(3) p {
+      color: #2b3a55 !important;
+      text-shadow: none !important;
+   }
+}
+
+/* Desktop: texto sobre el título (subtítulo/h3) en azul corporativo */
+@media only screen and (min-width: 992px) {
+   .hero-section .hero-content .hero-subtitle,
+   .hero-section .hero-content h3 {
+      color: #2F5FA8 !important;
+      text-shadow: none !important;
+   }
+}

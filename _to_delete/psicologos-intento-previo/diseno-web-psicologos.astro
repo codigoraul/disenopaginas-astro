@@ -1,0 +1,568 @@
+---
+import Layout from '../layouts/PsicologosLayout.astro';
+const WA_LINK = "https://wa.me/56961765268?text=" + encodeURIComponent("Hola, quiero una página web para mi consulta de psicología");
+---
+
+<Layout>
+
+<!-- ══════════════════════════════════════
+     HERO CON SLIDER
+══════════════════════════════════════ -->
+<section id="inicio" class="relative overflow-hidden h-[660px]">
+  <!-- Slider de imágenes de fondo -->
+  <div class="hero-slider absolute inset-0">
+    <div class="hero-slide active absolute inset-0 bg-cover bg-center bg-no-repeat transition-opacity duration-1000" style="background-image: url('/diseno-web-psicologos/images/slider-1.webp');"></div>
+    <div class="hero-slide absolute inset-0 bg-cover bg-center bg-no-repeat transition-opacity duration-1000" style="background-image: url('/diseno-web-psicologos/images/slider-2.webp');"></div>
+    <div class="hero-slide absolute inset-0 bg-cover bg-center bg-no-repeat transition-opacity duration-1000" style="background-image: url('/diseno-web-psicologos/images/slider-3.webp');"></div>
+  </div>
+  
+  <!-- Overlay claro -->
+  <div class="absolute inset-0 bg-white/50 z-[3]"></div>
+  
+  <!-- Contenido dinámico de cada slide -->
+  <div class="relative max-w-7xl mx-auto px-6 lg:px-10 py-16 lg:py-20 grid lg:grid-cols-2 gap-16 items-center h-full z-[5]">
+    <div>
+      <span class="inline-block text-[#0045A7] text-xs font-semibold tracking-[0.2em] uppercase mb-8">
+        Especialistas en salud mental &middot; Todo Chile
+      </span>
+      
+      <!-- Slide 1: Diseño Web para Psicólogos -->
+      <div class="hero-content active" data-content="0">
+        <h1 class="font-display text-5xl lg:text-6xl font-bold text-[#0045A7] leading-tight mb-6">
+          Diseño web para<br/>
+          <span class="text-[#1B2A4A]">psicólogos</span><br/>
+          en Chile
+        </h1>
+        <p class="text-lg text-slate-700 leading-relaxed mb-10 max-w-lg">
+          Páginas web profesionales para psicólogos clínicos. Tu sitio listo en <strong class="text-[#0045A7] font-semibold">7 días</strong>,
+          optimizado para que tus pacientes te encuentren en Google.
+        </p>
+      </div>
+
+      <!-- Slide 2: Páginas Web para Psiquiatras -->
+      <div class="hero-content" data-content="1">
+        <h1 class="font-display text-5xl lg:text-6xl font-bold text-[#0045A7] leading-tight mb-6">
+          Páginas web para<br/>
+          <span class="text-[#1B2A4A]">psiquiatras</span><br/>
+          profesionales
+        </h1>
+        <p class="text-lg text-slate-700 leading-relaxed mb-10 max-w-lg">
+          Desarrollo web especializado para consultas psiquiátricas. Diseño moderno con <strong class="text-[#0045A7] font-semibold">SEO optimizado</strong>
+          para aparecer en las primeras búsquedas de Google.
+        </p>
+      </div>
+
+      <!-- Slide 3: Sitios Web Consultas de Psicología -->
+      <div class="hero-content" data-content="2">
+        <h1 class="font-display text-5xl lg:text-6xl font-bold text-[#0045A7] leading-tight mb-6">
+          Sitios web para<br/>
+          <span class="text-[#1B2A4A]">consultas de psicología</span><br/>
+          y salud mental
+        </h1>
+        <p class="text-lg text-slate-700 leading-relaxed mb-10 max-w-lg">
+          Creamos tu presencia digital profesional. <strong class="text-[#0045A7] font-semibold">Atrae más pacientes</strong>
+          con una página web rápida, moderna y posicionada en buscadores.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-4 mb-10">
+        <a href={WA_LINK} target="_blank" rel="noopener"
+           class="bg-[#0045A7] hover:bg-[#003580] text-white font-semibold text-base px-8 py-4 rounded-lg transition-all duration-200 inline-block shadow-lg shadow-[#0045A7]/20 hover:shadow-[#0045A7]/30">
+          Quiero mi página web
+        </a>
+        <a href="#servicios"
+           class="border-2 border-[#0045A7]/40 hover:border-[#0045A7] text-[#0045A7] hover:text-[#0045A7] font-medium text-base px-8 py-4 rounded-lg transition-all duration-200 inline-block bg-white/50 backdrop-blur-sm">
+          Ver qué incluye
+        </a>
+      </div>
+      <div class="flex flex-wrap gap-8 text-sm text-slate-600">
+        <span class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-[#0045A7]"></span>Sin mensualidades</span>
+        <span class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-[#0045A7]"></span>Dominio .cl incluido</span>
+        <span class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-[#0045A7]"></span>Soporte post-entrega</span>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Controles del slider -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-3 z-10">
+    <button class="slider-dot w-3 h-3 rounded-full bg-[#0045A7]/30 hover:bg-[#0045A7]/60 transition-all duration-300 active" data-slide="0" aria-label="Slide 1"></button>
+    <button class="slider-dot w-3 h-3 rounded-full bg-[#0045A7]/30 hover:bg-[#0045A7]/60 transition-all duration-300" data-slide="1" aria-label="Slide 2"></button>
+    <button class="slider-dot w-3 h-3 rounded-full bg-[#0045A7]/30 hover:bg-[#0045A7]/60 transition-all duration-300" data-slide="2" aria-label="Slide 3"></button>
+  </div>
+  
+  <!-- Flechas de navegación -->
+  <button class="slider-prev absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-[#0045A7]/20 hover:bg-[#0045A7]/40 backdrop-blur-sm flex items-center justify-center text-[#0045A7] transition-all duration-300 z-10" aria-label="Anterior">
+    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+  </button>
+  <button class="slider-next absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-[#0045A7]/20 hover:bg-[#0045A7]/40 backdrop-blur-sm flex items-center justify-center text-[#0045A7] transition-all duration-300 z-10" aria-label="Siguiente">
+    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+  </button>
+</section>
+
+<!-- ══════════════════════════════════════
+     PROBLEMA / SOLUCIÓN
+══════════════════════════════════════ -->
+<section class="py-24 bg-white" id="problema">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="text-center mb-16">
+      <span class="inline-block text-[#0045A7] text-xs font-semibold tracking-[0.2em] uppercase mb-4">Compara</span>
+      <h2 class="font-display text-4xl lg:text-5xl font-bold text-[#1B2A4A] mb-4">¿Por qué necesitas tu<br/>propia página web?</h2>
+      <p class="text-slate-500 text-lg max-w-2xl mx-auto">El 85% de los pacientes buscan psicólogos en Google antes de agendar una cita. Sin página web, no existes para ellos.</p>
+    </div>
+    <div class="grid lg:grid-cols-2 gap-8">
+      <div class="bg-white rounded-2xl border border-slate-200 p-8 shadow-sm">
+        <h3 class="text-xl font-semibold text-slate-700 mb-6 pb-3 border-b border-slate-100">Sin página propia</h3>
+        <ul class="space-y-4">
+          {[
+            "Dependes solo de recomendaciones boca a boca para conseguir pacientes",
+            "Los pacientes no pueden verificar tu experiencia o especializaciones",
+            "No apareces cuando buscan 'psicólogo en tu ciudad' en Google",
+            "Pierdes pacientes que buscan profesionales con presencia digital",
+            "No puedes mostrar tu enfoque terapéutico ni generar confianza previa",
+          ].map(item => (
+            <li class="flex gap-3 items-start text-slate-500 text-sm">
+              <span class="w-5 h-5 rounded-full bg-red-50 text-red-400 flex items-center justify-center flex-shrink-0 mt-0.5 text-xs font-bold">✕</span>
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="bg-[#F7FAFF] rounded-2xl border border-[#0045A7]/15 p-8 shadow-sm">
+        <h3 class="text-xl font-semibold text-[#0045A7] mb-6 pb-3 border-b border-[#0045A7]/10">Con tu página web propia</h3>
+        <ul class="space-y-4">
+          {[
+            "Pacientes te encuentran en Google buscando psicólogo + tu ciudad",
+            "Transmites profesionalismo con tu perfil, especialidades y enfoque",
+            "Contacto directo por WhatsApp — el paciente agenda en minutos",
+            "Tu marca profesional: tu nombre, tu imagen, tu identidad",
+            "Llenas tu agenda las 24 horas, incluso mientras duermes",
+          ].map(item => (
+            <li class="flex gap-3 items-start text-slate-600 text-sm font-medium">
+              <span class="w-5 h-5 rounded-full bg-[#0045A7] text-white flex items-center justify-center flex-shrink-0 mt-0.5 text-xs font-bold">✓</span>
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     SERVICIOS
+══════════════════════════════════════ -->
+<section class="py-24 bg-[#F7FAFF]" id="servicios">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="text-center mb-16">
+      <span class="inline-block text-[#0045A7] text-xs font-semibold tracking-[0.2em] uppercase mb-4">Qué incluye</span>
+      <h2 class="font-display text-4xl lg:text-5xl font-bold text-[#1B2A4A] mb-4">Todo listo desde el primer día</h2>
+      <p class="text-slate-500 text-lg max-w-xl mx-auto">Sin complicaciones técnicas. Tu página profesional lista para recibir pacientes.</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      {[
+        ["Diseño Personalizado", "Página web con tu imagen, colores y estilo profesional. Transmite confianza y seriedad desde el primer clic.", true],
+        ["Sección Sobre Mí", "Presenta tu formación, experiencia, enfoque terapéutico y especialidades de forma profesional y cercana.", false],
+        ["100% Responsive", "Diseño perfecto en celular, tablet y computador. El 75% de tus pacientes te busca desde el móvil.", false],
+        ["Ultra Rápido", "Tecnología Astro JS moderna. Carga en menos de 1 segundo para mejor experiencia y SEO.", false],
+        ["Botón de WhatsApp", "Contacto directo e inmediato. El paciente te escribe en un clic desde cualquier sección de la web.", false],
+        ["SEO Local Chile", "Optimizado para aparecer en Google cuando busquen 'psicólogo en [tu ciudad]'. Schema.org y metadatos incluidos.", false],
+        ["Sección de Servicios", "Detalla tus áreas: terapia individual, de pareja, infantil, evaluaciones, etc. Cada servicio con su descripción.", false],
+        ["Hosting + Dominio .cl", "Incluido por 1 año. Certificado SSL (candado de seguridad) sin costo adicional.", false],
+      ].map(([titulo, desc, featured]) => (
+        <div class={`group p-6 rounded-2xl border transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg ${featured ? 'bg-[#0045A7] border-[#0045A7] text-white shadow-lg shadow-[#0045A7]/15' : 'bg-white border-slate-200 hover:border-[#0045A7]/30'}`}>
+          <h3 class={`font-semibold text-base mb-3 ${featured ? 'text-white' : 'text-slate-700'}`}>{titulo}</h3>
+          <p class={`text-sm leading-relaxed ${featured ? 'text-blue-100/80' : 'text-slate-500'}`}>{desc}</p>
+          <div class={`inline-block mt-4 text-xs font-semibold tracking-wider uppercase px-3 py-1 rounded-full ${featured ? 'bg-[#7EC8E3] text-[#1B2A4A]' : 'bg-slate-100 text-slate-500 group-hover:bg-[#0045A7]/10 group-hover:text-[#0045A7]'} transition-colors`}>
+            Incluido
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     PORTAFOLIO
+══════════════════════════════════════ -->
+<section class="py-24 bg-gradient-to-b from-white to-[#F7FAFF]" id="portafolio">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="text-center mb-16">
+      <span class="inline-block text-[#0045A7] text-xs font-semibold tracking-[0.2em] uppercase mb-4">Nuestro trabajo</span>
+      <h2 class="font-display text-4xl lg:text-5xl font-bold text-[#1B2A4A] mb-4">Portafolio</h2>
+      <p class="text-slate-500 text-lg max-w-2xl mx-auto">Páginas web profesionales diseñadas para psicólogos y profesionales de la salud mental.</p>
+    </div>
+    
+    <div class="grid lg:grid-cols-1 gap-8 max-w-4xl mx-auto">
+      <a href="https://disenopaginas.cl/psicologos/lavanda-tierra/" target="_blank" rel="noopener" class="group bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 border border-slate-100 hover:border-[#0045A7]/30">
+        <div class="grid md:grid-cols-2 gap-0">
+          <div class="p-8 lg:p-12 flex flex-col justify-center">
+            <span class="inline-block text-[#0045A7] text-xs font-semibold tracking-[0.2em] uppercase mb-3">Psicología</span>
+            <h3 class="font-display text-2xl lg:text-3xl font-bold text-[#1B2A4A] mb-4 group-hover:text-[#0045A7] transition-colors">Dra. Valentina Mora</h3>
+            <p class="text-slate-600 leading-relaxed mb-6">Página web profesional para consulta de psicología con diseño moderno, optimizado para conversión y posicionamiento SEO.</p>
+            <div class="flex flex-wrap gap-2 mb-6">
+              <span class="px-3 py-1 bg-[#0045A7]/10 text-[#0045A7] text-xs font-medium rounded-full">Diseño moderno</span>
+              <span class="px-3 py-1 bg-[#0045A7]/10 text-[#0045A7] text-xs font-medium rounded-full">SEO optimizado</span>
+              <span class="px-3 py-1 bg-[#0045A7]/10 text-[#0045A7] text-xs font-medium rounded-full">Responsive</span>
+            </div>
+            <div class="inline-flex items-center gap-2 text-[#0045A7] font-semibold group-hover:gap-3 transition-all">
+              Ver proyecto 
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </div>
+          </div>
+          <div class="relative bg-cover bg-center min-h-[300px] md:min-h-[400px] overflow-hidden" style="background-image: url('./images/lavanda-tierra.jpg');">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#1B2A4A]/80 via-[#1B2A4A]/40 to-transparent"></div>
+            <div class="relative h-full flex items-end p-8">
+              <div class="text-white">
+                <p class="font-semibold text-lg mb-1">Lavanda Tierra</p>
+                <p class="text-white/80 text-sm">Psicoterapia Individual</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     CASO DE ÉXITO
+══════════════════════════════════════ -->
+<section class="py-24 bg-white" id="caso-exito">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="text-center mb-16">
+      <span class="inline-block text-[#0045A7] text-xs font-semibold tracking-[0.2em] uppercase mb-4">Caso de éxito</span>
+      <h2 class="font-display text-4xl lg:text-5xl font-bold text-[#1B2A4A] mb-4">Resultados reales</h2>
+      <p class="text-slate-500 text-lg">Mira lo que hemos logrado para profesionales de la salud mental.</p>
+    </div>
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <div class="bg-[#F7FAFF] rounded-2xl p-10 border border-[#0045A7]/10">
+        <h3 class="font-display text-2xl font-bold text-[#1B2A4A] mb-4">Consulta Psicológica Online</h3>
+        <p class="text-slate-500 text-sm leading-relaxed mb-6">Desarrollamos una página web profesional para una consulta de psicología, logrando posicionamiento en Google y un flujo constante de nuevos pacientes a través de WhatsApp.</p>
+        <div class="grid grid-cols-3 gap-6 mb-8">
+          <div class="text-center">
+            <div class="text-3xl font-bold text-[#0045A7]">+300%</div>
+            <div class="text-xs text-slate-400 mt-1">Consultas mensuales</div>
+          </div>
+          <div class="text-center">
+            <div class="text-3xl font-bold text-[#0045A7]">Top 5</div>
+            <div class="text-xs text-slate-400 mt-1">Google Local</div>
+          </div>
+          <div class="text-center">
+            <div class="text-3xl font-bold text-[#0045A7]">7 días</div>
+            <div class="text-xs text-slate-400 mt-1">Entrega</div>
+          </div>
+        </div>
+        <a href="https://ckdelap.cl/" target="_blank" rel="noopener"
+           class="inline-flex items-center gap-2 text-[#0045A7] font-semibold text-sm hover:underline">
+          Ver proyecto en vivo
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+      </div>
+      <div class="space-y-6">
+        <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+          <p class="text-slate-600 text-sm leading-relaxed italic">"Desde que tengo mi página web, recibo pacientes nuevos todas las semanas por WhatsApp. Ya no dependo solo de las recomendaciones."</p>
+          <div class="mt-4 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-[#0045A7]/10 flex items-center justify-center text-[#0045A7] font-bold text-sm">P</div>
+            <div>
+              <div class="font-semibold text-slate-700 text-sm">Psicóloga Clínica</div>
+              <div class="text-xs text-slate-400">Santiago, Chile</div>
+            </div>
+          </div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+          <p class="text-slate-600 text-sm leading-relaxed italic">"Lo mejor es que aparezco en Google cuando buscan psicólogo en mi ciudad. La inversión se pagó sola el primer mes."</p>
+          <div class="mt-4 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-[#0045A7]/10 flex items-center justify-center text-[#0045A7] font-bold text-sm">M</div>
+            <div>
+              <div class="font-semibold text-slate-700 text-sm">Psicólogo Infanto-Juvenil</div>
+              <div class="text-xs text-slate-400">Temuco, Chile</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     TARIFAS
+══════════════════════════════════════ -->
+<section class="py-24 bg-[#1B2A4A]" id="tarifas">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="text-center mb-16">
+      <span class="inline-block text-[#7EC8E3] text-xs font-semibold tracking-[0.2em] uppercase mb-4">Inversión</span>
+      <h2 class="font-display text-4xl lg:text-5xl font-bold text-white mb-4">Planes transparentes</h2>
+      <p class="text-white/40 text-lg">Elige el plan que mejor se adapte a tu consulta.</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+      {[
+        {
+          nombre: "Plan Esencial", sub: "Ideal para comenzar tu presencia digital", precio: "$220.000",
+          nota: "Pago único", destacado: false,
+          items: [
+            "Diseño web profesional personalizado",
+            "Secciones: Sobre Mí, Servicios, Contacto",
+            "100% Responsive (móvil + desktop)",
+            "Botón de WhatsApp integrado",
+            "Optimización SEO básica",
+            "Dominio .cl + Hosting 3 GB sin SSD (1 año)",
+            "Certificado SSL incluido",
+            "Entrega en 7 días",
+          ],
+        },
+        {
+          nombre: "Plan Intermedio", sub: "El equilibrio perfecto para tu consulta", precio: "$320.000",
+          nota: "Pago único · Incluye todo del Esencial +", destacado: true,
+          items: [
+            "Hasta 6 secciones personalizadas",
+            "Hosting 5 GB SSD (1 año)",
+            "SEO intermedio + Google My Business",
+            "Sección de testimonios de pacientes",
+            "Formulario de contacto con respuesta automática",
+          ],
+        },
+        {
+          nombre: "Plan Avanzado", sub: "Máxima visibilidad y funcionalidades", precio: "$420.000",
+          nota: "Pago único · Incluye todo del Intermedio +", destacado: false,
+          items: [
+            "Hasta 10 secciones personalizadas",
+            "Blog integrado con artículos de psicología",
+            "Sistema de reserva de citas online",
+            "SEO avanzado",
+            "Chat en vivo (JivoSite)",
+            "Soporte prioritario 30 días",
+          ],
+        },
+      ].map(plan => (
+        <div class={plan.destacado
+          ? "bg-gradient-to-br from-[#0045A7] to-[#003580] rounded-2xl p-8 border-2 border-[#7EC8E3]/30 relative overflow-hidden"
+          : "bg-white rounded-2xl p-8 border-2 border-slate-200 hover:border-[#0045A7]/30 transition-all duration-200"}>
+          {plan.destacado && (
+            <div class="absolute top-4 right-4">
+              <span class="bg-[#7EC8E3] text-[#0045A7] text-xs font-bold px-3 py-1 rounded-full">MÁS ELEGIDO</span>
+            </div>
+          )}
+          <div class="mb-6">
+            <h3 class={`text-2xl font-bold mb-2 ${plan.destacado ? "text-white" : "text-slate-800"}`}>{plan.nombre}</h3>
+            <p class={`text-sm ${plan.destacado ? "text-white/70" : "text-slate-500"}`}>{plan.sub}</p>
+          </div>
+          <div class="mb-8">
+            <div class="flex items-baseline gap-2 mb-2">
+              <span class={`text-lg ${plan.destacado ? "text-white/70" : "text-slate-600"}`}>Desde</span>
+              <span class={`text-4xl lg:text-5xl font-bold ${plan.destacado ? "text-white" : "text-[#0045A7]"}`}>{plan.precio}</span>
+            </div>
+            <p class={`text-sm ${plan.destacado ? "text-white/70" : "text-slate-600"}`}>{plan.nota}</p>
+          </div>
+          <ul class="space-y-4 mb-8">
+            {plan.items.map(item => (
+              <li class="flex items-start gap-3">
+                <svg class={`w-5 h-5 flex-shrink-0 mt-0.5 ${plan.destacado ? "text-[#7EC8E3]" : "text-[#0045A7]"}`} fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                <span class={plan.destacado ? "text-white" : "text-slate-700"}>{item}</span>
+              </li>
+            ))}
+          </ul>
+          <a href={WA_LINK} target="_blank" rel="noopener"
+             class={`block w-full text-center px-8 py-4 rounded-lg transition-all duration-200 ${plan.destacado
+               ? "bg-[#7EC8E3] hover:bg-[#7EC8E3]/90 text-[#0045A7] font-bold shadow-lg shadow-[#7EC8E3]/30"
+               : "bg-[#0045A7] hover:bg-[#003580] text-white font-semibold shadow-lg shadow-[#0045A7]/20"}`}>
+            Solicitar {plan.nombre}
+          </a>
+        </div>
+      ))}
+    </div>
+    <p class="text-center text-white/40 text-sm mt-12">Aceptamos transferencia, WebPay y tarjetas de crédito/débito</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     FAQ
+══════════════════════════════════════ -->
+<section class="py-24 bg-[#F7FAFF]" id="faq">
+  <div class="max-w-3xl mx-auto px-6">
+    <div class="text-center mb-16">
+      <span class="inline-block text-[#0045A7] text-xs font-semibold tracking-[0.2em] uppercase mb-4">Preguntas frecuentes</span>
+      <h2 class="font-display text-4xl lg:text-5xl font-bold text-[#1B2A4A]">Todo lo que necesitas saber</h2>
+    </div>
+    <div class="space-y-3">
+      {[
+        ["¿Cuánto tiempo demora tener mi página lista?", "El tiempo de entrega es de 5 a 7 días hábiles desde que recibimos tu contenido (textos, fotos, logo). En algunos casos podemos entregar antes."],
+        ["¿Necesito saber de tecnología para administrar la web?", "No, para nada. Nosotros nos encargamos de todo lo técnico. Si necesitas cambiar un texto o imagen, te ayudamos sin costo adicional."],
+        ["¿Puedo mostrar mis especialidades y áreas de atención?", "Sí, creamos secciones detalladas para cada área: terapia individual, de pareja, infantil, evaluaciones psicológicas, etc. Con descripción y enfoque."],
+        ["¿La página aparecerá cuando busquen psicólogo en mi ciudad?", "Ese es el objetivo principal. Configuramos SEO local completo: metadatos, Schema.org y velocidad óptima. Con el Plan Avanzado también configuramos Google My Business."],
+        ["¿Qué pasa después del primer año con el hosting?", "El hosting y dominio se renuevan anualmente a un costo muy accesible. Te avisamos con anticipación para que no tengas sorpresas."],
+        ["¿Trabajan en todo Chile?", "Sí — desde Arica hasta Punta Arenas. Trabajamos 100% remoto por videollamada y WhatsApp, la ubicación no importa."],
+        ["¿Puedo agregar un sistema de reserva de citas?", "Sí, en el Plan Avanzado incluimos integración con sistema de reservas online para que tus pacientes agenden directamente desde tu página web."],
+      ].map(([pregunta, respuesta]) => (
+        <details class="group bg-white rounded-xl border border-slate-200 hover:border-[#0045A7]/30 hover:shadow-sm transition-all duration-200">
+          <summary class="flex justify-between items-center px-6 py-5 cursor-pointer list-none">
+            <span class="font-medium text-slate-700 text-base pr-4 group-open:text-[#0045A7]">{pregunta}</span>
+            <span class="text-[#0045A7] text-2xl flex-shrink-0 font-light transition-transform duration-200 group-open:rotate-45">+</span>
+          </summary>
+          <div class="px-6 pb-6 text-slate-500 text-sm leading-relaxed border-t border-slate-100 pt-4">
+            {respuesta}
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     STATS
+══════════════════════════════════════ -->
+<section class="bg-[#646778]">
+  <div class="max-w-5xl mx-auto px-6 grid grid-cols-2 lg:grid-cols-4 divide-x divide-white/15">
+    {[
+      ["+50", "Psicólogos activos"],
+      ["7", "Días de entrega"],
+      ["98%", "PageSpeed Score"],
+      ["16", "Regiones de Chile"],
+    ].map(([num, label]) => (
+      <div class="text-center py-10 px-6">
+        <div class="text-4xl font-display font-bold text-white mb-1">{num}</div>
+        <div class="text-blue-200/60 text-sm">{label}</div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     CTA FINAL
+══════════════════════════════════════ -->
+<section class="py-28 bg-[#0045A7] text-center relative overflow-hidden" id="contacto">
+  <div class="absolute inset-0 pointer-events-none">
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-[#7EC8E3] opacity-10 blur-[120px] rounded-full"></div>
+  </div>
+  <div class="relative max-w-3xl mx-auto px-6">
+    <h2 class="font-display text-4xl lg:text-5xl font-bold text-white mb-6">
+      ¿Listo para llenar tu<br/>agenda de pacientes?
+    </h2>
+    <p class="text-blue-100/70 text-lg mb-10 leading-relaxed">
+      Cotizamos en menos de 24 horas. Tu página puede estar lista en 7 días.
+    </p>
+    <div class="flex flex-wrap gap-4 justify-center">
+      <a href={WA_LINK} target="_blank" rel="noopener"
+         class="bg-white hover:bg-[#7EC8E3] text-[#0045A7] font-semibold text-lg px-10 py-4 rounded-lg transition-all duration-200 inline-block shadow-lg shadow-black/10">
+        Escribir por WhatsApp
+      </a>
+      <a href="mailto:codigoraul@gmail.com"
+         class="border border-white/30 hover:border-white text-white font-medium text-lg px-10 py-4 rounded-lg transition-all duration-200 inline-block">
+        Enviar correo
+      </a>
+    </div>
+    <p class="text-blue-200/40 text-sm mt-8">Psicólogos y consultas de psicología · Todo Chile</p>
+  </div>
+</section>
+
+<!-- Schema.org FAQPage para SEO -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"¿Cuánto cuesta una página web para psicólogo?","acceptedAnswer":{"@type":"Answer","text":"Nuestros proyectos parten desde $220.000 CLP el desarrollo inicial. Sin costos ocultos. Cotización personalizada por WhatsApp en menos de 24 horas."}},
+    {"@type":"Question","name":"¿Cuánto tiempo demora tener mi página lista?","acceptedAnswer":{"@type":"Answer","text":"El tiempo de entrega es de 5 a 7 días hábiles desde que recibimos tu contenido. En algunos casos podemos entregar antes."}},
+    {"@type":"Question","name":"¿La página aparecerá cuando busquen psicólogo en mi ciudad?","acceptedAnswer":{"@type":"Answer","text":"Sí. Configuramos SEO local completo: metadatos, Schema.org, Google Business Profile y velocidad de carga óptima."}}
+  ]
+}
+</script>
+
+<!-- Estilos para el slider -->
+<style>
+  .hero-slide {
+    opacity: 0;
+    z-index: 1;
+  }
+  .hero-slide.active {
+    opacity: 1;
+    z-index: 2;
+  }
+  .hero-content {
+    display: none !important;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+  }
+  .hero-content.active {
+    display: block !important;
+    opacity: 1 !important;
+    animation: fadeInUp 0.8s ease-out;
+  }
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .slider-dot.active {
+    background-color: #0045A7 !important;
+    width: 2rem !important;
+  }
+</style>
+
+<!-- JavaScript para el slider -->
+<script>
+  let currentSlide = 0;
+  const slides = document.querySelectorAll('.hero-slide');
+  const contents = document.querySelectorAll('.hero-content');
+  const dots = document.querySelectorAll('.slider-dot');
+  const totalSlides = slides.length;
+  let autoplayInterval: number;
+
+  function showSlide(index: number) {
+    slides.forEach(slide => slide.classList.remove('active'));
+    contents.forEach(content => content.classList.remove('active'));
+    dots.forEach(dot => dot.classList.remove('active'));
+    
+    currentSlide = (index + totalSlides) % totalSlides;
+    
+    slides[currentSlide].classList.add('active');
+    contents[currentSlide].classList.add('active');
+    dots[currentSlide].classList.add('active');
+  }
+
+  function nextSlide() {
+    showSlide(currentSlide + 1);
+  }
+
+  function prevSlide() {
+    showSlide(currentSlide - 1);
+  }
+
+  function startAutoplay() {
+    autoplayInterval = setInterval(nextSlide, 5000) as unknown as number;
+  }
+
+  function stopAutoplay() {
+    clearInterval(autoplayInterval);
+  }
+
+  document.querySelector('.slider-next')?.addEventListener('click', () => {
+    nextSlide();
+    stopAutoplay();
+    startAutoplay();
+  });
+
+  document.querySelector('.slider-prev')?.addEventListener('click', () => {
+    prevSlide();
+    stopAutoplay();
+    startAutoplay();
+  });
+
+  dots.forEach((dot, index) => {
+    dot.addEventListener('click', () => {
+      showSlide(index);
+      stopAutoplay();
+      startAutoplay();
+    });
+  });
+
+  startAutoplay();
+</script>
+
+</Layout>

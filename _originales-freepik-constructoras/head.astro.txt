@@ -1,0 +1,247 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const servicios = [
+  {"icon": "building-skyscraper", "t": "Sitio Web Corporativo", "d": "Una web sólida y profesional que transmite la trayectoria, capacidad técnica y respaldo de su empresa constructora o de ingeniería.", "li": ["Diseño corporativo a medida", "Imagen de solidez y confianza", "Versión móvil impecable"]},
+  {"icon": "photo", "t": "Portafolio de Obras y Proyectos", "d": "Fichas de proyecto con fotografías, mandante, ubicación, metros cuadrados y alcance, para que sus obras hablen por usted.", "li": ["Galerías por proyecto", "Filtros por tipo de obra", "Fotos optimizadas que cargan rápido"]},
+  {"icon": "file-certificate", "t": "Presentación para Licitaciones", "d": "Muestre certificaciones, experiencia, equipo profesional y políticas de seguridad que piden mandantes y licitaciones públicas y privadas.", "li": ["Certificaciones ISO y registros", "Dossier o brochure descargable", "Políticas de seguridad y calidad"]},
+  {"icon": "search", "t": "SEO para Constructoras", "d": "Posicionamiento en Google para aparecer cuando buscan \"constructora en [su ciudad]\" o el servicio de ingeniería que usted ofrece.", "li": ["SEO local por ciudad y región", "Páginas por servicio", "Ficha de Google Business Profile"]},
+  {"icon": "message-dots", "t": "Cotizaciones y Captación de Mandantes", "d": "Formularios de cotización y contacto directo por WhatsApp para que los clientes le pidan presupuesto sin fricción.", "li": ["Formulario de cotización", "Botón de WhatsApp", "Avisos al correo corporativo"]},
+  {"icon": "users", "t": "Trabaje con Nosotros y Proveedores", "d": "Secciones para recibir postulaciones de personal y registrar proveedores y subcontratistas de forma ordenada.", "li": ["Postulaciones con CV", "Registro de proveedores", "Correos corporativos con su dominio"]}
+];
+const tipos = [
+  {"icon": "building", "t": "Constructoras e Inmobiliarias", "d": "Edificación, viviendas y proyectos inmobiliarios"},
+  {"icon": "ruler-measure", "t": "Ingeniería Civil y Estructural", "d": "Cálculo, diseño y consultoría de proyectos"},
+  {"icon": "bolt", "t": "Ingeniería Eléctrica", "d": "Proyectos en BT y MT, montaje e instalaciones"},
+  {"icon": "road", "t": "Obras Civiles", "d": "Movimiento de tierra, pavimentos y obras viales"},
+  {"icon": "settings", "t": "Montaje Industrial", "d": "Estructuras, piping y mantención industrial"},
+  {"icon": "home-cog", "t": "Remodelaciones y Arquitectura", "d": "Diseño, ampliaciones y terminaciones"}
+];
+const regiones = [
+  {"n": "01", "t": "Norte", "d": "Arica, Iquique, Antofagasta, Calama, Copiapó y La Serena, con foco en construcción y montaje para la industria", "m": ["Antofagasta", "Calama", "La Serena"]},
+  {"n": "02", "t": "Centro", "d": "Santiago, Valparaíso, Viña del Mar, Rancagua, Talca y Concepción", "m": ["Santiago", "Viña del Mar", "Concepción"]},
+  {"n": "03", "t": "Sur", "d": "Temuco, Valdivia, Osorno, Puerto Montt y la Patagonia", "m": ["Temuco", "Valdivia", "Puerto Montt"]}
+];
+const proyectos = [
+  {"img": "constructorazteca", "t": "Constructora Azteca", "d": "Página web empresa constructora", "u": "constructorazteca.cl"},
+  {"img": "ingenieriamym", "t": "Ingeniería MyM", "d": "Diseño web empresa de ingeniería", "u": "ingenieriamym.cl"},
+  {"img": "hielos-sur", "t": "Hielos del Sur", "d": "Mobiliario urbano: diseño, construcción e instalación", "u": "hielosdelsur.cl"},
+  {"img": "maxop", "t": "Maxop", "d": "Proyectos eléctricos en BT y MT", "u": "maxop.cl"},
+  {"img": "wps", "t": "WPS Pipelines", "d": "Tuberías de pipeline y estaciones", "u": "wps.cl"},
+  {"img": "emcl", "t": "Estándares Mineros Chile", "d": "Control de calidad minero", "u": "emcl.cl"}
+];
+const razones = [
+  {"icon": "award", "t": "Experiencia en el Rubro", "d": "Hemos desarrollado sitios para constructoras, empresas de ingeniería eléctrica, montaje y obras civiles en distintas regiones de Chile."},
+  {"icon": "photo-check", "t": "Sus Obras como Prueba", "d": "Estructuramos el sitio para mostrar proyectos ejecutados, mandantes y certificaciones: lo que un cliente revisa antes de contratar."},
+  {"icon": "edit", "t": "Web Autoadministrable", "d": "Panel simple para publicar nuevas obras, fotos y noticias sin depender de un programador."},
+  {"icon": "bolt", "t": "Rápida, hecha en Astro JS", "d": "Sitios livianos que cargan en menos de 1 segundo, incluso con galerías de fotos, con mejor experiencia y mejor posicionamiento en Google."},
+  {"icon": "map-pin", "t": "SEO Local y por Servicio", "d": "Textos y páginas pensados para que lo encuentren por ciudad y por tipo de obra o servicio de ingeniería."}
+];
+const faq = [
+  {"q": "¿Cuánto cuesta una página web para una constructora o empresa de ingeniería?", "a": "Depende del alcance: un sitio corporativo con servicios, proyectos y contacto parte en el rango de nuestras tarifas web, y los proyectos con portafolio de obras extenso, varias páginas por servicio o área de proveedores se cotizan a medida. Escríbanos y le enviamos una propuesta sin costo."},
+  {"q": "¿Cómo hago para aparecer en Google cuando buscan \"constructora\" en mi ciudad?", "a": "Combinamos un sitio rápido y bien estructurado con SEO local: ficha de Google Business Profile, páginas por servicio y por zona, y textos con la ciudad y los tipos de obra que usted ejecuta. Así compite por búsquedas como \"constructora en Temuco\" o \"empresa de ingeniería eléctrica en Antofagasta\"."},
+  {"q": "¿Puedo mostrar mis obras y proyectos con fotos?", "a": "Sí. Creamos fichas de proyecto con galería de fotos, mandante, ubicación, superficie y alcance de los trabajos. Las imágenes se optimizan para que el sitio siga cargando rápido aunque tenga muchas fotos, y usted puede agregar nuevas obras desde el panel."},
+  {"q": "¿La web sirve para presentarme a licitaciones y nuevos mandantes?", "a": "Sí. Incluimos secciones de experiencia, certificaciones, equipo profesional y políticas de seguridad y calidad, además de un dossier o brochure descargable. Es lo que revisa un mandante antes de invitarlo a cotizar."},
+  {"q": "¿Cuánto tiempo toma tener lista la página web?", "a": "Un sitio corporativo para constructora o empresa de ingeniería suele estar listo entre 2 y 4 semanas, según la cantidad de proyectos y contenido. Le pedimos fotos, logos y datos de obras, y nosotros nos encargamos del diseño, los textos base y la puesta en línea."},
+  {"q": "¿Incluye dominio, hosting y correos corporativos?", "a": "Le ayudamos con el dominio .cl, el hosting y la configuración de correos corporativos con el nombre de su empresa (por ejemplo contacto@suconstructora.cl), para que proyecte una imagen profesional ante clientes y mandantes."}
+];
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+const serviceLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Diseño web para constructoras y empresas de ingeniería',
+  serviceType: 'Diseño de páginas web',
+  description: 'Diseño de páginas web profesionales y posicionamiento SEO para constructoras, inmobiliarias y empresas de ingeniería en Chile.',
+  areaServed: { '@type': 'Country', name: 'Chile' },
+  url: 'https://diseñopaginas.cl/diseno-web-constructoras-ingenieria',
+  provider: { '@type': 'Organization', name: 'DiseñoPaginas.cl', url: 'https://diseñopaginas.cl/', telephone: '+56961765268' },
+};
+const banda = ["Constructoras", "Ingeniería civil", "Obras civiles", "Ingeniería eléctrica", "Montaje industrial", "Movimiento de tierra", "Inmobiliarias", "Arquitectura"];
+---
+
+<Layout
+  title="Diseño Web para Constructoras e Ingeniería en Chile | Páginas Web"
+  description="Diseño web para constructoras y empresas de ingeniería en Chile. Sitios rápidos con portafolio de obras, SEO local y formularios de cotización. ¡Cotice gratis!"
+  keywords="diseño web constructoras, página web constructora, diseño web empresas de ingeniería, sitio web constructora Chile, páginas web ingeniería, diseño web inmobiliarias"
+  navItems={[
+    { label: "Servicios", href: "#servicios" },
+    { label: "Rubros", href: "#empresas" },
+    { label: "Proyectos", href: "#proyectos" },
+    { label: "Por qué elegirnos", href: "#por-que" },
+    { label: "Preguntas", href: "#faq" },
+    { label: "Cotizar", href: "#contacto" },
+  ]}
+  breadcrumbs={[{ name: "Diseño Web para Constructoras e Ingeniería", url: "https://diseñopaginas.cl/diseno-web-constructoras-ingenieria" }]}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+  <script type="application/ld+json" set:html={JSON.stringify(serviceLd)} />
+
+  <div class="mn">
+    <!-- HERO -->
+    <section class="mn-hero" id="inicio">
+      <div class="mn-wrap mn-hero__in">
+        <span class="mn-eyebrow">Especialistas en Construcción e Ingeniería</span>
+        <h1>Diseño Web para <em>Constructoras y Empresas de Ingeniería</em></h1>
+        <p class="mn-lead">
+          Creamos sitios web profesionales para constructoras, inmobiliarias y empresas de ingeniería que muestran sus obras, respaldan su experiencia ante mandantes y le traen nuevas cotizaciones desde Google. Más de 13 años diseñando páginas web en Chile.
+        </p>
+        <div class="mn-cta">
+          <a href="#contacto" class="mn-btn mn-btn--cu">Cotización Gratuita <i class="ti ti-arrow-right"></i></a>
+          <a href="#proyectos" class="mn-btn mn-btn--ghost">Ver Trabajos</a>
+        </div>
+        <ul class="mn-chips"><li><i class="ti ti-clock-check"></i> +13 años de experiencia</li><li><i class="ti ti-bolt"></i> Hecho en Astro JS · carga en menos de 1 s</li><li><i class="ti ti-edit"></i> Web autoadministrable</li></ul>
+      </div>
+    </section>
+
+    <!-- CINTA -->
+    <div class="mn-band" aria-hidden="true">
+      <div class="mn-band__t">
+        {[...banda, ...banda, ...banda].map(m => <span>{m}</span>)}
+      </div>
+    </div>
+
+    <!-- SERVICIOS -->
+    <section class="mn-sec" id="servicios">
+      <div class="mn-wrap">
+        <header class="mn-head">
+          <h2>Páginas Web para Constructoras que Generan Cotizaciones</h2>
+          <p>Soluciones digitales pensadas para empresas de construcción e ingeniería</p>
+        </header>
+        <div class="mn-grid mn-grid--3">
+          {servicios.map((s, i) => (
+            <article class="mn-card">
+              <span class="mn-num">{String(i + 1).padStart(2, '0')}</span>
+              <div class="mn-ico"><i class={`ti ti-${s.icon}`}></i></div>
+              <h3>{s.t}</h3>
+              <p>{s.d}</p>
+              <ul>{s.li.map(x => <li><i class="ti ti-check"></i>{x}</li>)}</ul>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- TIPOS -->
+    <section class="mn-sec mn-sec--dark" id="empresas">
+      <div class="mn-wrap mn-split">
+        <div class="mn-split__txt">
+          <header class="mn-head mn-head--left">
+            <h2>Diseño Web para Cada Tipo de Empresa del Rubro</h2>
+            <p>Desde constructoras e inmobiliarias hasta consultoras de ingeniería y contratistas</p>
+          </header>
+          <div class="mn-grid mn-grid--2">
+            {tipos.map(t => (
+              <div class="mn-tile">
+                <i class={`ti ti-${t.icon}`}></i>
+                <h3>{t.t}</h3>
+                <p>{t.d}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+        <figure class="mn-shots"><img src="/assets/img/constructoras/ingenieros.webp" alt="Ingenieros en terreno, diseño web para empresas de ingeniería" loading="lazy" width="960" height="640" /><img src="/assets/img/constructoras/planos.webp" alt="Revisión de planos en obra, página web para constructora" loading="lazy" width="960" height="640" /></figure>
+      </div>
+    </section>
+
+    <!-- COBERTURA -->
+    <section class="mn-sec" id="regiones">
+      <div class="mn-wrap">
+        <header class="mn-head">
+          <h2>Constructoras e Ingeniería en Todo Chile</h2>
+          <p>Trabajamos de forma remota con empresas de todas las regiones</p>
+        </header>
+        <div class="mn-grid mn-grid--3">
+          {regiones.map(r => (
+            <article class="mn-reg">
+              <span class="mn-reg__n">{r.n}</span>
+              <h3>{r.t}</h3>
+              <p>{r.d}</p>
+              <div class="mn-tags">{r.m.map(x => <span>{x}</span>)}</div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- PROYECTOS -->
+    <section class="mn-sec mn-sec--soft" id="proyectos">
+      <span id="portafolio-constructoras"></span>
+      <div class="mn-wrap">
+        <header class="mn-head">
+          <h2>Proyectos Web para Constructoras y Empresas de Ingeniería</h2>
+          <p>Sitios reales que hemos desarrollado para el rubro</p>
+        </header>
+        <div class="mn-grid mn-grid--3">
+          {proyectos.map(p => (
+            <a class="mn-proj" href={`https://${p.u}`} target="_blank" rel="noopener noreferrer">
+              <div class="mn-proj__img"><img src={`/assets/img/portafolio/${p.img}.webp`} alt={`Diseño web ${p.t}`} loading="lazy" width="480" height="285" /></div>
+              <div class="mn-proj__t"><strong>{p.t}</strong><span>{p.d}</span><em>{p.u} <i class="ti ti-arrow-up-right"></i></em></div>
+            </a>
+          ))}
+        </div>
+        <p class="mn-more"><a href="/portafolio">Ver todo el portafolio <i class="ti ti-arrow-right"></i></a></p>
+      </div>
+    </section>
+
+    <!-- POR QUÉ -->
+    <section class="mn-sec" id="por-que">
+      <div class="mn-wrap mn-split mn-split--rev">
+        <figure class="mn-shots"><img src="/assets/img/constructoras/laptop.webp" alt="Equipo de obra revisando el sitio web de la constructora" loading="lazy" width="960" height="639" /><img src="/assets/img/constructoras/equipo.webp" alt="Ingenieros revisando planos de un proyecto" loading="lazy" width="960" height="540" /></figure>
+        <div class="mn-split__txt">
+          <header class="mn-head mn-head--left">
+            <h2>¿Por qué elegirnos para la web de su constructora?</h2>
+          </header>
+          <div class="mn-list">
+            {razones.map(r => (
+              <div class="mn-li">
+                <div class="mn-ico mn-ico--sm"><i class={`ti ti-${r.icon}`}></i></div>
+                <div><h3>{r.t}</h3><p>{r.d}</p></div>
+              </div>
+            ))}
+          </div>
+          <p class="mn-xlink">¿Su empresa presta servicios a la minería? Vea nuestro <a href="/diseno-web-empresas-mineria">diseño web para empresas mineras</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="mn-sec mn-sec--soft" id="faq">
+      <div class="mn-wrap mn-wrap--narrow">
+        <header class="mn-head">
+          <h2>Preguntas frecuentes sobre diseño web para constructoras</h2>
+        </header>
+        <div class="mn-faq">
+          {faq.map(f => (
+            <details class="mn-faq__i">
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="mn-final" id="contacto">
+      <div class="mn-wrap">
+        <h2>¿Listo para conseguir más obras con su nueva página web?</h2>
+        <p>Déjenos sus datos y le escribimos por WhatsApp para una cotización gratuita</p>
+        <form class="mn-form" id="mn-form" novalidate>
+          <label class="mn-f"><span>Empresa</span><input type="text" name="empresa" autocomplete="organization" required placeholder="Nombre de la constructora o empresa" /></label>
+          <label class="mn-f"><span>Teléfono</span><input type="tel" name="fono" autocomplete="tel" inputmode="tel" required placeholder="+56 9 1234 5678" /></label>
+          <label class="mn-f"><span>Correo</span><input type="email" name="correo" autocomplete="email" required placeholder="contacto@empresa.cl" /></label>
+          <button type="submit" class="mn-btn mn-btn--cu"><i class="ti ti-brand-whatsapp"></i> Enviar por WhatsApp</button>
+          <p class="mn-form__err" id="mn-form-err" role="alert" hidden>Complete empresa, teléfono y un correo válido.</p>
+        </form>
+        <div class="mn-cta mn-cta--c">
+          <a href="/contacto" class="mn-btn mn-btn--ghost"><i class="ti ti-mail"></i> Formulario completo de contacto</a>
+          <a href="tel:+56961765268" class="mn-btn mn-btn--ghost"><i class="ti ti-phone"></i> (+56) 9 61765268</a>
+        </div>
+      </div>
+    </section>
+  </div>
+

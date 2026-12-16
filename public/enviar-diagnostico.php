@@ -77,11 +77,24 @@ require $keyFile;
 $domain = preg_replace('/^www\./i', '', (string) parse_url($site, PHP_URL_HOST));
 if ($domain === '') $domain = $site;
 $siteHtml = htmlspecialchars($site, ENT_QUOTES, 'UTF-8');
+// Botones: WhatsApp con mensaje listo y "Cotiza tu web" (tablas para que se vean bien en Gmail y Outlook)
+$waUrl = 'https://api.whatsapp.com/send?phone=56961765268&text='
+  . rawurlencode('Hola, recibí el diagnóstico web de ' . $domain . ' y quiero conversar cómo mejorarlo.');
+$btn = function (string $href, string $label, string $bg, string $color, string $border): string {
+    return '<td style="padding:0 10px 10px 0"><a href="' . htmlspecialchars($href, ENT_QUOTES, 'UTF-8') . '" target="_blank" '
+      . 'style="display:inline-block;background:' . $bg . ';color:' . $color . ';border:2px solid ' . $border . ';'
+      . 'border-radius:24px;padding:11px 22px;font-weight:bold;font-size:15px;text-decoration:none;font-family:Arial,sans-serif">'
+      . $label . '</a></td>';
+};
 $html = '<div style="font-family:Arial,sans-serif;color:#1E2536;max-width:560px">'
   . '<h2 style="color:#2F5FA8">Tu diagnóstico web gratis</h2>'
-  . '<p>Hola, adjuntamos el informe del análisis de <strong>' . $siteHtml . '</strong>: velocidad, accesibilidad, buenas prácticas, SEO, certificado de seguridad, título y descripción en Google, y visualización en celular.</p>'
-  . '<p>Si quieres que lo mejoremos o crear tu sitio nuevo con IA, responde este correo o escríbenos por '
-  . '<a href="https://api.whatsapp.com/send?phone=56961765268">WhatsApp</a>.</p>'
+  . '<p>Hola, adjuntamos el informe del análisis de <strong>' . $siteHtml . '</strong>: velocidad, Google, seguridad, contacto y privacidad, y si conviene arreglarlo o hacerlo nuevo.</p>'
+  . '<p>Si quieres que lo mejoremos o crear tu sitio nuevo con IA, cotiza tu web sin costo: te respondo en el día.</p>'
+  . '<table role="presentation" cellspacing="0" cellpadding="0" border="0"><tr>'
+  . $btn($waUrl, 'Escríbeme por WhatsApp', '#25D366', '#ffffff', '#25D366')
+  . $btn('https://xn--diseopaginas-dhb.cl/contacto', 'Cotiza tu web', '#ffffff', '#2F5FA8', '#2F5FA8')
+  . '</tr></table>'
+  . '<p>También puedes responder este correo.</p>'
   . '<p style="color:#5b6478">— Equipo diseñopaginas.cl</p></div>';
 
 $payload = json_encode([

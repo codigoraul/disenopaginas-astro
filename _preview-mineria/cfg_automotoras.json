@@ -1,0 +1,325 @@
+{
+ "slug": "diseno-web-automotoras",
+ "title": "Diseño Web para Automotoras y Rent a Car en Chile | Catálogo de Vehículos Online",
+ "desc": "Diseño de páginas web para automotoras, rent a car y venta de vehículos en Chile: catálogo de autos con filtros, fichas por vehículo, reservas y cotización por WhatsApp, simulador de financiamiento y SEO local para aparecer en Google. Cotización gratis.",
+ "kw": "diseño web automotoras, página web automotora, diseño web rent a car, página web arriendo de vehículos, sitio web venta de vehículos, catálogo de autos online, plataforma venta de autos usados chile, diseño web concesionarios, web para compraventa de autos, reservas online rent a car",
+ "bc": "Diseño Web para Automotoras y Rent a Car",
+ "anchor_old": "muestras",
+ "pal": {
+  "ink": "#050506",
+  "ink2": "#0D0D0F",
+  "ink3": "#141417",
+  "line": "#E6E6E8",
+  "cu": "#E10600",
+  "cu2": "#FF3B30",
+  "btn": "#FFFFFF",
+  "tint": "#FDEDED",
+  "tint2": "#FBD9D8",
+  "dk1": "#B00500",
+  "dk2": "#8A0400",
+  "ink_rgb": "5,5,6",
+  "cu_rgb": "225,6,0",
+  "cu2_rgb": "255,59,48"
+ },
+ "hero_img": "/assets/img/automotoras/hero-automotoras.webp",
+ "hero_pos": "center",
+ "nav": [
+  [
+   "Funciones",
+   "servicios"
+  ],
+  [
+   "Rubros",
+   "empresas"
+  ],
+  [
+   "SEO",
+   "regiones"
+  ],
+  [
+   "Muestras",
+   "proyectos"
+  ],
+  [
+   "Nosotros",
+   "por-que"
+  ],
+  [
+   "Preguntas",
+   "faq"
+  ],
+  [
+   "Cotizar",
+   "contacto"
+  ]
+ ],
+ "eyebrow": "Sitios web para automotoras y rent a car",
+ "h1": "Diseño Web para <em>Automotoras, Rent a Car y Venta de Vehículos</em>",
+ "lead": "Creamos la página web de tu automotora o rent a car con catálogo de vehículos, filtros por marca, modelo y precio, reservas y contacto directo por WhatsApp. Diseñada para vender o arrendar autos y aparecer en Google. Autoadministrable, hecha en Astro JS y con carga en menos de 1 segundo.",
+ "chips": [
+  [
+   "clock-check",
+   "+13 años de experiencia"
+  ],
+  [
+   "bolt",
+   "Hecho en Astro JS · carga en menos de 1 s"
+  ],
+  [
+   "edit",
+   "Web autoadministrable"
+  ]
+ ],
+ "banda": [
+  "Catálogo de autos",
+  "Filtros por marca y precio",
+  "Ficha por vehículo",
+  "Cotización por WhatsApp",
+  "Simulador de crédito",
+  "Tasación online",
+  "Reservas rent a car",
+  "SEO local"
+ ],
+ "h_serv": "Qué incluye el sitio web para tu automotora",
+ "p_serv": "Todo lo necesario para mostrar tu stock, recibir consultas y vender más desde tu propia web",
+ "servicios": [
+  {
+   "icon": "list-search",
+   "t": "Catálogo de vehículos con filtros",
+   "d": "Buscador por marca, modelo, año, precio, kilometraje, transmisión y combustible. Tus clientes encuentran el auto que buscan en segundos, desde cualquier dispositivo.",
+   "li": [
+    "Filtros por marca y precio",
+    "Año, km y combustible",
+    "Se ve perfecto en celular"
+   ]
+  },
+  {
+   "icon": "car",
+   "t": "Ficha por vehículo optimizada para SEO",
+   "d": "Cada auto tiene su propia URL con galería de fotos, características técnicas, precio y estado. Google indexa cada ficha y tu automotora aparece cuando buscan ese modelo.",
+   "li": [
+    "Una URL por vehículo",
+    "Galería de fotos",
+    "Datos estructurados"
+   ]
+  },
+  {
+   "icon": "brand-whatsapp",
+   "t": "Cotización y reservas por WhatsApp",
+   "d": "Botón en cada vehículo que abre WhatsApp con el mensaje listo: modelo, año, precio o fechas de arriendo. Menos fricción, más consultas y reservas reales.",
+   "li": [
+    "Mensaje con el modelo listo",
+    "Reserva con fechas",
+    "Menos pasos, más consultas"
+   ]
+  },
+  {
+   "icon": "calculator",
+   "t": "Simulador de financiamiento",
+   "d": "Calculadora de cuotas con pie y plazo configurable para que el cliente sepa cuánto pagaría al mes antes de escribirte. Aumenta la intención de compra.",
+   "li": [
+    "Pie y plazo configurables",
+    "Cuota mensual estimada",
+    "Más consultas calificadas"
+   ]
+  },
+  {
+   "icon": "arrows-exchange",
+   "t": "Formulario de tasación y parte de pago",
+   "d": "Recibe solicitudes de tasación de autos usados con fotos y datos del vehículo. Ideal para automotoras que compran, consignan o reciben en parte de pago.",
+   "li": [
+    "Fotos y datos del auto",
+    "Aviso a tu correo o WhatsApp",
+    "Consignación y compra"
+   ]
+  },
+  {
+   "icon": "settings",
+   "t": "Panel para administrar tu stock",
+   "d": "Publica, edita o marca como vendido cada vehículo desde un panel simple, sin depender de nadie. Puedes cargar autos desde el celular en minutos.",
+   "li": [
+    "Publica y marca como vendido",
+    "Carga desde el celular",
+    "Capacitación incluida"
+   ]
+  }
+ ],
+ "h_tipos": "Diseño web para todo negocio automotriz",
+ "p_tipos": "Adaptamos el catálogo, los filtros y las fichas al tipo de vehículo y de negocio que tienes",
+ "tipos": [
+  {
+   "icon": "building-store",
+   "t": "Automotoras de usados",
+   "d": "Stock completo con fotos, precio y financiamiento, y consultas calificadas por WhatsApp"
+  },
+  {
+   "icon": "building-skyscraper",
+   "t": "Concesionarios y seminuevos",
+   "d": "Catálogo por marca, servicio técnico, repuestos y test drive"
+  },
+  {
+   "icon": "file-invoice",
+   "t": "Consignatarias y compraventa",
+   "d": "Formulario de consignación y tasación online para captar vehículos"
+  },
+  {
+   "icon": "key",
+   "t": "Rent a car y arriendo",
+   "d": "Flota con tarifa diaria, disponibilidad por fechas y reserva online"
+  },
+  {
+   "icon": "truck",
+   "t": "Camionetas, motos y maquinaria",
+   "d": "Catálogos especializados para vehículos comerciales, camiones y maquinaria pesada"
+  }
+ ],
+ "shots1": [
+  [
+   "auto-catalogo",
+   "Catálogo de vehículos online de una automotora en computador, tablet y celular"
+  ],
+  [
+   "auto-demo",
+   "Sitio web de muestra para automotoras con catálogo digital"
+  ]
+ ],
+ "photo1": [
+  "/assets/img/automotoras/foto-entrega-llaves.webp",
+  "Entrega de llaves de un vehículo en una automotora",
+  900,
+  600
+ ],
+ "h_reg": "SEO local: que te encuentren cuando buscan un auto en tu ciudad",
+ "p_reg": "Tu sitio no solo se ve bien: está preparado para posicionar tu automotora en Google",
+ "regiones": [
+  {
+   "n": "01",
+   "t": "SEO local para tu ciudad",
+   "d": "Optimizamos tu web para búsquedas como \"automotora en Temuco\", \"rent a car en Puerto Montt\" o \"autos usados en Santiago\", integrada con tu Perfil de Empresa en Google.",
+   "m": [
+    "Automotora en tu ciudad",
+    "Rent a car",
+    "Autos usados"
+   ]
+  },
+  {
+   "n": "02",
+   "t": "Una URL por vehículo",
+   "d": "Cada auto publicado es una página indexable con título, descripción y datos estructurados de vehículo (schema.org), para aparecer cuando buscan ese modelo.",
+   "m": [
+    "schema.org",
+    "Ficha indexable",
+    "Search Console"
+   ]
+  },
+  {
+   "n": "03",
+   "t": "Velocidad y 100% móvil",
+   "d": "Sitio estático hecho en Astro JS, ultrarrápido y con imágenes WebP. Más del 80% de quienes buscan un auto lo hacen desde el teléfono, y tu catálogo funciona perfecto en cualquier pantalla.",
+   "m": [
+    "Core Web Vitals",
+    "WebP",
+    "Mobile first"
+   ]
+  }
+ ],
+ "h_proy": "Así se ve un sitio web para automotoras hecho por nosotros",
+ "proyectos": [
+  {
+   "img": "auto-demo",
+   "t": "Sitio de muestra · Automotora",
+   "d": "Catálogo, filtros y cotización por WhatsApp",
+   "u": "disenopaginas.cl/automotora/"
+  },
+  {
+   "img": "nelparts",
+   "t": "Nelparts",
+   "d": "Catálogo web de repuestos para camiones",
+   "u": "nelparts.cl"
+  },
+  {
+   "img": "hemmaquinaria",
+   "t": "HEM Maquinaria",
+   "d": "Arriendo de equipos y maquinaria",
+   "u": "hemmaquinaria.cl"
+  }
+ ],
+ "h_why": "¿Por qué elegirnos para el sitio de tu automotora?",
+ "shots2": [
+  [
+   "auto-panel",
+   "Panel de administración de vehículos: listado con año, precio, estado y acciones"
+  ],
+  [
+   "auto-catalogo",
+   "Catálogo de vehículos online responsive"
+  ]
+ ],
+ "photo2": [
+  "/assets/img/automotoras/foto-catalogo-responsive.webp",
+  "Catálogo de vehículos online visto en computador, tablet y celular",
+  900,
+  575
+ ],
+ "razones": [
+  {
+   "icon": "award",
+   "t": "13+ años de experiencia",
+   "d": "Diseñamos sitios web para negocios de todo Chile con foco en que vendan y se posicionen en Google."
+  },
+  {
+   "icon": "settings",
+   "t": "Tú administras tu stock",
+   "d": "Panel simple para publicar, editar o marcar como vendido cada vehículo, incluso desde el celular. Te capacitamos al entregar."
+  },
+  {
+   "icon": "bolt",
+   "t": "Rápido, hecho en Astro JS",
+   "d": "Carga en menos de 1 segundo, algo que Google premia y que tus clientes agradecen al comparar autos desde el teléfono."
+  },
+  {
+   "icon": "map-pin",
+   "t": "SEO local desde el día uno",
+   "d": "Textos con las palabras clave de tu ciudad y tipo de vehículo, conectados a Search Console y a tu Perfil de Empresa."
+  }
+ ],
+ "xlink": "¿Tu negocio es otro rubro? Mira nuestro <a href=\"/diseno-web-pymes\">diseño web para pymes</a> o la <a href=\"/productos-online\">tienda online para vender productos</a>.",
+ "h_faq": "Preguntas frecuentes sobre diseño web para automotoras y rent a car",
+ "faq": [
+  {
+   "q": "¿Cuánto cuesta una página web para una automotora?",
+   "a": "Depende del tamaño del catálogo, las funcionalidades (simulador de crédito, tasación, panel de administración) y si necesitas integraciones. Cotizamos sin costo según lo que tu automotora necesita; escríbenos por WhatsApp y te enviamos una propuesta clara en menos de 24 horas."
+  },
+  {
+   "q": "¿Puedo subir y editar los vehículos yo mismo?",
+   "a": "Sí. Entregamos un panel de administración simple donde publicas autos con fotos, precio y características, los marcas como vendidos o reservados y actualizas precios en minutos, incluso desde el celular. Te capacitamos al entregar el sitio."
+  },
+  {
+   "q": "¿La web sirve para vender autos usados y nuevos?",
+   "a": "Sí. El catálogo se adapta a automotoras de usados, concesionarios de vehículos nuevos, seminuevos, consignatarias, rent a car y venta de motos, camionetas o maquinaria. Los filtros y las fichas se configuran según tu tipo de stock."
+  },
+  {
+   "q": "¿Sirve para un rent a car o arriendo de vehículos?",
+   "a": "Sí. Para rent a car configuramos el catálogo como flota: tarifa diaria, categoría (económico, SUV, camioneta, van), requisitos de arriendo y un formulario de reserva con fechas de retiro y devolución que llega a tu WhatsApp o correo. Es ideal para rent a car en ciudades turísticas y aeropuertos."
+  },
+  {
+   "q": "¿Cuánto demora el desarrollo del sitio web?",
+   "a": "Una landing page para automotora está lista en 7 a 10 días hábiles. Un sitio completo con catálogo, panel de administración y simulador de financiamiento toma entre 3 y 5 semanas, según la cantidad de vehículos iniciales y el contenido que tengamos disponible."
+  },
+  {
+   "q": "¿Cómo ayuda el sitio a aparecer en Google?",
+   "a": "Cada vehículo tiene su propia página indexable con datos estructurados, redactamos textos con las palabras clave de tu ciudad y tipo de vehículo, optimizamos la velocidad y conectamos el sitio con Google Search Console y tu Perfil de Empresa. Además puedes complementar con campañas de Google Ads para resultados inmediatos."
+  },
+  {
+   "q": "¿Incluye hosting, dominio y mantenimiento?",
+   "a": "Te asesoramos con el dominio .cl y el hosting, y podemos administrarlos por ti. También ofrecemos planes de mantenimiento mensual para actualizaciones, respaldos y soporte, de modo que tu web siempre esté online y segura."
+  }
+ ],
+ "h_final": "¿Listo para vender más vehículos desde tu propia web?",
+ "lbl_emp": "Automotora o rent a car",
+ "ph_emp": "Nombre de tu automotora o rent a car",
+ "ph_dom": "automotora",
+ "wa_tag": "página Automotoras y Rent a Car",
+ "wa_emp": "Automotora: ",
+ "extra_css": "\n  /* AUTOMOTORAS · minimal negro + rojo */\n  .mn{--tx:#050506;--mut:#4B4C52;--soft:#F5F5F6;--bl:#E10600}\n  .mn-hero{color:#fff;background:linear-gradient(rgba(5,5,6,.48),rgba(5,5,6,.48)),url('/assets/img/automotoras/hero-automotoras.webp') center/cover no-repeat}\n  .mn-hero::after{height:3px;background:var(--cu)}\n  .mn-eyebrow{border:0;border-left:3px solid var(--cu);border-radius:0;background:none;color:#fff;padding:.2rem 0 .2rem .8rem}\n  .mn-btn{border-radius:6px}\n  .mn-btn--cu{background:var(--cu);color:#fff;box-shadow:none}\n  .mn-btn--cu:hover{background:#B80500;color:#fff;box-shadow:none;transform:none}\n  .mn-btn--ghost{background:transparent;border-color:rgba(255,255,255,.45);backdrop-filter:none;border-radius:6px}\n  .mn-chips li{border-radius:6px;background:transparent;border-color:rgba(255,255,255,.22)}\n  .mn-band{background:#050506;border-bottom:0}\n  .mn-band__t span{color:#8E8E95}\n  .mn-card,.mn-reg,.mn-proj,.mn-li,.mn-faq__i{border-radius:10px;box-shadow:none;border-color:#E6E6E8}\n  .mn-card:hover,.mn-proj:hover,.mn-li:hover{transform:none;box-shadow:none;border-color:#050506}\n  .mn-ico{background:#050506;color:#fff;border-radius:10px}\n  .mn-num{color:#D3D3D8}\n  .mn-reg::before{width:3px;background:var(--cu)}\n  .mn-reg__n{color:#E9E9EC}\n  .mn-tags span{background:transparent;border:1px solid #E1E1E4;color:#050506;border-radius:4px;font-weight:500}\n  .mn-tile{background:#0D0D0F;border:1px solid #232326;border-radius:10px}\n  .mn-tile:hover{transform:none;border-color:var(--cu)}\n  .mn-sec--dark{background:#050506}\n  .mn-final{background:#050506;border-top:3px solid var(--cu)}\n  .mn-faq__i summary::after{color:var(--cu)}\n  .mn-shots img{border-radius:10px}\n  /* botones planos: color fijo en todos los estados (el CSS global pinta los enlaces de azul al pasar el mouse) */\n  .mn a.mn-btn,.mn a.mn-btn:link,.mn a.mn-btn:visited,.mn a.mn-btn:hover,.mn a.mn-btn:focus,.mn a.mn-btn:active,.mn button.mn-btn,.mn button.mn-btn:hover{color:#fff !important;text-decoration:none;box-shadow:none !important;transform:none}\n  .mn a.mn-btn--cu,.mn button.mn-btn--cu{background:#E10600 !important;border-color:#E10600}\n  .mn a.mn-btn--cu:hover,.mn a.mn-btn--cu:focus,.mn button.mn-btn--cu:hover{background:#FFFFFF !important;color:#050506 !important;border-color:#FFFFFF}\n  .mn a.mn-btn--ghost:hover,.mn a.mn-btn--ghost:focus{background:#FFFFFF !important;color:#050506 !important;border-color:#FFFFFF}\n  .mn .mn-btn i{color:inherit}\n  /* hero: foto de autos visible, capa suave y texto legible */\n  .mn-hero h1,.mn-hero .mn-lead,.mn-hero .mn-eyebrow{text-shadow:0 1px 18px rgba(0,0,0,.55)}\n  .mn-hero h1 em{color:#FF3B30}\n\n.mn-hero .mn-lead{background:rgba(5,5,6,.72);border-left:4px solid #E10600;border-radius:10px;padding:18px 22px;color:#fff;text-shadow:none;max-width:640px;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}\n@media(max-width:767px){.mn-hero .mn-lead{padding:14px 16px}}\n\n.mn-hero .mn-lead{font-size:.98rem!important;line-height:1.5!important;padding:14px 18px}\n@media(max-width:767px){.mn-hero .mn-lead{font-size:.92rem!important;padding:12px 14px}}\n\n@media(max-width:767px){\n.mn-hero{padding:7.2rem 0 2.2rem!important}\n.mn-hero .mn-eyebrow{margin-bottom:.9rem!important;font-size:.7rem!important}\n.mn-hero h1{font-size:1.95rem!important;margin-bottom:.9rem!important}\n.mn-hero .mn-lead{margin-bottom:1.1rem!important}\n.mn-chips{margin:1.1rem 0 0!important;gap:.4rem!important}\n.mn-chips li{padding:.3rem .55rem!important;font-size:.74rem!important;gap:.3rem!important}\n.mn-chips i{font-size:.9rem!important}\n}\n\n@media(max-width:767px){.mn-hero h1{font-size:2.35rem!important;line-height:1.08!important;max-width:none!important}}\n\n@media(max-width:767px){.mn-hero h1{font-size:clamp(1.6rem,calc((100vw - 2rem)/12.4),2.6rem)!important;overflow-wrap:anywhere}.mn-hero{overflow-x:hidden}}\n\n@media(max-width:767px){.mn-hero{padding-top:10.5rem!important}}\n"
+}

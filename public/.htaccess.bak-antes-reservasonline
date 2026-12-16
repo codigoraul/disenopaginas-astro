@@ -1,0 +1,160 @@
+# Optimizaciones de rendimiento para el servidor
+# Apache performance optimizations
+# Habilitar compresión GZIP
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/plain
+    AddOutputFilterByType DEFLATE text/html
+    AddOutputFilterByType DEFLATE text/xml
+    AddOutputFilterByType DEFLATE text/css
+    AddOutputFilterByType DEFLATE application/xml
+    AddOutputFilterByType DEFLATE application/xhtml+xml
+    AddOutputFilterByType DEFLATE application/rss+xml
+    AddOutputFilterByType DEFLATE application/javascript
+    AddOutputFilterByType DEFLATE application/x-javascript
+    AddOutputFilterByType DEFLATE application/json
+    AddOutputFilterByType DEFLATE image/svg+xml
+    SetOutputFilter DEFLATE
+    SetEnvIfNoCase Request_URI \
+        \.(?:gif|jpe?g|png)$ no-gzip dont-vary
+    SetEnvIfNoCase Request_URI \
+        \.(?:exe|t?gz|zip|bz2|sit|rar)$ no-gzip dont-vary
+</IfModule>
+
+<IfModule !mod_rewrite.c>
+  ErrorDocument 403 "El módulo mod_rewrite no está habilitado."
+</IfModule>
+
+ErrorDocument 404 /404.html
+
+<IfModule mod_expires.c>
+    ExpiresActive on
+    ExpiresByType image/jpg "access plus 1 year"
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/gif "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/webp "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 year"
+    ExpiresByType text/css "access plus 1 year"
+    ExpiresByType application/javascript "access plus 1 year"
+    ExpiresByType application/x-javascript "access plus 1 year"
+    ExpiresByType font/woff2 "access plus 1 year"
+    ExpiresByType font/woff "access plus 1 year"
+    ExpiresByType font/ttf "access plus 1 year"
+    ExpiresByType application/font-woff "access plus 1 year"
+    ExpiresByType application/font-woff2 "access plus 1 year"
+    ExpiresByType video/mp4 "access plus 1 year"
+    ExpiresByType video/webm "access plus 1 year"
+    ExpiresByType video/ogg "access plus 1 year"
+    ExpiresByType text/html "access plus 1 hour"
+</IfModule>
+
+# ===== BLOQUEO DE IP =====
+<IfModule mod_authz_core.c>
+    <RequireAll>
+        Require all granted
+        Require not ip 186.10.247.138
+    </RequireAll>
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order Allow,Deny
+    Allow from all
+    Deny from 186.10.247.138
+</IfModule>
+
+# ===== REDIRECCIONES =====
+RewriteEngine On
+
+# 1. Eliminar www
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [L,NE,R=301]
+
+# 2. Forzar HTTPS cuando llegue por HTTP
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,NE,R=301]
+
+# 3. Eliminar index.php
+RewriteCond %{THE_REQUEST} /index\.php[\s?] [NC]
+RewriteRule ^(.*?)index\.php$ /$1 [L,R=301,NC,NE]
+
+# Redirecciones específicas
+Redirect 301 /contacto.php /contacto
+Redirect 301 /portafolio.php /portafolio
+Redirect 301 /servicios.php /servicios
+Redirect 301 /tarifas.php /tarifas
+Redirect 301 /blog.php /blog
+Redirect 301 /diseno-web.php /servicios/diseno-web
+Redirect 301 /diseno-web-chile.php /servicios/diseno-web-chile
+Redirect 301 /diseno-logotipos.php /servicios/diseno-logotipos
+Redirect 301 /mantenimiento-web.php /servicios/mantenimiento-web
+Redirect 301 /posicionamiento-seo.php /servicios/posicionamiento-web-seo
+Redirect 301 /seo.php /servicios/posicionamiento-web-seo
+Redirect 301 /tiendas-online.php /servicios/tiendas-online
+Redirect 301 /ecommerce.php /servicios/tiendas-online
+Redirect 301 /sitios-autoadministrables.php /servicios/sitios-web-autoadministrables
+Redirect 301 /cms.php /servicios/sitios-web-autoadministrables
+Redirect 301 /maquetacion-figma.php /servicios/maquetacion-web-figma
+Redirect 301 /paginas-rapidas.php /servicios/paginas-rapida-astro
+Redirect 301 /web-tienda-online.php /productos-online/
+RedirectMatch 301 ^/tienda-online/?$ /productos-online/
+RedirectMatch 301 ^/blog-wp/?$ /blog
+RedirectMatch 301 ^/diseno-web-pymes/?$ /
+RedirectMatch 301 ^/blog-wp/(.+)$ /blog/$1
+Redirect 301 /diseno-web-abogados.php /diseno-web-abogados
+Redirect 301 /abogados.php /diseno-web-abogados
+Redirect 301 /diseno-web-clinicas.php /diseno-web-clinicas-dentales
+Redirect 301 /clinicas.php /diseno-web-clinicas-dentales
+Redirect 301 /dentistas.php /diseno-web-clinicas-dentales
+Redirect 301 /diseno-web-turismo.php /diseno-web-turismo
+Redirect 301 /turismo.php /diseno-web-turismo
+Redirect 301 /diseno-web-mineria.php /diseno-web-empresas-mineria
+Redirect 301 /mineria.php /diseno-web-empresas-mineria
+Redirect 301 /paginas-web-empresas-mineria.php /diseno-web-empresas-mineria/
+Redirect 301 /diseno-de-logotipo.php /servicios/diseno-logotipos/
+Redirect 301 /paginas-web-clinica-dental.php /diseno-web-clinicas-dentales/
+Redirect 301 /diseno-web-corredor-propiedades.php /diseno-web-corredor-propiedades/
+Redirect 301 /chatbot-whatsapp-ia /chatbot-ia
+Redirect 301 /diseno-web-valdivia.php /valdivia
+Redirect 301 /diseno-web-osorno.php /osorno
+Redirect 301 /diseno-web-temuco.php /web-temuco
+Redirect 301 /inicio.php /
+Redirect 301 /home.php /
+Redirect 301 /nosotros.php /
+Redirect 301 /quienes-somos.php /
+
+# ===== HEADERS DE CACHE =====
+<IfModule mod_headers.c>
+    Header unset ETag
+    Header set Connection keep-alive
+    Header set Keep-Alive "timeout=5, max=100"
+    <FilesMatch "\.(css|js|png|jpg|jpeg|gif|webp|svg|woff|woff2|ttf|eot)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+        Header append Vary Accept-Encoding
+    </FilesMatch>
+    <FilesMatch "\.(html|php)$">
+        Header set Cache-Control "public, max-age=300"
+        Header append Vary Accept-Encoding
+    </FilesMatch>
+</IfModule>
+
+# ===== OPTIMIZACIONES PHP =====
+<IfModule mod_php.c>
+    php_value memory_limit 512M
+    php_value max_execution_time 60
+    php_value max_input_time 60
+    php_value output_buffering 4096
+    php_value zlib.output_compression On
+    php_value zlib.output_compression_level 6
+    php_value session.gc_maxlifetime 1440
+    php_value session.gc_probability 1
+    php_value session.gc_divisor 1000
+    php_value expose_php Off
+    php_value log_errors On
+    php_value display_errors Off
+</IfModule>
+
+# php -- BEGIN cPanel-generated handler, do not edit
+# Set the "ea-php81" package as the default "PHP" programming language.
+<IfModule mime_module>
+  AddHandler application/x-httpd-ea-php81 .php .php8 .phtml
+</IfModule>
+# php -- END cPanel-generated handler, do not edit

@@ -30,7 +30,9 @@ export default defineConfig({
     cacheDir: '/tmp/.vite-cache',
     server: {
       proxy: {
-        '/chat.php': 'http://127.0.0.1:8787'
+        '/chat.php': 'http://127.0.0.1:8787',
+        '/revisar-sitio.php': 'http://127.0.0.1:8787',
+        '/enviar-diagnostico.php': 'http://127.0.0.1:8787'
       }
     },
     resolve: {

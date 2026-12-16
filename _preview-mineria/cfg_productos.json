@@ -1,0 +1,513 @@
+{
+ "slug": "productos-online",
+ "title": "Diseño Web Tienda Online en Chile | Carrito y WebPay",
+ "desc": "Diseño web de tienda online en Chile: catálogo, carrito, WebPay y Mercado Pago. Vende tus productos por internet. Desde $280.000, lista en 15 días.",
+ "kw": "tienda online chile, diseño web tienda online, crear tienda online, páginas web de venta online, página web con carrito de compra, ecommerce chile, webpay mercado pago",
+ "bc": "Tienda Online y Venta de Productos",
+ "anchor_old": "portafolio",
+ "pal": {
+  "ink": "#0D1B3E",
+  "ink2": "#13265A",
+  "ink3": "#1A3270",
+  "line": "#1F3A7A",
+  "cu": "#0045A7",
+  "cu2": "#1BDCF5",
+  "btn": "#FFFFFF",
+  "tint": "#F7FAFF",
+  "tint2": "#DCE8FA",
+  "dk1": "#003580",
+  "dk2": "#002A66",
+  "ink_rgb": "13,27,62",
+  "cu_rgb": "0,69,167",
+  "cu2_rgb": "27,220,245"
+ },
+ "hero_img": "/assets/img/productos-online/hero-tienda-online.webp",
+ "nav": [
+  [
+   "Funciones",
+   "servicios"
+  ],
+  [
+   "Planes",
+   "tarifas"
+  ],
+  [
+   "Tiendas",
+   "empresas"
+  ],
+  [
+   "Muestras",
+   "proyectos"
+  ],
+  [
+   "Nosotros",
+   "por-que"
+  ],
+  [
+   "Preguntas",
+   "faq"
+  ],
+  [
+   "Cotizar",
+   "contacto"
+  ]
+ ],
+ "eyebrow": "Especialistas en venta de productos online · Todo Chile",
+ "h1": "Diseño web <em>tienda online para vender por internet</em>",
+ "lead": "Tu web de productos online lista en 15 días, con catálogo de productos, carrito de compras, página de producto y pasarela de pago, optimizada para vender y aparecer en Google.",
+ "chips": [
+  [
+   "credit-card",
+   "Pago seguro WebPay / Mercado Pago"
+  ],
+  [
+   "world",
+   "Dominio .cl incluido"
+  ],
+  [
+   "headset",
+   "Soporte post-entrega"
+  ]
+ ],
+ "banda": [
+  "Catálogo de productos",
+  "Carrito de compras",
+  "WebPay",
+  "Mercado Pago",
+  "Panel de pedidos",
+  "SEO para productos",
+  "Astro JS",
+  "Soporte post-entrega"
+ ],
+ "h_serv": "Tu tienda online lista para vender",
+ "p_serv": "Catálogo, carrito, página de producto y pago en línea. Todo incluido desde el primer día",
+ "servicios": [
+  {
+   "icon": "packages",
+   "t": "Catálogo de productos",
+   "d": "Panel para agregar productos con fotos, precio, stock y variantes (talla, color, modelo). Sin límite de productos.",
+   "li": [
+    "Fotos, precio y stock",
+    "Variantes y categorías",
+    "Sin límite de productos"
+   ]
+  },
+  {
+   "icon": "shopping-cart",
+   "t": "Carrito de compras",
+   "d": "Carrito intuitivo: el cliente agrega, modifica cantidades y ve el total con costo de envío antes de pagar.",
+   "li": [
+    "Cantidades y totales",
+    "Costo de envío visible",
+    "Compra en pocos clics"
+   ]
+  },
+  {
+   "icon": "photo",
+   "t": "Página de producto",
+   "d": "Ficha de producto con galería de fotos, descripción, variantes y botón de compra. Optimizada para convertir.",
+   "li": [
+    "Galería de fotos",
+    "Descripción y variantes",
+    "Botón de compra"
+   ]
+  },
+  {
+   "icon": "credit-card",
+   "t": "Pasarela de pago online",
+   "d": "Integración con WebPay, Mercado Pago y transferencia. Tus clientes hacen su pago online de forma rápida y segura.",
+   "li": [
+    "WebPay y Mercado Pago",
+    "Transferencia bancaria",
+    "Pago seguro"
+   ]
+  },
+  {
+   "icon": "clipboard-check",
+   "t": "Gestión de pedidos",
+   "d": "Recibe y administra tus pedidos desde el panel. Notificación por correo de cada venta nueva.",
+   "li": [
+    "Panel de pedidos",
+    "Aviso por correo",
+    "Estados de cada venta"
+   ]
+  },
+  {
+   "icon": "device-mobile",
+   "t": "100% responsive",
+   "d": "Diseño perfecto en celular, tablet y computador. La mayoría de tus clientes compra desde el móvil.",
+   "li": [
+    "Móvil, tablet y PC",
+    "Compra cómoda",
+    "Carga rápida"
+   ]
+  },
+  {
+   "icon": "bolt",
+   "t": "Ultra rápida",
+   "d": "Tecnología Astro JS + WordPress Headless. Carga veloz, clave para no perder ventas.",
+   "li": [
+    "Astro JS",
+    "WordPress Headless",
+    "98+ en PageSpeed"
+   ]
+  },
+  {
+   "icon": "search",
+   "t": "SEO para productos online",
+   "d": "Optimizada para Google: fichas de producto indexables, metadatos, Schema.org y velocidad de carga.",
+   "li": [
+    "Fichas indexables",
+    "Schema.org",
+    "Metadatos por producto"
+   ]
+  },
+  {
+   "icon": "truck-delivery",
+   "t": "Envíos configurables",
+   "d": "Defines zonas y costos de envío por comuna, peso o monto, o retiro presencial. Integrable con couriers como Chilexpress o Starken.",
+   "li": [
+    "Zonas y costos de envío",
+    "Retiro en tienda",
+    "Couriers chilenos"
+   ]
+  }
+ ],
+ "h_planes": "Planes claros",
+ "p_planes": "Pago único, sin mensualidades. Elige según lo que necesites vender online",
+ "planes": [
+  {
+   "t": "Plan Catálogo",
+   "d": "Catálogo de productos online, sin carrito de compras",
+   "precio": "$280.000",
+   "nota": "Pago único en 2 cuotas",
+   "cta": "Solicitar Plan Catálogo",
+   "li": [
+    "Diseño de página web de catálogo profesional y personalizada",
+    "Catálogo de productos autoadministrable",
+    "Galería de fotos y ficha por producto",
+    "Dominio .cl incluido primer año",
+    "Optimización SEO básica para productos",
+    "Capacitación para gestionar tu catálogo de productos",
+    "Entrega en 15 días"
+   ]
+  },
+  {
+   "t": "Plan Venta Online",
+   "d": "Catálogo + carrito de compras y pago online",
+   "precio": "$340.000",
+   "nota": "Pago único en 2 cuotas",
+   "cta": "Solicitar Plan Venta Online",
+   "feat": true,
+   "badge": "Venta online",
+   "li": [
+    "Catálogo de productos autoadministrable",
+    "Carrito de compras",
+    "Pasarela de pago online: WebPay, Mercado Pago y transferencia",
+    "Gestión de pedidos desde el panel",
+    "Ficha de producto optimizada para vender",
+    "Notificación por correo de cada venta nueva",
+    "Dominio .cl, SEO para productos y capacitación incluidos",
+    "Entrega en 15 días"
+   ]
+  }
+ ],
+ "n_planes": "Tu web acepta transferencia, WebPay y tarjetas de crédito/débito vía Mercado Pago",
+ "h_tipos": "Tienda online para todo tipo de negocio",
+ "p_tipos": "Adaptamos el catálogo, las variantes y los envíos al rubro de tu negocio",
+ "tipos": [
+  {
+   "icon": "shirt",
+   "t": "Moda y accesorios",
+   "d": "Tallas, colores, variantes y fotos que venden"
+  },
+  {
+   "icon": "apple",
+   "t": "Alimentos y productos locales",
+   "d": "Pedidos, despacho por comuna y retiro en tienda"
+  },
+  {
+   "icon": "tool",
+   "t": "Repuestos y ferretería",
+   "d": "Catálogo grande con búsqueda y filtros por categoría"
+  },
+  {
+   "icon": "device-laptop",
+   "t": "Tecnología y electrónica",
+   "d": "Fichas técnicas, stock y pago en cuotas"
+  },
+  {
+   "icon": "heart",
+   "t": "Cosmética y bienestar",
+   "d": "Packs, ofertas y suscripciones de productos"
+  },
+  {
+   "icon": "gift",
+   "t": "Artesanía y regalos",
+   "d": "Productos únicos con fotos y envío a todo Chile"
+  }
+ ],
+ "photo1": [
+  "/assets/img/productos-online/ecommerce-carrito-compras-laptop.webp",
+  "Persona administrando el catálogo y carrito de compras de una tienda e-commerce",
+  800,
+  800
+ ],
+ "shots1": [
+  [
+   "novatech-demo",
+   "Tienda online de demostración NovaTech"
+  ],
+  [
+   "nelparts",
+   "Tienda online Nelparts"
+  ]
+ ],
+ "h_reg": "¿Por qué necesitas tu propia tienda online?",
+ "p_reg": "Vender solo por redes sociales o marketplaces te limita. Tu propia web te da control real sobre tus ventas",
+ "regiones": [
+  {
+   "n": "01",
+   "t": "Tu marca, tus reglas",
+   "d": "Defines tus precios, promociones y condiciones de venta. Tu marca, tu dominio y tu propia base de clientes, sin depender de un marketplace.",
+   "m": [
+    "Tu dominio",
+    "Tus precios",
+    "Tus clientes"
+   ]
+  },
+  {
+   "n": "02",
+   "t": "Te encuentran en Google",
+   "d": "Cada ficha de producto es indexable, con metadatos, Schema.org y buena velocidad. Apareces cuando buscan tus productos.",
+   "m": [
+    "SEO de productos",
+    "Schema.org",
+    "Velocidad"
+   ]
+  },
+  {
+   "n": "03",
+   "t": "Vendes las 24 horas",
+   "d": "El cliente compra solo: agrega al carrito, paga y recibe confirmación. Tu web recibe pedidos también fuera de tu horario.",
+   "m": [
+    "Carrito",
+    "Pago online",
+    "Confirmación"
+   ]
+  }
+ ],
+ "h_proy": "Así se ven las tiendas online hechas por nosotros",
+ "proyectos": [
+  {
+   "img": "novatech-demo",
+   "t": "NovaTech · Demo de tienda",
+   "d": "Ecommerce con Astro JS: carga en menos de 1 s y carrito integrado",
+   "u": "disenopaginas.cl/productos-muestra/"
+  },
+  {
+   "img": "nelparts",
+   "t": "Nelparts",
+   "d": "Tienda de repuestos para camiones",
+   "u": "nelparts.cl"
+  },
+  {
+   "img": "ramsy",
+   "t": "Ramsy",
+   "d": "Tienda online de productos para industrias",
+   "u": "ramsy.cl/prueba/"
+  }
+ ],
+ "h_why": "¿Por qué elegirnos para tu tienda online?",
+ "photo2": [
+  "/assets/img/productos-online/tienda-online-responsive-celular-tablet.webp",
+  "Tienda online con catálogo de productos que se adapta a computador, tablet y celular",
+  900,
+  524
+ ],
+ "shots2": [
+  [
+   "novatech-demo",
+   "NovaTech"
+  ],
+  [
+   "nelparts",
+   "Nelparts"
+  ]
+ ],
+ "razones": [
+  {
+   "icon": "award",
+   "t": "13+ años de experiencia",
+   "d": "Diseñamos sitios web para negocios de todo Chile con foco en que vendan y se posicionen en Google."
+  },
+  {
+   "icon": "edit",
+   "t": "Tú administras tu catálogo",
+   "d": "Panel WordPress simple: agregas fotos, precio, stock y variantes en minutos. Te capacitamos en la entrega."
+  },
+  {
+   "icon": "bolt",
+   "t": "Más rápida que Shopify o WooCommerce",
+   "d": "WordPress Headless + Astro JS: carga en menos de 1 segundo y mejor puntaje en Google PageSpeed."
+  },
+  {
+   "icon": "coin",
+   "t": "Sin mensualidad de plataforma",
+   "d": "Pago único. Tu tienda es tuya, sin comisiones por transacción de plataforma ni arriendo mensual."
+  },
+  {
+   "icon": "truck-delivery",
+   "t": "Envíos y pagos chilenos",
+   "d": "WebPay, Mercado Pago, transferencia y zonas de envío por comuna, peso o monto. Integrable con couriers."
+  },
+  {
+   "icon": "headset",
+   "t": "Soporte post-entrega",
+   "d": "30 días de soporte sin costo adicional y planes de mantenimiento si los necesitas después."
+  }
+ ],
+ "xlink": "¿Tu negocio es otro rubro? Mira nuestro <a href=\"/diseno-web-pymes\">diseño web para pymes</a> o el <a href=\"/servicios/tiendas-online/\">servicio de tiendas online</a>.",
+ "seo": {
+  "h": "Tienda online en Chile con carrito de compra, WebPay y Mercado Pago",
+  "paras": [
+   "Una <strong>tienda online</strong> es tu local abierto las 24 horas: <strong>catálogo de productos</strong> con fotos, precios y stock, <strong>carrito de compra</strong> y <strong>pago online con WebPay y Mercado Pago</strong>, todo en tu propio dominio. Así dejas de depender solo de Instagram o de un marketplace y construyes una marca que te pertenece.",
+   "Cada página de producto está optimizada para <strong>SEO</strong>: título y descripción propios, datos estructurados Schema.org, imágenes livianas y velocidad de carga, para que tu <strong>tienda online aparezca en Google</strong> cuando busquen lo que vendes, en tu ciudad o en todo Chile.",
+   "Desarrollamos tiendas autoadministrables: tú agregas productos, variantes y ofertas desde un panel WordPress simple, mientras el sitio se muestra con <strong>Astro JS</strong>, una tecnología que carga en menos de un segundo y ayuda al posicionamiento en Google. Si recién partes, puedes empezar con un <strong>catálogo de productos online</strong> desde $280.000 y sumar el carrito cuando lo necesites.",
+   "Trabajamos con emprendedores y empresas de todo Chile: tiendas para <a href=\"/web-temuco\">Temuco y La Araucanía</a>, <a href=\"/santiago\">Santiago</a> y <a href=\"/concepcion\">Concepción</a>. Si tu negocio es una pyme, revisa también nuestro <a href=\"/diseno-web-pymes/\">diseño web para pymes</a>."
+  ],
+  "links": [
+   [
+    "Servicio de tiendas online",
+    "/servicios/tiendas-online/"
+   ],
+   [
+    "Tarifas de diseño web",
+    "/tarifas/"
+   ],
+   [
+    "¿Cuánto cuesta una página web en Chile?",
+    "/blog/cuanto-cuesta-pagina-web-chile/"
+   ],
+   [
+    "WordPress headless + Astro: cómo funciona",
+    "/blog/disenoweb-hibrido-wordpress-headless-astro/"
+   ],
+   [
+    "Portafolio de proyectos",
+    "/portafolio"
+   ]
+  ],
+  "tags": [
+   "Carrito de compra",
+   "Catálogo de productos online",
+   "WebPay",
+   "Mercado Pago",
+   "Pago online seguro",
+   "Página de producto",
+   "Gestión de pedidos",
+   "Envíos por comuna",
+   "SEO para ecommerce",
+   "Tienda online autoadministrable",
+   "Dominio .cl y hosting",
+   "Astro JS + WordPress"
+  ]
+ },
+ "h_faq": "Preguntas frecuentes sobre tiendas online",
+ "faq": [
+  {
+   "q": "¿Cuánto cuesta una página web de venta online?",
+   "a": "El desarrollo parte desde 2 pagos de $170.000.- ($340.000.-). Sin costos ocultos. Te enviamos una cotización personalizada por WhatsApp en menos de 24 horas según el tamaño de tu catálogo."
+  },
+  {
+   "q": "¿Puedo agregar productos yo mismo sin saber programar?",
+   "a": "Sí, 100%. El panel WordPress es muy intuitivo, igual que subir una foto a Instagram. Agregas fotos, precio, stock, variantes y descripción en minutos. Te capacitamos en la entrega."
+  },
+  {
+   "q": "¿Qué medios de pago acepta mi web?",
+   "a": "Integramos WebPay, Mercado Pago (tarjetas de crédito y débito) y transferencia bancaria. Tu cliente paga en línea de forma segura, directo en tu web."
+  },
+  {
+   "q": "¿Cómo se gestionan los envíos?",
+   "a": "Configuramos las zonas y costos de envío que tú definas (por comuna, peso o monto). También puedes ofrecer retiro presencial para tus clientes. Se puede integrar con couriers como Chilexpress o Starken según tu operación."
+  },
+  {
+   "q": "¿Apareceré en Google cuando busquen mis productos?",
+   "a": "Ese es el objetivo. Cada ficha de producto se crea indexable, con metadatos, Schema.org y buena velocidad de carga. El posicionamiento orgánico toma tiempo: los primeros resultados suelen verse entre 30 y 90 días."
+  },
+  {
+   "q": "¿Funciona para catálogos grandes?",
+   "a": "Sí. La tecnología escala desde una web con pocos productos hasta catálogos con cientos o miles de referencias y variantes. El sistema crece con tu negocio."
+  },
+  {
+   "q": "¿Qué pasa si necesito cambios después de la entrega?",
+   "a": "Incluimos 30 días de soporte post-entrega sin costo adicional. Después puedes tomar un plan de mantenimiento mensual o pagar por hora según lo que necesites."
+  },
+  {
+   "q": "¿Puedo seguir vendiendo en Instagram o Mercado Libre?",
+   "a": "Sí. Tu web es completamente independiente. Puedes usarlas en paralelo y, de a poco, dejar de depender solo de redes sociales o marketplaces para conseguir ventas."
+  },
+  {
+   "q": "¿Cuánto cuesta crear una tienda online en Chile?",
+   "a": "Una tienda online profesional en Chile parte desde $280.000 en versión catálogo y desde $340.000 con carrito de compras y pagos con WebPay o Mercado Pago. El valor final depende del número de productos, variantes e integraciones de envío."
+  },
+  {
+   "q": "¿Es mejor Shopify o una tienda a medida con WordPress y Astro?",
+   "a": "Shopify cobra mensualidad y comisiones por transacción. Una tienda a medida con WordPress headless y Astro JS es tuya, sin mensualidad obligatoria de plataforma, carga más rápido y se adapta a WebPay y a los couriers chilenos. Te asesoramos según el tamaño de tu negocio."
+  },
+  {
+   "q": "¿Cuánto demora el desarrollo de una tienda online?",
+   "a": "Una tienda con catálogo y carrito suele estar lista en 15 días hábiles desde que recibimos productos, fotos y textos. Catálogos grandes o integraciones especiales pueden tomar algunos días más."
+  },
+  {
+   "q": "¿Trabajan con clientes de todo Chile?",
+   "a": "Sí. Desarrollamos tiendas online para emprendedores y empresas de todo Chile (Temuco, Santiago, Concepción, Valdivia y regiones) de forma 100% remota, con reuniones por videollamada o WhatsApp."
+  }
+ ],
+ "h_final": "¿Listo para vender tus productos online?",
+ "lbl_emp": "Tu negocio o tienda",
+ "ph_emp": "Nombre de tu negocio",
+ "ph_dom": "tienda",
+ "wa_tag": "página Tienda Online",
+ "wa_emp": "Negocio: ",
+ "ld_extra": [
+  {
+   "@context": "https://schema.org",
+   "@type": "Service",
+   "name": "Diseño web de tienda online en Chile",
+   "serviceType": "Diseño y desarrollo de tiendas online (ecommerce)",
+   "description": "Tienda online con catálogo de productos, carrito de compras, WebPay y Mercado Pago, panel autoadministrable en WordPress y frontend rápido en Astro JS.",
+   "url": "https://diseñopaginas.cl/productos-online",
+   "provider": {
+    "@type": "ProfessionalService",
+    "name": "DiseñoPaginas.cl",
+    "url": "https://diseñopaginas.cl"
+   },
+   "areaServed": {
+    "@type": "Country",
+    "name": "Chile"
+   },
+   "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Planes de tienda online",
+    "itemListElement": [
+     {
+      "@type": "Offer",
+      "name": "Catálogo de productos online",
+      "priceCurrency": "CLP",
+      "price": "280000",
+      "url": "https://diseñopaginas.cl/productos-online#tarifas"
+     },
+     {
+      "@type": "Offer",
+      "name": "Venta online con carrito y pagos",
+      "priceCurrency": "CLP",
+      "price": "340000",
+      "url": "https://diseñopaginas.cl/productos-online#tarifas"
+     }
+    ]
+   }
+  }
+ ],
+ "extra_css": "\n  /* TIENDA ONLINE · azul + cian */\n  .mn{--tx:#0D1B3E;--mut:#4A5B7A;--soft:#F7FAFF;--bl:#0045A7}\n  .mn-hero{color:#fff;background:linear-gradient(rgba(13,27,62,.50),rgba(13,27,62,.50)),url('/assets/img/productos-online/hero-tienda-online.webp') 70% center/cover no-repeat}\n  .mn-hero::after{height:3px;background:var(--cu)}\n  .mn-eyebrow{border:0;border-left:3px solid var(--cu);border-radius:0;background:none;color:#fff;padding:.2rem 0 .2rem .8rem}\n  .mn-btn{border-radius:6px}\n  .mn-btn--cu{background:var(--cu);color:#fff;box-shadow:none}\n  .mn-btn--cu:hover{background:#003580;color:#fff;box-shadow:none;transform:none}\n  .mn-btn--ghost{background:transparent;border-color:rgba(255,255,255,.45);backdrop-filter:none;border-radius:6px}\n  .mn-chips li{border-radius:6px;background:transparent;border-color:rgba(255,255,255,.22)}\n  .mn-band{background:#0D1B3E;border-bottom:0}\n  .mn-band__t span{color:#9FB3D6}\n  .mn-card,.mn-reg,.mn-proj,.mn-li,.mn-faq__i{border-radius:10px;box-shadow:none;border-color:#DDE6F4}\n  .mn-card:hover,.mn-proj:hover,.mn-li:hover{transform:none;box-shadow:none;border-color:#0D1B3E}\n  .mn-ico{background:#0D1B3E;color:#fff;border-radius:10px}\n  .mn-num{color:#C9D8F0}\n  .mn-reg::before{width:3px;background:var(--cu)}\n  .mn-reg__n{color:#E3EBF8}\n  .mn-tags span{background:transparent;border:1px solid #D5E1F4;color:#0D1B3E;border-radius:4px;font-weight:500}\n  .mn-tile{background:#13265A;border:1px solid #1F3A7A;border-radius:10px}\n  .mn-tile:hover{transform:none;border-color:var(--cu)}\n  .mn-sec--dark{background:#0D1B3E}\n  .mn-final{background:#0D1B3E;border-top:3px solid var(--cu)}\n  .mn-faq__i summary::after{color:var(--cu)}\n  .mn-shots img{border-radius:10px}\n  /* botones planos: color fijo en todos los estados (el CSS global pinta los enlaces de azul al pasar el mouse) */\n  .mn a.mn-btn,.mn a.mn-btn:link,.mn a.mn-btn:visited,.mn a.mn-btn:hover,.mn a.mn-btn:focus,.mn a.mn-btn:active,.mn button.mn-btn,.mn button.mn-btn:hover{color:#fff !important;text-decoration:none;box-shadow:none !important;transform:none}\n  .mn a.mn-btn--cu,.mn button.mn-btn--cu{background:#0045A7 !important;border-color:#0045A7}\n  .mn a.mn-btn--cu:hover,.mn a.mn-btn--cu:focus,.mn button.mn-btn--cu:hover{background:#1BDCF5 !important;color:#0D1B3E !important;border-color:#1BDCF5}\n  .mn a.mn-btn--ghost:hover,.mn a.mn-btn--ghost:focus{background:#1BDCF5 !important;color:#0D1B3E !important;border-color:#1BDCF5}\n  .mn .mn-btn i{color:inherit}\n  /* hero: foto de autos visible, capa suave y texto legible */\n  .mn-hero h1,.mn-hero .mn-lead,.mn-hero .mn-eyebrow{text-shadow:0 1px 18px rgba(0,0,0,.55)}\n  .mn-hero h1 em{color:#1BDCF5}\n\n.mn-hero .mn-lead{background:rgba(13,27,62,.72);border-left:4px solid #0045A7;border-radius:10px;padding:18px 22px;color:#fff;text-shadow:none;max-width:640px;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}\n@media(max-width:767px){.mn-hero .mn-lead{padding:14px 16px}}\n\n.mn-hero .mn-lead{font-size:.98rem!important;line-height:1.5!important;padding:14px 18px}\n@media(max-width:767px){.mn-hero .mn-lead{font-size:.92rem!important;padding:12px 14px}}\n\n@media(max-width:767px){\n.mn-hero{padding:7.2rem 0 2.2rem!important}\n.mn-hero .mn-eyebrow{margin-bottom:.9rem!important;font-size:.7rem!important}\n.mn-hero h1{font-size:1.95rem!important;margin-bottom:.9rem!important}\n.mn-hero .mn-lead{margin-bottom:1.1rem!important}\n.mn-chips{margin:1.1rem 0 0!important;gap:.4rem!important}\n.mn-chips li{padding:.3rem .55rem!important;font-size:.74rem!important;gap:.3rem!important}\n.mn-chips i{font-size:.9rem!important}\n}\n\n@media(max-width:767px){.mn-hero h1{font-size:2.35rem!important;line-height:1.08!important;max-width:none!important}}\n\n@media(max-width:767px){.mn-hero h1{font-size:clamp(1.6rem,calc((100vw - 2rem)/12.4),2.6rem)!important;overflow-wrap:anywhere}.mn-hero{overflow-x:hidden}}\n\n@media(max-width:767px){.mn-hero{padding-top:10.5rem!important}}\n\n  /* PLANES */\n  .mn-plans{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem;max-width:960px;margin:0 auto}\n  .mn-plan{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid #DDE6F4;border-radius:12px;padding:2rem 2rem 1.8rem}\n  .mn-plan--feat{background:#0D1B3E;color:#fff;border-color:#0D1B3E}\n  .mn-plan h3{font-size:1.4rem;margin:0 0 .3rem}\n  .mn-plan--feat h3{color:#fff}\n  .mn-plan__d{color:#4A5B7A;font-size:.95rem;margin:0 0 1.1rem}\n  .mn-plan--feat .mn-plan__d{color:#B9C9E8}\n  .mn-plan__p{font-size:2.5rem;font-weight:800;line-height:1.1;margin:0;color:#0045A7}\n  .mn-plan__p small{font-size:1rem;font-weight:500;color:#4A5B7A}\n  .mn-plan--feat .mn-plan__p{color:#1BDCF5}.mn-plan--feat .mn-plan__p small{color:#B9C9E8}\n  .mn-plan__n{font-size:.88rem;color:#4A5B7A;margin:.2rem 0 1.2rem}\n  .mn-plan--feat .mn-plan__n{color:#B9C9E8}\n  .mn-plan ul{list-style:none;padding:0;margin:0 0 1.6rem;display:grid;gap:.6rem;flex:1}\n  .mn-plan li{display:flex;gap:.55rem;font-size:.95rem;align-items:flex-start}\n  .mn-plan li i{color:#0045A7;margin-top:.15rem}.mn-plan--feat li i{color:#1BDCF5}\n  .mn-plan__badge{position:absolute;top:-12px;right:20px;background:#1BDCF5;color:#0D1B3E;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:.3rem .8rem;border-radius:99px}\n  .mn-plan .mn-btn{justify-content:center;width:100%}\n  .mn-plan--feat a.mn-btn--cu{background:#1BDCF5 !important;color:#0D1B3E !important;border-color:#1BDCF5}\n  .mn-plan--feat a.mn-btn--cu:hover{background:#fff !important}\n  .mn-plans__n{text-align:center;color:#4A5B7A;font-size:.92rem;margin:1.6rem 0 0}\n  @media(max-width:767px){.mn-plans{grid-template-columns:1fr}.mn-plan{padding:1.6rem 1.3rem}}\n  /* TEXTO SEO */\n  .mn-seo h2{font-size:clamp(1.5rem,3vw,2.1rem);margin:0 0 1.2rem}\n  .mn-seo p{color:#3A4A66;line-height:1.7;margin:0 0 1rem}\n  .mn-seo p a,.mn-seo__l a{color:#0045A7;text-decoration:underline;text-underline-offset:3px}\n  .mn-seo__l{list-style:none;padding:0;margin:1.4rem 0 0;display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem 1.4rem;font-size:.95rem}\n  @media(max-width:700px){.mn-seo__l{grid-template-columns:1fr}}\n"
+}

@@ -1,0 +1,363 @@
+{
+ "slug": "veterinarias",
+ "title": "Diseño Web para Veterinarias Chile 2026 | Desde $200.000 | DiseñoPaginas.cl",
+ "desc": "Página web para tu veterinaria en 7 días. Diseño profesional, optimizado para Google y con formulario de contacto. Atrae más clientes a tu clínica veterinaria. ¡Cotiza gratis!",
+ "kw": "diseño web veterinarias, página web veterinaria, sitio web clínica veterinaria, diseño web veterinarias chile, web para veterinaria con whatsapp, seo local veterinaria, página web urgencias veterinarias, hosting dominio .cl veterinaria",
+ "bc": "Diseño Web para Veterinarias",
+ "anchor_old": "proyectos",
+ "pal": {
+  "ink": "#2B2745",
+  "ink2": "#342F54",
+  "ink3": "#3E3862",
+  "line": "#4B4474",
+  "cu": "#7066E0",
+  "cu2": "#D2CCFF",
+  "btn": "#1D1A38",
+  "tint": "#EFEDFF",
+  "tint2": "#DAD6FF",
+  "dk1": "#5148B8",
+  "dk2": "#3F3794",
+  "ink_rgb": "43,39,69",
+  "cu_rgb": "112,102,224",
+  "cu2_rgb": "210,204,255"
+ },
+ "hero_video": "/veterinarias/video/video-veterinaria.mp4",
+ "nav": [
+  [
+   "Funciones",
+   "servicios"
+  ],
+  [
+   "Servicios",
+   "empresas"
+  ],
+  [
+   "SEO",
+   "regiones"
+  ],
+  [
+   "Muestras",
+   "proyectos"
+  ],
+  [
+   "Nosotros",
+   "por-que"
+  ],
+  [
+   "Preguntas",
+   "faq"
+  ],
+  [
+   "Cotizar",
+   "contacto"
+  ]
+ ],
+ "eyebrow": "Especialistas en veterinarias · Todo Chile",
+ "h1": "Página web para <em>veterinarias en Chile</em>",
+ "lead": "Tu sitio profesional listo en 7 días, con tus servicios, equipo médico, horarios y optimizado para que los dueños de mascotas te encuentren en Google. Sin mensualidades, con dominio .cl incluido y soporte post-entrega.",
+ "chips": [
+  [
+   "calendar-check",
+   "Lista en 7 días"
+  ],
+  [
+   "bolt",
+   "Hecha en Astro JS · carga en menos de 1 s"
+  ],
+  [
+   "brand-whatsapp",
+   "Contacto por WhatsApp"
+  ]
+ ],
+ "banda": [
+  "Servicios y horarios",
+  "Urgencias destacadas",
+  "Equipo médico",
+  "Botón de WhatsApp",
+  "Mapa de Google",
+  "SEO local Chile",
+  "Hosting + dominio .cl",
+  "100% responsive"
+ ],
+ "h_serv": "Todo listo desde el primer día",
+ "p_serv": "Sin complicaciones técnicas: tu página veterinaria lista para recibir clientes",
+ "servicios": [
+  {
+   "icon": "palette",
+   "t": "Diseño personalizado",
+   "d": "Página web con la imagen de tu clínica, colores y logo. Transmite profesionalismo y confianza a los dueños de mascotas.",
+   "li": [
+    "Tu logo y tus colores",
+    "Imagen profesional",
+    "Equipo e instalaciones"
+   ]
+  },
+  {
+   "icon": "stethoscope",
+   "t": "Sección de servicios",
+   "d": "Detalla cada servicio: consultas, vacunación, cirugías, urgencias, peluquería y guardería, con descripción y precios opcionales.",
+   "li": [
+    "Consultas y vacunas",
+    "Cirugías y urgencias",
+    "Peluquería y guardería"
+   ]
+  },
+  {
+   "icon": "device-mobile",
+   "t": "100% responsive",
+   "d": "Diseño perfecto en celular, tablet y computador. El 80% de tus clientes te busca desde el móvil cuando su mascota necesita atención.",
+   "li": [
+    "Móvil, tablet y PC",
+    "Botones fáciles de tocar",
+    "Lectura cómoda"
+   ]
+  },
+  {
+   "icon": "bolt",
+   "t": "Ultra rápida",
+   "d": "Tecnología Astro JS moderna. Carga en menos de 1 segundo para una mejor experiencia y mejor posicionamiento en Google.",
+   "li": [
+    "Astro JS",
+    "Imágenes optimizadas",
+    "Mejor SEO"
+   ]
+  },
+  {
+   "icon": "brand-whatsapp",
+   "t": "Botón de WhatsApp",
+   "d": "Contacto directo e inmediato. El cliente te escribe en un clic para agendar consultas, vacunas o urgencias.",
+   "li": [
+    "Agenda en un clic",
+    "Mensaje prellenado",
+    "Atención inmediata"
+   ]
+  },
+  {
+   "icon": "map-pin",
+   "t": "Mapa y SEO local",
+   "d": "Integración con Google Maps y optimización para aparecer cuando busquen 'veterinaria en tu ciudad' o 'veterinaria cerca de mí'.",
+   "li": [
+    "Google Maps",
+    "SEO local Chile",
+    "Schema.org"
+   ]
+  },
+  {
+   "icon": "world",
+   "t": "Hosting + dominio .cl",
+   "d": "Incluido por 1 año, con certificado SSL (candado de seguridad) sin costo adicional.",
+   "li": [
+    "Dominio .cl",
+    "Hosting 1 año",
+    "SSL incluido"
+   ]
+  },
+  {
+   "icon": "headset",
+   "t": "Soporte post-entrega",
+   "d": "Te ayudamos con cambios y dudas después de publicar. Sin mensualidades obligatorias.",
+   "li": [
+    "Sin mensualidades",
+    "Cambios acompañados",
+    "Respuesta por WhatsApp"
+   ]
+  },
+  {
+   "icon": "mail-forward",
+   "t": "Formulario de contacto",
+   "d": "Los dueños de mascotas te escriben desde tu web y los mensajes llegan directo a tu correo o WhatsApp, sin intermediarios.",
+   "li": [
+    "Llega a tu correo",
+    "Respuesta rápida",
+    "Sin intermediarios"
+   ]
+  }
+ ],
+ "h_tipos": "Diseño web para todo tipo de veterinaria",
+ "p_tipos": "Adaptamos el sitio a los servicios y al tipo de clínica que tienes",
+ "tipos": [
+  {
+   "icon": "building-hospital",
+   "t": "Clínicas veterinarias",
+   "d": "Equipo médico, servicios, horarios y agenda por WhatsApp"
+  },
+  {
+   "icon": "ambulance",
+   "t": "Urgencias 24/7",
+   "d": "Sección de urgencias destacada con teléfono directo y horarios extendidos"
+  },
+  {
+   "icon": "scissors",
+   "t": "Peluquería canina y felina",
+   "d": "Servicios, galería de antes y después, y reservas de hora"
+  },
+  {
+   "icon": "home-heart",
+   "t": "Guardería y hotel de mascotas",
+   "d": "Instalaciones, tarifas y consultas de disponibilidad"
+  },
+  {
+   "icon": "shopping-bag",
+   "t": "Pet shops y alimentos",
+   "d": "Catálogo de productos y contacto directo para pedidos"
+  },
+  {
+   "icon": "car",
+   "t": "Veterinarias a domicilio",
+   "d": "Cobertura por comunas, servicios y solicitud de visita por WhatsApp"
+  }
+ ],
+ "shots1": [
+  [
+   "vetcare",
+   "Diseño web de muestra VetCare para clínica veterinaria"
+  ],
+  [
+   "vetpet",
+   "Diseño web de muestra VetPet para veterinaria"
+  ]
+ ],
+ "h_reg": "SEO local: que te encuentren cuando buscan una veterinaria en tu ciudad",
+ "p_reg": "Tu sitio no solo se ve bien: está preparado para posicionar tu clínica en Google y Google Maps",
+ "regiones": [
+  {
+   "n": "01",
+   "t": "Veterinaria + tu ciudad",
+   "d": "Optimizamos tu web para búsquedas como \"veterinaria en Temuco\" o \"veterinaria cerca de mí\", integrada con tu Perfil de Empresa en Google.",
+   "m": [
+    "Veterinaria en tu ciudad",
+    "Cerca de mí",
+    "Google Maps"
+   ]
+  },
+  {
+   "n": "02",
+   "t": "Urgencias de noche y fin de semana",
+   "d": "Una sección de urgencias bien visible hace que te encuentren cuando más lo necesitan, incluso de madrugada.",
+   "m": [
+    "Urgencias",
+    "Horarios",
+    "WhatsApp"
+   ]
+  },
+  {
+   "n": "03",
+   "t": "Confianza desde Google",
+   "d": "Metadatos, Schema.org, velocidad y reseñas: todo lo que Google mira para recomendarte antes que a tu competencia.",
+   "m": [
+    "Schema.org",
+    "Reseñas",
+    "Velocidad"
+   ]
+  }
+ ],
+ "h_proy": "Así se ve una web para veterinarias hecha por nosotros",
+ "proyectos": [
+  {
+   "img": "vetpet",
+   "t": "VetPet · demo",
+   "d": "Servicios, equipo y contacto directo",
+   "u": "disenopaginas.cl/vetpet"
+  },
+  {
+   "img": "vetcare",
+   "t": "VetCare · demo",
+   "d": "Landing con video hero, testimonios y formulario",
+   "u": "diseñopaginas.cl/portafolio-landing/veterinaria"
+  }
+ ],
+ "h_why": "¿Por qué elegirnos para la web de tu veterinaria?",
+ "shots2": [
+  [
+   "vetpet",
+   "Web de muestra VetPet para veterinaria"
+  ],
+  [
+   "vetcare",
+   "Web de muestra VetCare para veterinaria"
+  ]
+ ],
+ "razones": [
+  {
+   "icon": "award",
+   "t": "13+ años de experiencia",
+   "d": "Diseñamos sitios web para negocios de todo Chile con foco en que atraigan clientes y se posicionen en Google."
+  },
+  {
+   "icon": "calendar-check",
+   "t": "Lista en 7 días",
+   "d": "Entrega en 5 a 7 días hábiles desde que recibimos tus textos, fotos de la clínica y logo."
+  },
+  {
+   "icon": "edit",
+   "t": "Tú la administras",
+   "d": "Te ayudamos con cambios de horarios, servicios y fotos sin costo adicional después de la entrega."
+  },
+  {
+   "icon": "bolt",
+   "t": "Rápida, hecha en Astro JS",
+   "d": "Carga en menos de 1 segundo, con mejor experiencia para el dueño de la mascota y mejor posicionamiento."
+  },
+  {
+   "icon": "brand-whatsapp",
+   "t": "Más consultas por WhatsApp",
+   "d": "Cada página está pensada para que el cliente te escriba y agende en un clic."
+  },
+  {
+   "icon": "world",
+   "t": "Atención en todo Chile",
+   "d": "Trabajamos 100% remoto por videollamada y WhatsApp, desde Arica hasta Punta Arenas."
+  }
+ ],
+ "xlink": "¿Tu negocio es otro rubro? Mira nuestro <a href=\"/diseno-web-pymes\">diseño web para pymes</a> o el <a href=\"/diseno-web-clinicas-dentales\">diseño web para clínicas dentales</a>.",
+ "h_faq": "Preguntas frecuentes sobre páginas web para veterinarias",
+ "faq": [
+  {
+   "q": "¿Cuánto tiempo demora tener mi página lista?",
+   "a": "El tiempo de entrega es de 5 a 7 días hábiles desde que recibimos tu contenido (textos, fotos de la clínica, logo). En algunos casos podemos entregar antes."
+  },
+  {
+   "q": "¿Puedo mostrar todos mis servicios y precios?",
+   "a": "Sí, creamos secciones detalladas para cada servicio: consultas, vacunación, cirugías, urgencias, peluquería, guardería, etc. Los precios son opcionales según tu preferencia."
+  },
+  {
+   "q": "¿La página aparecerá cuando busquen veterinaria en mi ciudad?",
+   "a": "Ese es el objetivo principal. Configuramos SEO local completo: metadatos, Schema.org y velocidad óptima. También te ayudamos a configurar tu Perfil de Empresa en Google para aparecer en Google Maps."
+  },
+  {
+   "q": "¿Necesito saber de tecnología?",
+   "a": "No, nos encargamos de todo lo técnico: diseño, desarrollo, hosting, dominio y SSL. Si necesitas cambios después, te ayudamos sin costo adicional."
+  },
+  {
+   "q": "¿Qué pasa después del primer año con el hosting?",
+   "a": "El hosting y dominio se renuevan anualmente a un costo muy accesible. Te avisamos con anticipación para que no tengas sorpresas."
+  },
+  {
+   "q": "¿Puedo incluir información de urgencias?",
+   "a": "Sí, destacamos una sección especial de urgencias con horarios extendidos, teléfono directo y botón de WhatsApp para atención inmediata."
+  },
+  {
+   "q": "¿Trabajan en todo Chile?",
+   "a": "Sí, desde Arica hasta Punta Arenas. Trabajamos 100% remoto por videollamada y WhatsApp, la ubicación no importa."
+  }
+ ],
+ "h_final": "¿Listo para que más mascotas lleguen a tu clínica?",
+ "lbl_emp": "Veterinaria o clínica",
+ "ph_emp": "Nombre de tu veterinaria",
+ "ph_dom": "veterinaria",
+ "wa_tag": "página para Veterinarias",
+ "wa_emp": "Veterinaria: ",
+ "extra_css": "\n  /* VETERINARIAS · minimal negro + rojo oscuro */\n  .mn{--tx:#2B2745;--mut:#555070;--soft:#F6F5FC;--bl:#7066E0}\n  .mn-hero::after{height:3px;background:var(--cu)}\n  .mn-eyebrow{border:0;border-left:3px solid var(--cu);border-radius:0;background:none;color:#fff;padding:.2rem 0 .2rem .8rem}\n  .mn-btn{border-radius:6px}\n  .mn-btn--cu{background:var(--cu);color:#fff;box-shadow:none}\n  .mn-btn--cu:hover{background:#5148B8;color:#fff;box-shadow:none;transform:none}\n  .mn-btn--ghost{background:transparent;border-color:rgba(255,255,255,.45);backdrop-filter:none;border-radius:6px}\n  .mn-chips li{border-radius:6px;background:transparent;border-color:rgba(255,255,255,.22)}\n  .mn-band{background:#2B2745;border-bottom:0}\n  .mn-band__t span{color:#BDB9D8}\n  .mn-card,.mn-reg,.mn-proj,.mn-li,.mn-faq__i{border-radius:10px;box-shadow:none;border-color:#E9E7F3}\n  .mn-card:hover,.mn-proj:hover,.mn-li:hover{transform:none;box-shadow:none;border-color:#2B2745}\n  .mn-ico{background:#2B2745;color:#fff;border-radius:10px}\n  .mn-num{color:#DEDBEE}\n  .mn-reg::before{width:3px;background:var(--cu)}\n  .mn-reg__n{color:#E8E6F2}\n  .mn-tags span{background:transparent;border:1px solid #DDDAEC;color:#2B2745;border-radius:4px;font-weight:500}\n  .mn-tile{background:#342F54;border:1px solid #4B4474;border-radius:10px}\n  .mn-tile:hover{transform:none;border-color:var(--cu)}\n  .mn-sec--dark{background:#2B2745}\n  .mn-final{background:#2B2745;border-top:3px solid var(--cu)}\n  .mn-faq__i summary::after{color:var(--cu)}\n  .mn-shots img{border-radius:10px}\n  /* botones planos: color fijo en todos los estados (el CSS global pinta los enlaces de azul al pasar el mouse) */\n  .mn a.mn-btn,.mn a.mn-btn:link,.mn a.mn-btn:visited,.mn a.mn-btn:hover,.mn a.mn-btn:focus,.mn a.mn-btn:active,.mn button.mn-btn,.mn button.mn-btn:hover{color:#fff !important;text-decoration:none;box-shadow:none !important;transform:none}\n  .mn a.mn-btn--cu,.mn button.mn-btn--cu{background:#7066E0 !important;border-color:#7066E0}\n  .mn a.mn-btn--cu:hover,.mn a.mn-btn--cu:focus,.mn button.mn-btn--cu:hover{background:#FFFFFF !important;color:#2B2745 !important;border-color:#FFFFFF}\n  .mn a.mn-btn--ghost:hover,.mn a.mn-btn--ghost:focus{background:#FFFFFF !important;color:#2B2745 !important;border-color:#FFFFFF}\n  .mn .mn-btn i{color:inherit}\n  /* hero: foto de autos visible, capa suave y texto legible */\n  .mn-hero h1,.mn-hero .mn-lead,.mn-hero .mn-eyebrow{text-shadow:0 1px 18px rgba(0,0,0,.55)}\n  .mn-hero h1 em{color:#D2CCFF}\n  .mn-hero__ov{background:rgba(43,39,69,.42)!important}\n  .mn-hero{background:#2B2745 url('/assets/img/veterinarias/veterinaria-consulta-gato.webp') center/cover no-repeat}\n\n.mn-hero .mn-lead{background:rgba(43,39,69,.72);border-left:4px solid #7066E0;border-radius:10px;padding:18px 22px;color:#fff;text-shadow:none;max-width:640px;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}\n@media(max-width:767px){.mn-hero .mn-lead{padding:14px 16px}}\n\n.mn-hero .mn-lead{font-size:.98rem!important;line-height:1.5!important;padding:14px 18px}\n@media(max-width:767px){.mn-hero .mn-lead{font-size:.92rem!important;padding:12px 14px}}\n\n@media(max-width:767px){\n.mn-hero{padding:7.2rem 0 2.2rem!important}\n.mn-hero .mn-eyebrow{margin-bottom:.9rem!important;font-size:.7rem!important}\n.mn-hero h1{font-size:1.95rem!important;margin-bottom:.9rem!important}\n.mn-hero .mn-lead{margin-bottom:1.1rem!important}\n.mn-chips{margin:1.1rem 0 0!important;gap:.4rem!important}\n.mn-chips li{padding:.3rem .55rem!important;font-size:.74rem!important;gap:.3rem!important}\n.mn-chips i{font-size:.9rem!important}\n}\n\n@media(max-width:767px){.mn-hero h1{font-size:2.35rem!important;line-height:1.08!important;max-width:none!important}}\n\n@media(max-width:767px){.mn-hero h1{font-size:clamp(1.6rem,calc((100vw - 2rem)/12.4),2.6rem)!important;overflow-wrap:anywhere}.mn-hero{overflow-x:hidden}}\n\n@media(max-width:767px){.mn-hero{padding-top:10.5rem!important}}\n\n  .mn-hero__ov{background:rgba(43,39,69,.35)!important}\n",
+ "photo1": [
+  "/assets/img/veterinarias/veterinaria-cachorro-estetoscopio.webp",
+  "Veterinaria auscultando a un cachorro con estetoscopio en una clínica veterinaria",
+  900,
+  599
+ ],
+ "photo2": [
+  "/assets/img/veterinarias/veterinaria-con-perro-y-gato.webp",
+  "Veterinaria sonriendo junto a un perro y un gato",
+  900,
+  900
+ ]
+}

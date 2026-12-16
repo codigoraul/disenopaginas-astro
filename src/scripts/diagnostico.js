@@ -2,6 +2,22 @@
 // (PHP + Resend). Lo usan el modal del hero y la landing /diagnostico-web-gratis.
 const KEY = import.meta.env.PUBLIC_PSI_KEY;
 const ENDPOINT = '/enviar-diagnostico.php';
+const CHECK_ENDPOINT = '/revisar-sitio.php';
+const WHATSAPP = '56961765268';
+const SITE = 'https://xn--diseopaginas-dhb.cl';
+
+// Revisión desde afuera (candado, versiones, protecciones) en el servidor. Si falla, devuelve null
+// y el informe sigue sin esa parte.
+async function runCheck(url) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 35000);
+  try {
+    const fd = new FormData(); fd.append('url', url);
+    const res = await fetch(CHECK_ENDPOINT, { method: 'POST', body: fd, signal: ctrl.signal });
+    const out = await res.json();
+    return res.ok && out?.ok ? out : null;
+  } catch { return null; } finally { clearTimeout(timer); }
+}
 
 // Llama a PageSpeed (móvil). Lanza Error si Google no puede cargar el sitio.
 async function runPsi(url) {
@@ -82,7 +98,7 @@ const sKey = (v) => (v === 1 ? 'ok' : v === 0.5 ? 'half' : 'bad');
 const fmt = (n, d = 1) => n.toFixed(d).replace('.', ',');
 
 // Convierte el resultado de Lighthouse en un informe simple (sin mostrarlo en pantalla)
-function buildReport(data, url, httpsFallback) {
+function buildReport(data, url, httpsFallback, sec = null) {
   const lr = data.lighthouseResult, a = lr.audits;
   const sc = (id) => (a[id] && typeof a[id].score === 'number' ? a[id].score : null);
   const map = (s) => (s === null ? null : s >= 0.9 ? 1 : s >= 0.5 ? 0.5 : 0);
@@ -161,12 +177,146 @@ function buildReport(data, url, httpsFallback) {
 
   let domain = finalUrl;
   try { domain = new URL(finalUrl).hostname.replace(/^www\./, ''); } catch { /* usa la url tal cual */ }
+  const security = buildSecurity(sec, v.https);
+  const privacy = buildPrivacy(sec);
+  const decision = buildDecision(nota, security, bad, privacy);
   return {
     url: finalUrl, domain,
     date: new Date().toLocaleDateString('es-CL', { day: 'numeric', month: 'long', year: 'numeric' }),
-    nota, full, half, N, pts, items, findings, metrics, cel, goo, goodList, fixes,
+    nota, full, half, N, pts, items, findings, metrics, cel, goo, goodList, fixes, security, privacy, decision,
     screenshot: a['final-screenshot']?.details?.data || null,
   };
+}
+
+// ---------- Seguridad: solo lo que se ve desde afuera ----------
+const C_OK = [12, 160, 90], C_MID = [230, 140, 0], C_BAD = [220, 60, 50], C_NONE = [138, 147, 166];
+function buildSecurity(sec, httpsScore) {
+  const rows = [], fixes = [];
+  const row = (label, text, color, simple) => rows.push({ label, text, color, simple });
+
+  // Candado
+  if (httpsScore === 0) {
+    row('El candado de conexión segura', 'Sin candado', C_BAD, 'El navegador marca el sitio como «No seguro» y muchas visitas se van.');
+    fixes.push('Instalar el certificado de seguridad y forzar siempre la conexión segura.');
+  } else if (sec?.https?.forced === false) {
+    row('El candado de conexión segura', 'Por mejorar', C_MID, 'Funciona, pero el sitio también abre sin candado cuando alguien escribe la dirección sin «https».');
+    fixes.push('Forzar siempre la conexión segura (que la dirección sin «https» lleve al candado).');
+  } else if (sec?.https?.forced) {
+    row('El candado de conexión segura', 'Correcto', C_OK, 'Siempre abre con candado, aunque escriban la dirección sin «https».');
+  } else {
+    row('El candado de conexión segura', 'Correcto', C_OK, 'El sitio abre con candado.');
+  }
+  if (!sec) return { rows, fixes, checked: false, platform: null };
+
+  // Plataforma
+  const pf = sec.platform || {};
+  const phpBased = ['WordPress', 'Joomla', 'Drupal', 'PrestaShop'].includes(pf.name);
+  if (pf.name === 'WordPress') {
+    if (pf.version && pf.outdated) {
+      row('La plataforma (WordPress)', 'Atrasada', C_BAD, `Muestra la versión ${pf.version}. La vigente es la ${pf.latest}.`);
+      fixes.push('Actualizar WordPress a la versión vigente y ocultar su número de versión.');
+    } else if (pf.version && pf.outdated === false) {
+      row('La plataforma (WordPress)', 'Al día', C_OK, `Muestra la versión ${pf.version}, la vigente. Mejor si no la mostrara.`);
+    } else if (pf.version) {
+      row('La plataforma (WordPress)', 'Revisar', C_MID, `Muestra la versión ${pf.version} a la vista. Conviene confirmar que esté al día y ocultarla.`);
+    } else {
+      row('La plataforma (WordPress)', 'Bien', C_OK, 'No muestra su versión, y eso es bueno: da menos pistas a quien busca fallas.');
+    }
+  } else if (pf.managed) {
+    row(`La plataforma (${pf.name})`, 'Correcto', C_OK, `La empresa de ${pf.name} se encarga de las actualizaciones de seguridad.`);
+  } else if (pf.name) {
+    row(`La plataforma (${pf.name})`, 'Revisar', C_MID, `${pf.version ? 'Muestra la versión ' + pf.version + '. ' : ''}Hay que mantenerla actualizada para que no queden fallas abiertas.`);
+  }
+
+  // Lenguaje del servidor
+  const php = sec.php || {};
+  if (php.version) {
+    if (php.supported === false) {
+      row('El lenguaje del servidor (PHP)', 'Sin soporte', C_BAD, `Declara la versión ${php.version}, que ya no recibe arreglos de seguridad.`);
+      fixes.push('Pedir al hosting que suba PHP a una versión con soporte.');
+    } else if (php.supported) {
+      row('El lenguaje del servidor (PHP)', 'Con soporte', C_OK, `Declara la versión ${php.version}, que todavía recibe arreglos. Mejor si no la mostrara.`);
+    } else {
+      row('El lenguaje del servidor (PHP)', 'Revisar', C_MID, `Declara la versión ${php.version} a la vista. Conviene confirmar que tenga soporte.`);
+    }
+  } else if (phpBased) {
+    row('El lenguaje del servidor (PHP)', 'No se ve', C_OK, 'No muestra su versión: da menos pistas a quien busca fallas.');
+  }
+
+  // Diseño (tema) y complementos de WordPress
+  const th = pf.theme;
+  if (th?.version && th.latest) {
+    if (th.outdated) {
+      row('El diseño del sitio', 'Atrasado', C_BAD, `Muestra la versión ${th.version} de su diseño; la vigente es la ${th.latest}.`);
+      fixes.push('Actualizar el diseño (tema) del sitio.');
+    } else row('El diseño del sitio', 'Al día', C_OK, `Su diseño está en la versión ${th.version}, la vigente.`);
+  }
+  const pl = pf.plugins || [];
+  if (pl.length) {
+    const known = pl.filter((p) => p.outdated !== null && p.outdated !== undefined);
+    const old = known.filter((p) => p.outdated);
+    const n = pl.length;
+    if (old.length) {
+      const ex = old[0];
+      row('Los complementos (plugins)', 'Atrasados', C_BAD, `${old.length === n ? (n === 1 ? 'El que se ve tiene' : `Los ${n} que se ven tienen`) : `${old.length} de los ${n} que se ven tienen`} versiones anteriores a las publicadas. Por ejemplo, ${ex.name || ex.slug} está en la ${ex.version} y la vigente es la ${ex.latest}.`);
+      fixes.push('Actualizar los complementos y quitar los que no se usan.');
+    } else if (known.length) {
+      row('Los complementos (plugins)', 'Al día', C_OK, `${known.length === 1 ? 'El que pudimos revisar está' : `Los ${known.length} que pudimos revisar están`} al día.`);
+    } else {
+      row('Los complementos (plugins)', 'Sin dato', C_NONE, `Se ${n === 1 ? 've 1 complemento' : `ven ${n} complementos`}, pero no muestran su versión.`);
+    }
+  }
+
+  // Protecciones del navegador
+  const hd = sec.headers || {};
+  const missing = ['hsts', 'frame', 'nosniff'].filter((k) => hd[k] === false).length;
+  if (missing) {
+    row('Protecciones extra', 'Por mejorar', C_MID, `${missing === 1 ? 'Falta una protección' : `Faltan ${missing} protecciones`} que se suelen activar para que el navegador bloquee trucos conocidos.`);
+    fixes.push(`Activar ${missing === 1 ? 'la protección extra que falta' : `las ${missing} protecciones extra que faltan`} en el servidor.`);
+  } else if (Object.keys(hd).length) {
+    row('Protecciones extra', 'Correcto', C_OK, 'Tiene activas las protecciones que hacen que el navegador bloquee trucos conocidos.');
+  }
+
+  return { rows, fixes, checked: true, platform: pf.name || null };
+}
+
+// ---------- Contacto y privacidad (Ley 21.719): solo lo que se ve en la portada ----------
+function buildPrivacy(sec) {
+  const rows = [], fixes = [];
+  const row = (label, text, color, simple) => rows.push({ label, text, color, simple });
+  if (!sec) return { rows, fixes, checked: false };
+  if (sec.form) row('Formulario de contacto', 'Pide datos', C_NONE, 'La portada tiene un formulario que pide datos personales, como correo o teléfono.');
+  else row('Formulario de contacto', 'No se ve', C_NONE, 'No vimos un formulario en la portada. Si hay uno en otra página, aplica lo mismo.');
+  if (sec.privacy) row('Política de privacidad', 'Correcto', C_OK, 'Hay un enlace a una política de privacidad.');
+  else {
+    row('Política de privacidad', 'No la vimos', C_MID, 'No encontramos un enlace a una política de privacidad. Recomendamos publicarla y enlazarla desde el formulario y el pie de página.');
+    fixes.push('Publicar la política de privacidad y enlazarla desde el pie de página.');
+  }
+  if (sec.form) {
+    if (sec.consent) row('Casilla para aceptarla', 'Correcto', C_OK, 'El formulario tiene una casilla para aceptar el uso de los datos.');
+    else {
+      row('Casilla para aceptarla', 'No la vimos', C_MID, 'No vimos en el formulario una casilla para aceptar la política. Recomendamos agregarla.');
+      fixes.push('Agregar al formulario una casilla para aceptar la política de privacidad.');
+    }
+  }
+  return { rows, fixes, checked: true };
+}
+
+// Arreglar o rehacer: recomendación orientativa según la nota y la seguridad
+function buildDecision(nota, security, bad, privacy) {
+  const reds = security.rows.filter((r) => r.color === C_BAD).length;
+  const fixList = [...security.fixes, ...privacy.fixes, ...bad.slice(0, 4).map((i) => T[i.k].fix)].slice(0, 8);
+  let verdict;
+  if (nota >= 80 && !reds) verdict = 'En tu caso, con arreglos puntuales basta: el sitio tiene buena base.';
+  else if (nota < 55 || reds >= 2) verdict = 'En tu caso, conviene evaluar hacerlo nuevo: son varias piezas atrasadas, y arreglarlas una por una dura poco si nadie las sigue actualizando.';
+  else verdict = 'En tu caso, se puede arreglar, pero vale la pena compararlo con hacerlo nuevo.';
+  const redo = [
+    'Se acaban las actualizaciones: no quedan plataforma ni complementos que parchar.',
+    'Casi nada que atacar: sin base de datos ni panel de administración a la vista.',
+    'Rápido de verdad: las páginas quedan armadas de antemano y las fotos van del tamaño justo.',
+    'Diseño nuevo, pensado primero para el celular y para Google.',
+  ];
+  return { verdict, fixList, redo };
 }
 
 const loadImage = (src) => new Promise((resolve) => {
@@ -216,8 +366,8 @@ async function buildPdf(r) {
     doc.setFillColor(...color); doc.roundedRect(xRight - w, cy - 2.7, w, 5.4, 2.7, 2.7, 'F');
     doc.text(label, xRight - w / 2, cy + 1.05, { align: 'center' });
   };
-  const section = (num, kicker, title) => {
-    ensure(24);
+  const section = (num, kicker, title, after = 0) => {
+    ensure(24 + after); // que el título no quede solo al final de una página
     font(8, true, blue); doc.text(num ? `${num} · ${kicker}` : kicker, M, y + 3);
     y += 6; y += write(title, M, CW, 16, true, dark) + 3;
   };
@@ -370,16 +520,121 @@ async function buildPdf(r) {
   }
   y += 6;
 
-  // 9 · Caja de cierre
-  ensure(40);
-  doc.setFillColor(...blue); doc.roundedRect(M, y, CW, 34, 3.5, 3.5, 'F');
+  // Tabla de 3 columnas (lo que revisamos / estado / en simple)
+  const table = (rowsT) => {
+    ensure(14 + Math.min(rowsT.length, 3) * 11);
+    doc.setFillColor(244, 246, 250); doc.rect(M, y, CW, 7, 'F');
+    font(8, true, grey);
+    doc.text('LO QUE REVISAMOS', M + 3, y + 4.8); doc.text('ESTADO', M + 62, y + 4.8); doc.text('EN SIMPLE', M + 90, y + 4.8);
+    y += 7;
+    rowsT.forEach((m) => {
+      const ls = lines(m.simple, CW - 94, 8.5, false);
+      const ll = lines(m.label, 54, 9, true);
+      const h = Math.max(10, ls.length * lh(8.5) + 4, ll.length * lh(9) + 4);
+      ensure(h);
+      font(9, true, dark); doc.text(ll, M + 3, y + h / 2 - (ll.length - 1) * 1.9 + 1.1);
+      pill(m.text, m.color, M + 86, y + h / 2);
+      font(8.5, false, grey); doc.text(ls, M + 90, y + h / 2 - (ls.length - 1) * 1.9 + 1);
+      doc.setDrawColor(...line); doc.setLineWidth(0.25); doc.line(M, y + h, W - M, y + h);
+      y += h;
+    });
+  };
+  // Caja de color con título y texto
+  const callout = (title, body, fill, stroke, titleColor) => {
+    const bl = lines(body, CW - 14, 9.5, false);
+    const h = 13 + bl.length * lh(9.5) + 3;
+    ensure(h + 2);
+    doc.setFillColor(...fill); doc.roundedRect(M, y, CW, h, 3, 3, 'F');
+    if (stroke) { doc.setDrawColor(...stroke); doc.setLineWidth(0.4); doc.roundedRect(M, y, CW, h, 3, 3, 'S'); }
+    font(11, true, titleColor); doc.text(title, M + 7, y + 8);
+    font(9.5, false, dark); doc.text(bl, M + 7, y + 14);
+    y += h + 7;
+  };
+
+  // 9 · Por qué importa hoy
+  section('4', 'POR QUÉ IMPORTA HOY', 'Lo que cambió en los últimos años');
+  [
+    ['Las fallas ahora se atacan en horas', 'Antes pasaban semanas entre que se descubría una falla y que alguien la atacaba. Hoy hay programas que revisan miles de sitios por día buscando versiones sin actualizar, a veces antes de que exista el arreglo.'],
+    ['Tus clientes te revisan desde el celular', 'Antes de llamarte o escribirte, la mayoría mira tu sitio en el teléfono. Si carga lento o se ve mal, se va con la competencia.'],
+    ['Google y la IA eligen sitios claros y rápidos', 'Google muestra primero los sitios rápidos, seguros y con títulos claros, y los asistentes con IA que hoy responden búsquedas se apoyan en esa misma información.'],
+    ['Nueva ley de datos personales', 'La Ley 21.719 de protección de datos personales ya está publicada y crea una agencia que fiscalizará cómo se tratan los datos de las personas. Lo vemos en la sección 6.'],
+  ].forEach(([h, b]) => bullet(h, b, M, CW));
+  y += 5;
+
+  // 10 · Seguridad
+  section('5', 'SEGURIDAD', 'Lo que cualquiera puede ver de tu sitio desde afuera', 40);
+  y += write('Revisamos solo lo que el sitio muestra públicamente: no entramos ni probamos claves.', M, CW, 9, false, grey) + 3;
+  table(r.security.rows);
+  y += 3;
+  const caveat = r.security.checked
+    ? 'Una versión antigua a la vista no significa que el sitio haya sido atacado ni que vaya a serlo: desde afuera no podemos saber qué arreglos aplicó el hosting. Sí significa que alguien tiene que estar pendiente de actualizar cada pieza.'
+    : 'Esta vez no pudimos revisar las versiones de la plataforma y del servidor. Si quieres, lo revisamos contigo.';
+  y += write(caveat, M, CW, 8.5, false, grey) + 6;
+  callout('Tu sitio no depende de una sola persona',
+    'Al trabajar con diseñopaginas.cl recibes una carpeta compartida de Google Drive con todo lo de tu sitio: logos, datos del hosting y del dominio, respaldo del sitio, accesos, fotos y textos. Si el sitio se cae o por cualquier motivo no estamos disponibles, otro desarrollador puede tomarlo desde ahí sin partir de cero.',
+    [232, 239, 250], blue, blue);
+
+  // 11 · Contacto y privacidad
+  section('6', 'CONTACTO Y PRIVACIDAD', 'Los datos que te dejan tus clientes', 45);
+  if (r.privacy.checked) {
+    y += write('La Ley 21.719 de protección de datos personales pide informar a las personas cómo se usan sus datos. Esto es lo que se ve en la portada de tu sitio:', M, CW, 9, false, grey) + 3;
+    table(r.privacy.rows);
+  } else {
+    y += write('La Ley 21.719 de protección de datos personales pide informar a las personas cómo se usan sus datos. Esta vez no pudimos revisar la portada; recomendamos tener una política de privacidad enlazada y una casilla para aceptarla en cada formulario.', M, CW, 9, false, grey);
+  }
+  y += 3;
+  y += write('Desde afuera no podemos saber cómo se guardan los mensajes que llegan ni quién los ve. Eso lo revisamos contigo: no es una evaluación legal, es una recomendación para estar tranquilo.', M, CW, 8.5, false, grey) + 8;
+
+  // 12 · Arreglar o rehacer
+  {
+    const colW2 = (CW - 6) / 2, pad = 6, tw = colW2 - pad * 2 - 4;
+    const L = r.decision.fixList.length ? r.decision.fixList : ['Mantener el sitio actualizado y seguir cuidando su velocidad.'];
+    const R = r.decision.redo;
+    const hOf = (arr) => 12 + arr.reduce((t, x) => t + lines(x, tw, 9, false).length * lh(9) + 2.4, 0) + 2;
+    const h = Math.max(hOf(L), hOf(R));
+    section('7', 'ARREGLAR O REHACER', 'Qué se puede corregir en el sitio actual, y qué aporta hacerlo nuevo', h + 4);
+    const col = (x, title, arr, fill, tColor, dot) => {
+      doc.setFillColor(...fill); doc.roundedRect(x, y, colW2, h, 3, 3, 'F');
+      font(10, true, tColor); doc.text(title, x + pad, y + 8);
+      let cy = y + 13;
+      arr.forEach((t) => {
+        const ls = lines(t, tw, 9, false);
+        doc.setFillColor(...dot); doc.circle(x + pad + 1, cy + 1.6, 0.9, 'F');
+        font(9, false, dark); doc.text(ls, x + pad + 4, cy + 2.6);
+        cy += ls.length * lh(9) + 2.4;
+      });
+    };
+    col(M, 'Se puede corregir en el sitio actual', L, [244, 246, 250], dark, grey);
+    col(M + colW2 + 6, 'Lo que cambia al hacerlo nuevo', R, [232, 247, 238], [10, 110, 62], green);
+    y += h + 5;
+  }
+  y += write(r.decision.verdict, M, CW, 10, true, dark) + 8;
+
+  // 13 · Caja de cierre con botones
+  ensure(52);
+  const boxH2 = 46;
+  doc.setFillColor(...blue); doc.roundedRect(M, y, CW, boxH2, 3.5, 3.5, 'F');
   font(15, true, [255, 255, 255]); doc.text('¿Te ayudo a mejorarlo?', M + 8, y + 12);
-  font(10, false, [226, 234, 248]); doc.text('Responde este correo o escríbenos por WhatsApp.', M + 8, y + 19);
-  font(10.5, true, [255, 255, 255]); doc.text('diseñopaginas.cl   ·   +56 9 6176 5268', M + 8, y + 27.5);
-  y += 34 + 9;
+  font(10, false, [226, 234, 248]); doc.text('Cotiza tu web sin costo, te respondo en el día. También puedes responder este correo.', M + 8, y + 19);
+  {
+    const by = y + 26, bh = 11;
+    const waText = `Hola, recibí el diagnóstico web de ${r.domain} y quiero conversar cómo mejorarlo.`;
+    const waUrl = `https://api.whatsapp.com/send?phone=${WHATSAPP}&text=${encodeURIComponent(waText)}`;
+    const btn = (x, label, fill, txt, url) => {
+      font(10.5, true, txt);
+      const w = doc.getTextWidth(label) + 16;
+      doc.setFillColor(...fill); doc.roundedRect(x, by, w, bh, 5.5, 5.5, 'F');
+      doc.text(label, x + w / 2, by + 7.2, { align: 'center' });
+      doc.link(x, by, w, bh, { url });
+      return w;
+    };
+    const w1 = btn(M + 8, 'Escríbeme por WhatsApp', [37, 211, 102], [255, 255, 255], waUrl);
+    btn(M + 8 + w1 + 5, 'Cotiza tu web', [255, 255, 255], blue, SITE + '/contacto');
+  }
+  y += boxH2 + 9;
 
   // 10 · Cómo lo revisamos
-  const how = `Revisión hecha el ${r.date}. Solo se analizó lo que es público de tu sitio, usando Google PageSpeed en su versión para celular. Es una revisión técnica orientativa: los resultados pueden variar entre mediciones y no reemplazan una auditoría completa.`;
+  const how = `Revisión hecha el ${r.date}. Solo se analizó lo que es público de tu sitio, usando Google PageSpeed en su versión para celular y revisando lo que el sitio muestra desde afuera (candado, versiones y protecciones). Es una revisión técnica orientativa: los resultados pueden variar entre mediciones y no reemplazan una auditoría completa.`;
   const hl = lines(how, CW, 8, false);
   ensure(hl.length * lh(8) + 9);
   doc.setDrawColor(...line); doc.setLineWidth(0.3); doc.line(M, y, W - M, y); y += 4;
@@ -426,6 +681,7 @@ export function initDiagnostico(root) {
     submit.disabled = true;
     try {
       setStatus('Analizando tu sitio… puede tardar hasta 30 segundos.');
+      const secP = runCheck(url); // corre en paralelo con PageSpeed
       let data, httpsFallback = false;
       try {
         data = await runPsi(url);
@@ -436,8 +692,15 @@ export function initDiagnostico(root) {
         httpsFallback = true;
       }
       setStatus('Preparando tu informe en PDF…');
-      const report = buildReport(data, url, httpsFallback);
+      const report = buildReport(data, url, httpsFallback, await secP);
       const pdf = await buildPdf(report);
+
+      // En local (npm run dev) el PDF se descarga para revisarlo, aunque el correo no salga
+      if (import.meta.env.DEV) {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(pdf); a.download = 'diagnostico-' + report.domain + '.pdf';
+        document.body.appendChild(a); a.click(); a.remove();
+      }
 
       setStatus('Enviando el informe a tu correo…');
       const fd = new FormData();
@@ -446,10 +709,16 @@ export function initDiagnostico(root) {
       fd.append('empresa_web', honeypot.value);
       fd.append('t', String(openedAt));
       fd.append('pdf', pdf, 'diagnostico.pdf');
-      const res = await fetch(ENDPOINT, { method: 'POST', body: fd });
-      let out = null;
-      try { out = await res.json(); } catch { /* respuesta no JSON */ }
-      if (!res.ok || !out?.success) throw new Error(out?.error || 'No pudimos enviar el correo.');
+      let res = null, out = null;
+      try { res = await fetch(ENDPOINT, { method: 'POST', body: fd }); out = await res.json(); } catch { /* sin PHP o respuesta no JSON */ }
+      if (!res?.ok || !out?.success) {
+        if (import.meta.env.DEV) {
+          doneMsg.textContent = 'Modo local: el PDF se descargó en tu computador. El correo solo sale desde el sitio publicado.';
+          stepForm.hidden = true; stepDone.hidden = false; setStatus('');
+          return;
+        }
+        throw new Error(out?.error || 'No pudimos enviar el correo.');
+      }
 
       doneMsg.textContent = 'Te lo enviamos a ' + email + '. Si no lo ves en unos minutos, revisa tu carpeta de spam.';
       stepForm.hidden = true; stepDone.hidden = false;
