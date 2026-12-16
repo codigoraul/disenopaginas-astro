@@ -11,10 +11,24 @@ async function runPsi(url) {
   api.searchParams.set('locale', 'es');
   ['performance', 'accessibility', 'best-practices', 'seo'].forEach(c => api.searchParams.append('category', c));
   if (KEY) api.searchParams.set('key', KEY);
-  const res = await fetch(api);
-  const data = await res.json();
-  if (!res.ok) throw new Error(data?.error?.message || 'Error ' + res.status);
-  return data;
+  // La respuesta de PageSpeed es grande (cientos de KB) y tarda ~20 s: en algunas redes
+  // llega cortada ("Content-Length ... exceeds response body"). Si pasa, se reintenta.
+  let lastErr;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    if (attempt) await new Promise(r => setTimeout(r, 1500 * attempt));
+    try {
+      const res = await fetch(api, { cache: 'no-store' });
+      const data = await res.json();
+      if (res.ok) return data;
+      const err = new Error(data?.error?.message || 'Error ' + res.status);
+      if (res.status < 500) throw Object.assign(err, { fatal: true }); // 4xx: reintentar no sirve
+      lastErr = err;
+    } catch (err) {
+      if (err.fatal) throw err;
+      lastErr = err; // corte de red, JSON incompleto o error 5xx: se reintenta
+    }
+  }
+  throw lastErr;
 }
 
 // ---------- Informe: textos y criterios (todo en lenguaje simple) ----------
