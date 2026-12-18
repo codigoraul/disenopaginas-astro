@@ -78,6 +78,30 @@
     padding: 0 30px 34px 30px;
   }
   
+  /* "Ver más": enlace simple al pie de la tarjeta (antes era una pestaña que se cortaba sobre la foto) */
+  .service-card .service-thumb { position: static; }
+  .service-card .service-thumb .btn {
+    top: auto;
+    bottom: 26px;
+    left: 30px;
+    transform: none;
+    width: auto;
+    height: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    color: #2F5FA8;
+    font-size: 15px;
+    line-height: 1.4;
+    align-items: center;
+    gap: 6px;
+  }
+  .service-card .service-thumb .btn i { transition: transform .25s ease; }
+  .service-card:hover .service-thumb .btn i { transform: translateX(4px); }
+  .service-card .service-content { padding-bottom: 74px; }
+
   /* Estilos para los títulos como enlaces */
   .service-title {
     display: block;

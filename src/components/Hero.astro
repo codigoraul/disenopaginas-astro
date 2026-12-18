@@ -358,7 +358,7 @@ import DiagnosticoForm from './DiagnosticoForm.astro';
   width: 100%; height: 100%;
   background-color: #011c42;
   /* Imagen inicial en CSS para que el navegador la descubra de inmediato (LCP) */
-  background-image: url('/assets/img/heroes/slider-movil-4.webp');
+  background-image: url('/assets/img/heroes/slider-movil-4.webp?v=2');
   background-size: cover;
   background-position: right center;
   transition: background-image 0.5s ease;
@@ -367,7 +367,7 @@ import DiagnosticoForm from './DiagnosticoForm.astro';
 /* Desktop: fondo degradado azul para el primer slide */
 @media (min-width: 992px) {
   .hero-mobile-bg {
-    background-image: url('/assets/img/heroes/slider-desktop-4.webp');
+    background-image: url('/assets/img/heroes/slider-desktop-4.webp?v=2');
     background-position: right 30%;
   }
   /* Slide 1 (iMac): degradado blanco a gris muy claro a la izquierda, transparente hacia la derecha */
@@ -640,16 +640,16 @@ document.addEventListener('DOMContentLoaded', function() {
   // Imágenes de fondo (una por slide) — set distinto para desktop y móvil
   const isDesktop = window.matchMedia('(min-width: 992px)');
   const mobileImages = [
-    '/assets/img/heroes/slider-movil-4.webp',
-    '/assets/img/heroes/slider-movil-3.webp',
-    '/assets/img/heroes/slider-movil-2.webp',
-    '/assets/img/heroes/slider-movil-1.webp'
+    '/assets/img/heroes/slider-movil-4.webp?v=2',
+    '/assets/img/heroes/slider-movil-3.webp?v=2',
+    '/assets/img/heroes/slider-movil-2.webp?v=2',
+    '/assets/img/heroes/slider-movil-1.webp?v=2'
   ];
   const desktopImages = [
-    '/assets/img/heroes/slider-desktop-4.webp',
-    '/assets/img/heroes/slider-desktop-3.webp',
-    '/assets/img/heroes/slider-desktop-2.webp',
-    '/assets/img/heroes/slider-desktop-1.webp'
+    '/assets/img/heroes/slider-desktop-4.webp?v=2',
+    '/assets/img/heroes/slider-desktop-3.webp?v=2',
+    '/assets/img/heroes/slider-desktop-2.webp?v=2',
+    '/assets/img/heroes/slider-desktop-1.webp?v=2'
   ];
   // Slides con fondo CLARO en desktop (texto oscuro): slides 1, 3 y 5 (el 2 y el 4 usan slider-3, oscuro)
   const lightSlidesDesktop = [0, 1, 2, 3];

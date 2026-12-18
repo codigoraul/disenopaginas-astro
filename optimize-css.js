@@ -159,6 +159,10 @@ function combineBlockingCSS() {
   const combined = paths.map(p => fs.readFileSync(p, 'utf8')).join('\n');
   const outFile = path.join(cssDir, 'critical.min.css');
   fs.writeFileSync(outFile, combined, 'utf8');
+  // Versión según el contenido: el servidor guarda el CSS 1 año en caché; así cada cambio se ve al tiro
+  let h = 5381;
+  for (let i = 0; i < combined.length; i++) h = ((h * 33) ^ combined.charCodeAt(i)) >>> 0;
+  const version = h.toString(36);
   console.log(`  ✅ critical.min.css creado (${(Buffer.byteLength(combined, 'utf8') / 1024).toFixed(1)}KB)`);
 
   // Reescribir referencias en todos los HTML del dist
@@ -177,7 +181,7 @@ function combineBlockingCSS() {
         html = html.replace(linkRe, () => {
           if (first) {
             first = false;
-            return '<link rel="stylesheet" href="./assets/css/critical.min.css">';
+            return `<link rel="stylesheet" href="./assets/css/critical.min.css?v=${version}">`;
           }
           return '';
         });

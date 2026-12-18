@@ -6,7 +6,7 @@
   --dp-blue-main: #2F5FA8;   /* azul principal serio: acentos, estados activos, hover */
   --dp-navy: #1E2536;        /* azul noche */
   --dp-navy-overlay: #1E2536C9; /* capa oscura sobre imágenes (breadcrumb) */
-  --dp-gradient: linear-gradient(135deg, #447DE9 0%, #1E2536 100%);
+  --dp-gradient: linear-gradient(135deg, #2F5FA8 0%, #274578 100%);
   --dp-title: #0f1e3d;       /* color de títulos */
   --dp-text-muted: #5b6478;  /* textos secundarios / etiquetas */
 }
@@ -14,7 +14,7 @@
 /* Primary Color: #2F5FA8 */
 .btn-primary {
   background-color: #2F5FA8 !important;
-  background-image: linear-gradient(135deg, #447DE9 0%, #1E2536 100%) !important;
+  background-image: linear-gradient(135deg, #2F5FA8 0%, #274578 100%) !important;
   background-size: 140% 140%;
   background-position: 0% 0%;
   border-color: transparent !important;
@@ -265,10 +265,10 @@ section.intro-home.py-5 {
   .wow { animation: none !important; visibility: visible !important; }
 }
 
-/* Botones del hero (slider) con el mismo degradado del logo */
+/* Botones del hero (slider) con el mismo degradado suave del formulario */
 .hero-section .btn.btn-outline-light.btn-outline-light {
   background-color: #2F5FA8 !important;
-  background-image: linear-gradient(135deg, #447DE9 0%, #1E2536 100%) !important;
+  background-image: linear-gradient(135deg, #2F5FA8 0%, #274578 100%) !important;
   background-size: 140% 140%;
   background-position: 0% 0%;
   border-color: transparent !important;

@@ -18,7 +18,7 @@ const acuarelas = [
 ];
 const tramos = Astro.url.pathname.split('/').filter(Boolean).map((t) => t.replace(/\.html$/, ''));
 const pagina = tramos[0] === 'blog' ? 'blog' : tramos[tramos.length - 1];
-const acuarela = `/assets/img/acuarelas/${acuarelas.includes(pagina) ? pagina : 'contacto'}.webp?v=5`;
+const acuarela = `/assets/img/acuarelas/${acuarelas.includes(pagina) ? pagina : 'contacto'}.webp?v=11`;
 ---
 
 <div class="page-title" style={`--acuarela: url('${acuarela}')`}>
