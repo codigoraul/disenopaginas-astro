@@ -49,7 +49,7 @@ import DiagnosticoForm from './DiagnosticoForm.astro';
                            <h3 class="hero-subtitle">+14 años creando sitios web en Chile</h3>
                         </div>
                         <p>
-                           Ahora es el mejor momento para crearlo con ayuda de la IA. Y si ya tienes uno, descubre gratis cómo mejorar tu sitio a uno de calidad y profesional.
+                           Ahora es el mejor momento para crearlo, con nuestros 14 años de experiencia y la ayuda de la IA. Y si ya tienes uno, pide tu diagnóstico web gratis y descubre cómo llevarlo a un nivel profesional.
                         </p>
                         <a class="btn border-2 btn-outline-light" href="/diagnostico-web-gratis">Diagnóstico web gratis <i class="ti ti-arrow-up-right"></i></a>
                      </div>
@@ -61,15 +61,13 @@ import DiagnosticoForm from './DiagnosticoForm.astro';
                   <div class="row g-5">
                      <div class="col-12 hero-single-col">
                         <div class="hero-titles-container">
-                           <h2 class="mb-0 hero-main-title">
-                             Diseño Web Profesional
+                           <h2 class="mb-0 hero-main-title" data-title-large>
+                             Páginas web para empresas en Chile
                            </h2>
                            <h3 class="hero-subtitle">Tu empresa con un <b>Diseño web de calidad</b></h3>
                         </div>
                         <p>
-                           Su sitio web es la primera impresión de su empresa.
-                           Nuestros diseños profesionales generan <strong>
-                           confianza inmediata y conversiones reales</strong>.
+                           Tu sitio es la primera impresión de tu empresa. Lo hacemos rápido, claro y pensado para atraer clientes, con SEO desde el primer día y un panel fácil para que lo actualices tú.
                         </p>
                         <a class="btn border-2 btn-outline-light" href="/portafolio">Ver Portafolio <i class="ti ti-arrow-up-right"></i></a>
                      </div>
@@ -360,16 +358,36 @@ import DiagnosticoForm from './DiagnosticoForm.astro';
   width: 100%; height: 100%;
   background-color: #011c42;
   /* Imagen inicial en CSS para que el navegador la descubra de inmediato (LCP) */
-  background-image: url('/assets/img/heroes/slider-movil-1.webp');
+  background-image: url('/assets/img/heroes/slider-movil-4.webp');
   background-size: cover;
-  background-position: center;
+  background-position: right center;
   transition: background-image 0.5s ease;
 }
 
 /* Desktop: fondo degradado azul para el primer slide */
 @media (min-width: 992px) {
   .hero-mobile-bg {
-    background-image: url('/assets/img/heroes/slider-desktop-1.webp');
+    background-image: url('/assets/img/heroes/slider-desktop-4.webp');
+    background-position: right 30%;
+  }
+  /* Slide 1 (iMac): degradado blanco a gris muy claro a la izquierda, transparente hacia la derecha */
+  :global(.hero-section.first-slide) .video-overlay {
+    background: linear-gradient(90deg, #FFFFFF 0%, #F1F3F5 30%, rgba(241, 243, 245, 0) 62%);
+  }
+  /* Slides 2-4: mismo degradado claro que el slide 1 */
+  :global(.hero-section:not(.first-slide)) .video-overlay {
+    background: linear-gradient(90deg, #FFFFFF 0%, #F1F3F5 30%, rgba(241, 243, 245, 0) 62%);
+  }
+  /* Hero 100px más alto en escritorio */
+  :global(body) .hero-section { height: 800px !important; }
+  /* Baja el fondo 36px (la franja superior queda tapada por el menú) para dar aire sobre el iMac */
+  .hero-mobile-bg { top: 36px; height: calc(100% - 36px); }
+  /* Slide 2 (mano con celular): corre el fondo a la derecha (hasta 170px según el ancho) para separar el celular del título.
+     La franja que queda a la izquierda la tapa el degradado blanco. */
+  :global(.hero-section.slide-phone) .hero-mobile-bg {
+    left: clamp(0px, calc((100vw - 1000px) * 0.4), 170px);
+    width: auto;
+    right: 0;
   }
   /* Slide 1 (fondo claro): texto oscuro en el primer pintado, antes de que corra el JS */
   .hero-swiper:not(.is-initialized) .hero-main-title { color: #2F5FA8 !important; }
@@ -622,13 +640,13 @@ document.addEventListener('DOMContentLoaded', function() {
   // Imágenes de fondo (una por slide) — set distinto para desktop y móvil
   const isDesktop = window.matchMedia('(min-width: 992px)');
   const mobileImages = [
-    '/assets/img/heroes/slider-movil-1.webp',
+    '/assets/img/heroes/slider-movil-4.webp',
     '/assets/img/heroes/slider-movil-3.webp',
     '/assets/img/heroes/slider-movil-2.webp',
     '/assets/img/heroes/slider-movil-1.webp'
   ];
   const desktopImages = [
-    '/assets/img/heroes/slider-desktop-1.webp',
+    '/assets/img/heroes/slider-desktop-4.webp',
     '/assets/img/heroes/slider-desktop-3.webp',
     '/assets/img/heroes/slider-desktop-2.webp',
     '/assets/img/heroes/slider-desktop-1.webp'
@@ -668,11 +686,15 @@ document.addEventListener('DOMContentLoaded', function() {
     // Cambiar imagen de fondo
     if (mobileBg && mobileBgImages[index]) {
       mobileBg.style.backgroundImage = `url('${mobileBgImages[index]}')`;
+      // Slide 1 (iMac): anclado a la derecha para que el monitor se vea completo
+      mobileBg.style.backgroundPosition = index === 0 ? (isDesktop.matches ? 'right 30%' : 'right center') : index === 1 ? (isDesktop.matches ? 'left center' : '62% center') : index === 2 ? (isDesktop.matches ? 'left center' : '55% center') : 'center';
     }
     fitHeroTitle();
     // Texto oscuro en slides con fondo claro (solo desktop)
     const heroSection = document.querySelector('.hero-section');
     if (heroSection) {
+      heroSection.classList.toggle('first-slide', index === 0);
+      heroSection.classList.toggle('slide-phone', index === 1);
       heroSection.classList.toggle('light-slide', isDesktop.matches && lightSlidesDesktop.includes(index));
     }
   }
@@ -688,6 +710,11 @@ document.addEventListener('DOMContentLoaded', function() {
       const lh = parseFloat(getComputedStyle(h).lineHeight) || parseFloat(getComputedStyle(h).fontSize) * 1.1;
       return h.offsetHeight > lh * 1.5 ? 2 : 1;
     };
+    // Slide 3: mismo tamaño de letra que tenía el título del slide 2 (48px a 1440px = base × 0.923); puede quedar en 2 líneas
+    if (h.hasAttribute('data-title-large') && isDesktop.matches) {
+      h.style.setProperty('font-size', (parseFloat(getComputedStyle(h).fontSize) * 0.923) + 'px', 'important');
+      return;
+    }
     if (lines() === 1) return;
     if (!isDesktop.matches) { h.classList.add('is-multiline'); return; }
     const base = parseFloat(getComputedStyle(h).fontSize);
