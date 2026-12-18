@@ -1,88 +1,87 @@
 ---
-// Props para hacer el componente dinámico
+// Franja de título de las páginas internas (dic-2026): clara, con fondo abstracto suave, alineada con el logo.
+// Es el único lugar donde se edita: el cambio se replica en todas las páginas que lo usan.
 export interface Props {
   title: string;
   currentPage: string;
-  bgImage?: string;
+  bgImage?: string; // ya no se usa; se mantiene para no romper las páginas que lo envían
 }
 
-const { title, currentPage, bgImage = "/assets/img/bg-img/bg-title.webp" } = Astro.props;
+const { title, currentPage } = Astro.props;
+
+// Cada página tiene su propia acuarela: public/assets/img/acuarelas/<nombre-de-la-página>.webp
+// Los artículos usan la de "blog". Si una página no tiene la suya, usa la de contacto.
+const acuarelas = [
+  'contacto', 'servicios', 'tarifas', 'portafolio', 'blog', 'como-crear-tu-pagina-web',
+  'paginas-rapida-astro', 'sitios-web-autoadministrables', 'tiendas-online', 'aplicaciones-web',
+  'diseno-web-chile', 'posicionamiento-web-seo', 'mantenimiento-web', 'diseno-web', 'maquetacion-web-figma',
+];
+const tramos = Astro.url.pathname.split('/').filter(Boolean).map((t) => t.replace(/\.html$/, ''));
+const pagina = tramos[0] === 'blog' ? 'blog' : tramos[tramos.length - 1];
+const acuarela = `/assets/img/acuarelas/${acuarelas.includes(pagina) ? pagina : 'contacto'}.webp?v=5`;
 ---
 
-<!-- Breadcrumb Section -->
-  <div class="breadcrumb-section" style={`background-image: url('${bgImage}'); background-size: 100% auto; background-position: center 40px; background-repeat: no-repeat;`}>
+<div class="page-title" style={`--acuarela: url('${acuarela}')`}>
   <div class="container">
-    <!-- Breadcrumb Content -->
-    <div class="breadcrumb-content">
-      
-      <p class="breadcrumb-title" style="font-size: 32px; font-weight: 500; letter-spacing: 0.05rem; color: #dadada; line-height: 1.25; text-shadow: 1px 1px 2px rgb(47, 95, 168);">
-        {title}
-      </p>
-      <ul class="list-unstyled" style="color: #cdcdcd;">
-        <li><a href="/" style="color: #cdcdcd; text-decoration: none;">Inicio</a></li>
-        <li style="color: #cdcdcd; opacity: 0.8;">{currentPage}</li>
-      </ul>
-    </div>
+    <ul class="page-title__ruta">
+      <li><a href="/">Inicio</a></li>
+      <li aria-current="page">{currentPage}</li>
+    </ul>
+    <p class="page-title__titulo">{title}</p>
   </div>
 </div>
 
 <style>
-  .breadcrumb-section {
-    padding: 98px 0px 60px;
-    position: relative;
-    z-index: 1;
-    min-height: 200px;
-    background-attachment: fixed;
-    width: 100vw;
-    margin-left: calc(-50vw + 50%);
+  .page-title {
+    --header: 150px; /* alto del menú, que va encima de la franja */
+    padding: calc(var(--header) + 48px) 0 48px;
+    background: #fff;
+    border-bottom: 1px solid #e1e7f0;
   }
-  
-  /* Ajuste solo para móviles */
-  @media (max-width: 767px) {
-    .breadcrumb-section {
-      background-attachment: scroll;
-      background-size: 100% auto;
-      background-position: center 40px;
-    }
-  }
-  
-  /* Sobrescribir el gradiente azul del CSS global */
-  .breadcrumb-section::after {
-    display: none !important;
-  }
-  
-  .breadcrumb-section::before {
-    content: '';
+  .page-title { position: relative; overflow: hidden; }
+  .page-title .container { position: relative; z-index: 1; }
+  /* Fondo abstracto en grises: el lado izquierdo queda limpio para el título */
+  .page-title::before {
+    content: "";
     position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: #1E2536C9;
-    z-index: -1;
+    inset: var(--header) 0 0 0;
+    background: var(--acuarela) right 25% / auto 290% no-repeat;
+    pointer-events: none;
   }
-  
-  .breadcrumb-content {
-    position: relative;
-    z-index: 2;
+  .page-title__ruta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    margin: 0 0 8px;
+    padding: 0;
+    list-style: none;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #5b6478;
   }
-  
-  /* Ajuste solo para móviles */
-  @media (max-width: 767px) {
-    .breadcrumb-section {
-      background-attachment: scroll !important;
-      background-size: cover !important;
-      background-position: center top !important;
-      background-repeat: no-repeat !important;
-      min-height: 230px;
-      padding: 80px 0 40px;
-    }
-    /* Título del breadcrumb más pequeño en móvil (en desktop sigue 32px) */
-    .breadcrumb-title {
-      font-size: 22px !important;
-      line-height: 1.3 !important;
-      letter-spacing: 0 !important;
-      padding: 0 16px;
-    }
+  .page-title__ruta li + li::before {
+    content: "/";
+    margin: 0 10px;
+    color: #a9b2c3;
+  }
+  .page-title__ruta a {
+    color: #2F5FA8;
+    text-decoration: none;
+  }
+  .page-title__ruta a:hover { text-decoration: underline; }
+  .page-title__titulo {
+    margin: 0;
+    font-family: 'Sora', system-ui, sans-serif;
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    color: #0f1e3d;
+  }
+  @media (max-width: 991px) {
+    .page-title { --header: 94px; padding: calc(var(--header) + 32px) 0 32px; }
+    .page-title__ruta { font-size: 13px; margin-bottom: 8px; }
+    .page-title__titulo { font-size: 24px; }
+    .page-title::before { opacity: .6; background-size: auto 190%; }
   }
 </style>

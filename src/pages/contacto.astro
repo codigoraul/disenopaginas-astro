@@ -21,17 +21,8 @@ import MediosPago from '../components/MediosPago.astro';
 
    </div>
 
-   <!-- FAQ Wrapper -->
-   <section class="faq-wrapper bg-secondary">
-      <!-- Background -->
-      <div class="bg-shape">
-         <img loading="lazy" src="assets/img/core-img/shape12.webp" alt="">
-      </div>
-
-      <!-- Divider -->
-      <div class="divider"></div>
-
-      <div class="container">
+   <!-- Contacto + formulario: sección de ancho completo, sin tarjeta -->
+   <section class="contacto-full">
          <div class="faq-contact-card align-items-center p-0">
             <!-- Contact Info Card -->
             <div class="contact-info-card">
@@ -39,12 +30,6 @@ import MediosPago from '../components/MediosPago.astro';
                   <span class="cinfo-eyebrow">Contacto directo</span>
                   <h3 class="cinfo-title">Hablemos de tu proyecto</h3>
                   <p class="cinfo-lead">Cuéntanos qué necesitas y te enviamos una propuesta clara, sin compromiso.</p>
-
-                  <a class="cinfo-wa" href="https://api.whatsapp.com/send?phone=56961765268&text=Hola,%20vi%20su%20contacto%20desde%20dise%C3%B1opaginas.cl%20y%20necesito%20un%20servicio:" target="_blank" rel="noopener">
-                     <i class="ti ti-brand-whatsapp"></i>
-                     <span>Escríbenos por WhatsApp</span>
-                     <i class="ti ti-arrow-up-right cinfo-wa-arrow"></i>
-                  </a>
 
                   <dl class="cinfo-list">
                      <a class="cinfo-row" href="tel:+56961765268">
@@ -61,6 +46,11 @@ import MediosPago from '../components/MediosPago.astro';
                         <span class="cinfo-ic"><i class="ti ti-clock"></i></span>
                         <div><dt>Horario</dt><dd>Lunes a viernes, 9:00 – 18:00</dd></div>
                      </div>
+                     <a class="cinfo-row" href="https://api.whatsapp.com/send?phone=56961765268&text=Hola,%20vi%20su%20contacto%20desde%20dise%C3%B1opaginas.cl%20y%20necesito%20un%20servicio:" target="_blank" rel="noopener">
+                        <span class="cinfo-ic"><i class="ti ti-brand-whatsapp cinfo-wa-ic"></i></span>
+                        <div><dt>Chat</dt><dd>Escríbenos por WhatsApp</dd></div>
+                        <i class="ti ti-arrow-right cinfo-go"></i>
+                     </a>
                   </dl>
 
                   <div class="cinfo-foot">
@@ -83,9 +73,13 @@ import MediosPago from '../components/MediosPago.astro';
               subtitle="Escribenos y  nos pondremos en contacto a la brevedad"
             />
          </div>
+   </section>
 
-         <!-- Medios de pago -->
-         <div class="row mt-5">
+   <!-- Medios de pago -->
+   <section class="faq-wrapper bg-secondary">
+      <div class="divider"></div>
+      <div class="container">
+         <div class="row">
             <div class="col-12">
                <MediosPago variante="completa" />
             </div>
@@ -232,27 +226,7 @@ import MediosPago from '../components/MediosPago.astro';
   line-height: 1.65;
   margin-bottom: 26px;
 }
-.cinfo-wa {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 14px 18px;
-  border-radius: 12px;
-  background: #0f1e3d;
-  color: #fff !important;
-  font-weight: 600;
-  font-size: 15px;
-  text-decoration: none;
-  margin-bottom: 22px;
-  transition: background .2s ease, transform .2s ease;
-}
-.cinfo-wa > .ti-brand-whatsapp {
-  font-size: 20px;
-  color: #25d366;
-}
-.cinfo-wa-arrow { margin-left: auto; font-size: 17px; opacity: .7; transition: transform .2s ease; }
-.cinfo-wa:hover { background: #2F5FA8; }
-.cinfo-wa:hover .cinfo-wa-arrow { transform: translate(2px,-2px); opacity: 1; }
+.cinfo-wa-ic { color: #25d366; }
 .cinfo-list { margin: 0 0 6px; }
 .cinfo-row {
   display: flex;
@@ -392,6 +366,39 @@ a.cinfo-row:hover .cinfo-go { color: #2F5FA8; transform: translateX(3px); }
 .cinfo-foot { flex-direction: column; align-items: flex-start !important; gap: 16px; }
 .cinfo-status { white-space: nowrap; }
 .cinfo-social a { background: #fff; border: 1px solid #e3e7ef; }
+
+/* ===== Sección completa (dic-2026): sin tarjeta, sin sombras ni cajas en los íconos ===== */
+.contacto-full { --borde: 24px; overflow: hidden; }
+@media (min-width: 992px)  { .contacto-full { --borde: calc((100vw - 960px) / 2); } }
+@media (min-width: 1200px) { .contacto-full { --borde: calc((100vw - 1140px) / 2); } }
+@media (min-width: 1400px) { .contacto-full { --borde: calc((100vw - 1320px) / 2); } }
+.contacto-full .faq-contact-card.faq-contact-card { border-radius: 0; box-shadow: none; background: #fff; }
+.contacto-full .faq-contact-card.faq-contact-card > .contact-info-card { background: #fff !important; }
+.contacto-full .faq-contact-card.faq-contact-card :global(.faq-contact-section.style-two) { box-shadow: none !important; }
+.contacto-full .cinfo-ic { width: 24px; height: auto; border: 0; background: none; border-radius: 0; justify-content: flex-start; }
+.contacto-full .cinfo-ic i { font-size: 21px; }
+.contacto-full a.cinfo-row:hover .cinfo-ic { background: none; color: #2F5FA8; }
+.contacto-full .cinfo-social { gap: 18px; }
+.contacto-full .cinfo-social a { width: auto; height: auto; border: 0; background: none; font-size: 20px; }
+.contacto-full .cinfo-social a:hover { background: none; color: #2F5FA8; }
+@media (min-width: 992px) {
+  .contacto-full .faq-contact-card.faq-contact-card > .contact-info-card {
+    flex: 0 0 46% !important; width: 46% !important; max-width: 46% !important;
+    justify-content: flex-start;
+    padding: 90px 64px 90px var(--borde) !important;
+  }
+  .contacto-full .info.mt-4.cinfo { max-width: 460px; padding: 0 !important; }
+  .contacto-full .faq-contact-card.faq-contact-card :global(.faq-contact-section.style-two) {
+    padding: 90px var(--borde) 90px 64px !important;
+  }
+}
+@media (max-width: 991px) {
+  .contacto-full .faq-contact-card.faq-contact-card :global(.faq-contact-section.style-two) { padding: 52px 24px !important; }
+}
+@media (max-width: 575px) {
+  .contacto-full .info.mt-4.cinfo { padding-left: 32px !important; padding-right: 32px !important; }
+  .contacto-full .faq-contact-card.faq-contact-card :global(.faq-contact-section.style-two) { padding: 52px 32px !important; }
+}
 </style>
 
 

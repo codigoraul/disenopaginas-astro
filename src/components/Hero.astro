@@ -687,7 +687,7 @@ document.addEventListener('DOMContentLoaded', function() {
     if (mobileBg && mobileBgImages[index]) {
       mobileBg.style.backgroundImage = `url('${mobileBgImages[index]}')`;
       // Slide 1 (iMac): anclado a la derecha para que el monitor se vea completo
-      mobileBg.style.backgroundPosition = index === 0 ? (isDesktop.matches ? 'right 30%' : 'right center') : index === 1 ? (isDesktop.matches ? 'left center' : '62% center') : index === 2 ? (isDesktop.matches ? 'left center' : '55% center') : 'center';
+      mobileBg.style.backgroundPosition = index === 0 ? (isDesktop.matches ? 'right 30%' : 'right center') : index === 1 ? (isDesktop.matches ? 'left center' : '62% center') : index === 2 ? (isDesktop.matches ? 'left center' : '55% center') : (isDesktop.matches ? 'center' : '85% center');
     }
     fitHeroTitle();
     // Texto oscuro en slides con fondo claro (solo desktop)
