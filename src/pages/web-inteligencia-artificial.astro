@@ -1,0 +1,402 @@
+---
+// Diseño web con IA. Reemplaza la página antigua /web-inteligencia-artificial/ (misma dirección).
+// Todo el CSS va encerrado en .iaw para no afectar al resto del sitio.
+import Layout from '../layouts/Layout.astro';
+
+// Preguntas para Google (deben decir lo mismo que la sección "Preguntas" de más abajo)
+const faq = [
+  { q: "¿Puedo pedir una página web hecha con Claude?", a: "Sí. Usamos Claude, de Anthropic, para escribir los textos y programar tu página web. El diseño lo dirigimos nosotros, y revisamos todo antes de publicar." },
+  { q: "¿Hacen páginas web con Gemini?", a: "Sí. Usamos Gemini, de Google, para las imágenes de tu página web y para los chatbots. Podemos combinarlo con Claude en el mismo proyecto." },
+  { q: "¿Qué modelos de IA usan?", a: "Los últimos modelos de Claude (Anthropic) y Gemini (Google). Cuando sale una versión nueva, cambiamos a esa." },
+  { q: "¿En qué se diferencia de hacerla yo con un creador automático?", a: "En que hay un diseñador a cargo. Definimos contigo el objetivo, cuidamos tu marca, comprobamos los datos y dejamos el sitio listo con dominio, hosting y correos." },
+  { q: "¿Google baja de posición los sitios hechos con IA?", a: "Google evalúa si el contenido es útil y original, no la herramienta con que se hizo. Lo que castiga es publicar páginas en masa sin aportar nada. Por eso revisamos cada texto." },
+  { q: "¿Cuánto demora?", a: "Depende de la cantidad de páginas y de cuándo nos envíes la información. Si tienes apuro, cuéntanos tu fecha y lo vemos contigo." },
+  { q: "¿Podré editar mi sitio después?", a: "Sí, si lo hacemos en WordPress. Te queda un panel para cambiar textos e imágenes, y te enseñamos a usarlo." },
+];
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+const serviceLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Diseño web con inteligencia artificial',
+  serviceType: 'Diseño web con IA',
+  provider: { '@type': 'ProfessionalService', name: 'DiseñoPáginas.cl', url: 'https://diseñopaginas.cl/' },
+  areaServed: { '@type': 'Country', name: 'Chile' },
+  url: 'https://diseñopaginas.cl/web-inteligencia-artificial/',
+};
+---
+
+<Layout
+  title="Diseño Web con Inteligencia Artificial Chile | Claude y Gemini"
+  description="Diseño web con IA en Chile para empresas. Usamos los últimos modelos: Claude, de Anthropic, y Gemini, de Google. +14 años de experiencia. Cotiza sin costo."
+  keywords="diseño web con ia, diseño web con inteligencia artificial, diseño web con ia chile, página web con claude, página web con gemini, landing page con ia, claude anthropic, gemini google"
+  canonical="https://diseñopaginas.cl/web-inteligencia-artificial/"
+  navItems={[
+    { label: "Modelos de IA", href: "#modelos" },
+    { label: "Servicios", href: "#servicios" },
+    { label: "Portafolio", href: "#portafolio" },
+    { label: "Precios", href: "#precio" },
+    { label: "Preguntas", href: "#preguntas" },
+    { label: "Cotizar", href: "#contacto" },
+  ]}
+  breadcrumbs={[{ name: "Diseño web con IA", url: "https://diseñopaginas.cl/web-inteligencia-artificial/" }]}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+  <script type="application/ld+json" set:html={JSON.stringify(serviceLd)} />
+
+<div class="iaw">
+<section class="hero" id="diseno-web-con-ia"><div class="w"><div>
+<h1>Diseño web con inteligencia artificial en Chile</h1>
+<p class="ld">Hacemos sitios modernos y a la vanguardia con los últimos modelos de IA: Claude, de Anthropic, y Gemini, de Google. Un diseñador con más de 14 años de experiencia dirige y revisa cada página.</p>
+<div class="cta"><a class="bt pri" href="#contacto">Cotizar mi sitio</a><a class="bt gh" href="#precio">Ver precios</a></div>
+<ul class="facts"><li><b>+14 años</b> diseñando sitios</li><li><b>+200</b> proyectos web</li><li>Certificado <b>Google AI Essentials</b></li></ul>
+</div><div>
+<div class="mk" data-s="5" id="mk"><div class="wd"><div class="br"><i></i><i></i><i></i><span>tuempresa.cl</span></div>
+<div class="st"><div class="sh"><span class="lo"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#0f5563" stroke-width="1.8" stroke-linejoin="round"><path d="M2 19 9 7l4 7 3-4 6 9z"/></svg>Viajes por Chile</span><ul><li>Destinos</li><li>Servicios</li><li>Contacto</li></ul><em>Reservar</em></div>
+<div class="fo big"><img src="/assets/img/heroes/diseno-web-turismo-chile.webp" alt="Lago turquesa y montañas nevadas en la Patagonia" width="1400" height="880"><div class="he"><b>Conoce Chile a tu ritmo</b><span>Viajes de 2 a 5 días, con guía y traslado incluido.</span></div></div>
+<div class="bk"><div><small>Fechas</small><span>12 al 16 feb</span></div><div><small>Viajeros</small><span>2 adultos</span></div><em>Buscar</em></div>
+<div class="ca"><div><div class="fo"><img src="/assets/img/servicios/turismo-sur-chile.jpg" alt="Bosque de araucarias y un volcán" width="480" height="350"></div><b>Sur</b><small>Bosques y volcanes</small></div><div><div class="fo"><img src="/assets/img/servicios/turismo-norte-chile.jpg" alt="Salar con agua turquesa" width="480" height="350"></div><b>Norte</b><small>Desierto y salares</small></div><div><div class="fo"><img src="/assets/img/servicios/turismo-centro-chile.jpg" alt="Santiago y la cordillera" width="480" height="350"></div><b>Centro</b><small>Ciudad y valles</small></div></div></div></div>
+<div class="ph" aria-hidden="true"><div class="lo">Viajes<svg viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 2h18M1 7h18M1 12h18"/></svg></div><div class="fo"><img src="/assets/img/heroes/diseno-web-turismo-chile.webp" alt="" width="1400" height="880"></div><div class="tx"><b>Conoce Chile a tu ritmo</b><em>Reservar</em></div></div>
+<div class="no"><b>Raúl</b>El botón Reservar arriba, siempre a la vista.</div></div>
+<div class="sp" role="group" aria-label="Etapas del sitio de ejemplo"><button type="button" aria-pressed="false">Boceto</button><button type="button" aria-pressed="false">Textos</button><button type="button" aria-pressed="false">Imagen</button><button type="button" aria-pressed="false">Código</button><button type="button" aria-pressed="true">Revisión</button></div>
+<p class="cap" id="cap">Sitio de ejemplo. Raúl revisa y corrige cada detalle antes de publicar.</p>
+</div></div></section>
+
+<section class="ya"><div class="w"><h2>¿La necesitas para ayer? Con IA, se puede.</h2><a class="bt" href="#contacto">Cuéntanos tu fecha</a></div></section>
+
+<section class="s" id="modelos"><div class="w two"><div><h2>Página web con Claude, de Anthropic</h2>
+<p>Claude es el modelo de inteligencia artificial de Anthropic. Con él escribimos los textos de tu página web y programamos el sitio, con sus versiones más recientes.</p>
+<ul class="ck"><li>Textos claros, escritos a partir de lo que nos cuentas de tu empresa</li><li>Títulos y descripciones pensados para Google</li><li>Código liviano, para que el sitio cargue rápido en el celular</li></ul></div>
+<div class="cl fl" role="img" aria-label="Ejemplo: un pedido en palabras se convierte en código y luego en una sección del sitio"><p class="ask">Haz la sección de destinos. Tres tarjetas, con los días de cada viaje.</p>
+<pre>&lt;<b>section</b> id=<i>"destinos"</i>&gt;
+  &lt;<b>h2</b>&gt;Nuestros destinos&lt;/<b>h2</b>&gt;
+  &#123;destinos.map(d =&gt; &lt;<b>Tarjeta</b> &#123;...d&#125; /&gt;)&#125;
+&lt;/<b>section</b>&gt;</pre>
+<div class="out"><div><b>Sur</b><br><small>5 días</small></div><div><b>Norte</b><br><small>4 días</small></div><div><b>Centro</b><br><small>2 días</small></div></div></div></div></section>
+
+<section class="s soft"><div class="w two"><div><h2>Página web con Gemini, de Google</h2>
+<p>Gemini es el modelo de inteligencia artificial de Google. Lo usamos para crear y mejorar las imágenes de tu página web, y para los chatbots que responden a tus clientes.</p>
+<ul class="ck"><li>Imágenes de apoyo cuando todavía no tienes fotos</li><li>Un chatbot que conoce tus productos y horarios</li><li>Tus fotos reales van siempre primero</li></ul></div>
+<div class="ch" role="img" aria-label="Ejemplo de chatbot: un cliente pregunta por un viaje y el asistente responde"><div class="cb"><b>Viajes por Chile</b><span>Asistente con IA</span></div><div class="cm"><p class="me">Hola, ¿tienen viajes al sur en febrero?</p><p>Sí. En febrero hay un viaje de 5 días a la Patagonia, del 12 al 16. Incluye guía y traslado. ¿Cuántas personas viajan?</p><p class="me">Dos adultos</p><p>Perfecto. Déjame tu nombre y tu teléfono, y te escribimos por WhatsApp con el valor.</p></div><div class="ci">Escribe tu mensaje<i>Enviar</i></div></div></div></section>
+
+<section class="s"><div class="w"><header class="hd"><h2>Qué hace la IA y qué hacemos nosotros</h2><p>El diseño web con IA necesita a alguien que decida y revise. Así repartimos el trabajo.</p></header>
+<table><thead><tr><th></th><th>Claude y Gemini</th><th>Nosotros</th></tr></thead><tbody>
+<tr><th scope="row">Diseño</th><td data-l="Claude y Gemini">Proponen ideas y variaciones.</td><td data-l="Nosotros">Definimos la estructura, los colores y el estilo de tu marca.</td></tr>
+<tr><th scope="row">Textos</th><td data-l="Claude y Gemini">Escriben los primeros borradores.</td><td data-l="Nosotros">Los corregimos y confirmamos cada dato contigo.</td></tr>
+<tr><th scope="row">Código</th><td data-l="Claude y Gemini">Programan y buscan errores.</td><td data-l="Nosotros">Probamos el sitio en computador y celular.</td></tr>
+<tr><th scope="row">Google</th><td data-l="Claude y Gemini">Sugieren títulos y preguntas frecuentes.</td><td data-l="Nosotros">Elegimos las palabras clave y cuidamos la velocidad.</td></tr></tbody></table></div></section>
+
+<section class="s dk" id="landing"><div class="w two"><div><h2>Landing page con IA en Chile</h2>
+<p>Una landing page es una sola página con un solo objetivo: que te escriban, te llamen o te compren. Es buena para una campaña, un servicio nuevo o un producto.</p>
+<ul class="ck"><li>Creada en Astro, liviana y rápida</li><li>Un mensaje y un botón principal, sin distracciones</li><li>Conectada a tu WhatsApp o a un formulario</li></ul><div class="cta"><a class="bt li" style="background:#fff;color:var(--deep)" href="#contacto">Cotizar mi landing</a></div></div>
+<div class="lp fl" role="img" aria-label="Ejemplo de landing page de viajes en un celular"><div class="lo"><span>Viajes por Chile</span></div><img src="/assets/img/heroes/diseno-web-turismo-chile.webp" alt="" width="1400" height="880" loading="lazy"><div class="a"><b>Cinco días en la Patagonia</b><small>Del 12 al 16 de febrero, con guía y traslado.</small><em>Reservar por WhatsApp</em></div></div></div></section>
+
+<section class="s" id="servicios"><div class="w"><header class="hd"><h2>Servicios de diseño web con IA</h2><p>Todo lo que tu empresa necesita para tener una presencia moderna en internet.</p></header><div class="sv">
+<a href="https://diseñopaginas.cl/servicios/diseno-web-chile"><h3>Sitios web para empresas</h3><p>En Astro, o en WordPress si quieres editarlos tú.</p></a>
+<a href="https://diseñopaginas.cl/servicios/tiendas-online"><h3>Tiendas online</h3><p>Catálogo, carrito y pago en línea con WooCommerce.</p></a>
+<a href="https://diseñopaginas.cl/chatbot-ia/"><h3>Chatbot con IA</h3><p>Responde a tus clientes en tu sitio, a toda hora.</p></a>
+<a href="https://diseñopaginas.cl/servicios/posicionamiento-web-seo"><h3>Posicionamiento en Google</h3><p>Palabras clave, textos y velocidad para que te encuentren.</p></a>
+<a href="https://diseñopaginas.cl/diseno-logos-grafico-empresas"><h3>Logos y diseño gráfico</h3><p>La identidad de tu marca, diseñada en Figma.</p></a>
+<a href="https://diseñopaginas.cl/diagnostico-web-gratis"><h3>Diagnóstico web gratis</h3><p>¿Ya tienes sitio? Te enviamos un informe a tu correo.</p></a></div></div></section>
+
+<section class="s soft" id="portafolio"><div class="w"><header class="hd"><h2>Sitios que hemos diseñado</h2><p>Toca uno para verlo en línea.</p></header><div class="gl">
+<a href="https://cebien.cl/"><img src="/assets/img/portafolio/cebien.webp" alt="Sitio web de Cebien, centro de salud mental en Concepción" width="960" height="570" loading="lazy"><b>Cebien</b><span>Centro de salud, Concepción</span></a>
+<a href="https://psiconido.cl/"><img src="/assets/img/portafolio/psiconido.webp" alt="Sitio web de PsicoNido, psicología infantil" width="960" height="570" loading="lazy"><b>PsicoNido</b><span>Psicología de niños y adolescentes</span></a>
+<a href="https://www.vortec-consulting.com/"><img src="/assets/img/portafolio/vortec-consulting.webp" alt="Sitio web de Vortec Consulting" width="480" height="285" loading="lazy"><b>Vortec Consulting</b><span>Consultoría y capacitación</span></a>
+<a href="https://istmoconsultores.cl/"><img src="/assets/img/portafolio/istmoconsultores.webp" alt="Sitio web de Istmo Consultores" width="480" height="285" loading="lazy"><b>Istmo Consultores</b><span>Asesoría empresarial</span></a>
+<a href="https://tornomatica.cl/"><img src="/assets/img/portafolio/tornomatica.webp" alt="Sitio web de Tornomatica" width="480" height="285" loading="lazy"><b>Tornomatica</b><span>Fabricación de partes y piezas</span></a>
+<a href="https://nelparts.cl"><img src="/assets/img/portafolio/nelparts.webp" alt="Sitio web de NelParts" width="480" height="285" loading="lazy"><b>NelParts</b><span>Repuestos para camiones</span></a></div>
+<div class="cer" id="certificaciones"><div><h3>Certificado Google AI Essentials</h3><p>Formación de Google en inteligencia artificial y su uso en el trabajo.</p></div><a class="bt li" href="https://diseñopaginas.cl/images/certificates/google-ai-essentials.pdf">Ver certificado</a></div></div></section>
+
+<section class="s"><div class="w"><header class="hd"><h2>Lo que dicen nuestros clientes</h2></header><div class="op">
+<blockquote><p>“Me asesoraron para solucionar problemas de hosting, migrar correos y la puesta en servicio de mi página web. Excelente servicio, profesional muy comprometido y competente, resultados mejores a los esperados, recomendable absolutamente.”</p><footer>Gerardo Ojeda</footer></blockquote>
+<blockquote><p>“Muy buenos servicios, la página web quedó profesional y en poco tiempo. También cabe recalcar que tiene una preocupación y dedicación por cada cliente.”</p><footer>Arqueocat<span>Arqueóloga</span></footer></blockquote>
+<blockquote><p>“Raúl tiene excelente disposición para ayudarte con las dudas y con las actualizaciones que necesitas.”</p><footer>Lorena Gacitua<span>Psicóloga</span></footer></blockquote></div></div></section>
+
+<section class="s" id="precio" style="padding-top:0"><div class="w"><header class="hd"><h2>Precios de tu página web con IA</h2><p>Pago único, en 2 pagos o en cuotas con tarjeta de crédito. Incluye hosting y dominio por 1 año.</p></header><div class="pk">
+<article><h3>Plan Básico</h3><strong>$260.000</strong><small>Para pymes nuevas</small><ul class="ck"><li>1 a 4 páginas</li><li>Hosting de 3 GB</li><li>3 correos de empresa</li></ul><a class="bt li" href="#contacto">Cotizar Plan Básico</a></article>
+<article><h3>Plan Medio</h3><strong>$360.000</strong><small>Para empresas medianas</small><ul class="ck"><li>4 a 12 páginas</li><li>Hosting de 5 GB</li><li>5 correos de empresa</li></ul><a class="bt li" href="#contacto">Cotizar Plan Medio</a></article>
+<article><h3>Plan Avanzado</h3><strong>$420.000</strong><small>Precio desde, para empresas grandes</small><ul class="ck"><li>8 a 25 páginas</li><li>Hosting de 8 GB</li><li>Correos ilimitados</li></ul><a class="bt li" href="#contacto">Cotizar Plan Avanzado</a></article></div>
+<p style="margin-top:26px"><a href="https://diseñopaginas.cl/tarifas" style="color:var(--deep);font-weight:600">Ver todo lo que incluye cada plan</a></p></div></section>
+
+<section class="s soft" id="preguntas"><div class="w fq"><h2>Preguntas sobre diseño web con IA</h2><div>
+<details open><summary>¿Puedo pedir una página web hecha con Claude?</summary><p>Sí. Usamos Claude, de Anthropic, para escribir los textos y programar tu página web. El diseño lo dirigimos nosotros, y revisamos todo antes de publicar.</p></details>
+<details><summary>¿Hacen páginas web con Gemini?</summary><p>Sí. Usamos Gemini, de Google, para las imágenes de tu página web y para los chatbots. Podemos combinarlo con Claude en el mismo proyecto.</p></details>
+<details><summary>¿Qué modelos de IA usan?</summary><p>Los últimos modelos de Claude (Anthropic) y Gemini (Google). Cuando sale una versión nueva, cambiamos a esa.</p></details>
+<details><summary>¿En qué se diferencia de hacerla yo con un creador automático?</summary><p>En que hay un diseñador a cargo. Definimos contigo el objetivo, cuidamos tu marca, comprobamos los datos y dejamos el sitio listo con dominio, hosting y correos.</p></details>
+<details><summary>¿Google baja de posición los sitios hechos con IA?</summary><p>Google evalúa si el contenido es útil y original, no la herramienta con que se hizo. Lo que castiga es publicar páginas en masa sin aportar nada. Por eso revisamos cada texto.</p></details>
+<details><summary>¿Cuánto demora?</summary><p>Depende de la cantidad de páginas y de cuándo nos envíes la información. Si tienes apuro, cuéntanos tu fecha y lo vemos contigo.</p></details>
+<details><summary>¿Podré editar mi sitio después?</summary><p>Sí, si lo hacemos en WordPress. Te queda un panel para cambiar textos e imágenes, y te enseñamos a usarlo.</p></details></div></div></section>
+
+<section class="s ct" id="contacto"><div class="w"><h2>Cuéntanos qué página web necesitas</h2><p>Déjanos tus datos y seguimos por WhatsApp. La cotización no tiene costo.</p>
+<form id="cot" novalidate><label for="empresa">Empresa<input id="empresa" name="empresa" autocomplete="organization" placeholder="Nombre de tu empresa"></label><label for="fono">Teléfono<input id="fono" name="fono" type="tel" autocomplete="tel" placeholder="+56 9 1234 5678"></label><label for="correo">Correo<input id="correo" name="correo" type="email" autocomplete="email" placeholder="contacto@empresa.cl"></label><button class="bt pri" type="submit">Enviar por WhatsApp</button><div id="msg" role="alert"></div></form>
+<div class="cta" style="justify-content:center"><a class="bt gh" href="tel:+56961765268">+56 9 6176 5268</a></div></div></section>
+<div class="w ft"><p>Claude es una marca de Anthropic y Gemini es una marca de Google. DiseñoPáginas.cl usa sus herramientas y no es socio oficial de esas empresas.</p></div>
+</div>
+
+<script is:inline>
+{
+const raiz=document.querySelector('.iaw'),$=s=>raiz.querySelector(s),$$=s=>[...raiz.querySelectorAll(s)];
+// Sitio de ejemplo que se arma por etapas
+const mk=$('#mk'),bs=$$('.sp button'),txt=['Raúl define la estructura antes de usar cualquier modelo.','Claude escribe los textos con la información de tu empresa.','Sumamos tus fotos. Gemini las mejora o crea las que faltan.','Claude programa el sitio y su versión para celular.','Raúl revisa y corrige cada detalle antes de publicar.'];
+const set=n=>{mk.dataset.s=n;bs.forEach((b,i)=>b.setAttribute('aria-pressed',i===n-1));$('#cap').textContent='Sitio de ejemplo. '+txt[n-1]};
+let t=0;bs.forEach((b,i)=>b.addEventListener('click',()=>{clearInterval(t);set(i+1)}));
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){let n=1;set(1);t=setInterval(()=>{n++;set(n);if(n===5)clearInterval(t)},2600)}
+// Contacto por WhatsApp
+$('#cot').addEventListener('submit',e=>{e.preventDefault();const f=e.target.elements,v=n=>f[n].value.trim(),m=$('#msg');
+  const bad={empresa:v('empresa').length<2,fono:v('fono').replace(/\D/g,'').length<8,correo:!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('correo'))};
+  for(const n in bad)f[n].classList.toggle('bad',bad[n]);
+  if(Object.values(bad).includes(true)){m.textContent='Completa empresa, teléfono y un correo válido.';return}
+  const a=document.createElement('a');a.className='bt gh';a.target='_blank';a.rel='noopener';a.textContent='Abrir WhatsApp con mi mensaje';
+  a.href='https://api.whatsapp.com/send?phone=56961765268&text='+encodeURIComponent('Hola, vengo de la página Diseño web con IA y quiero cotizar.\nEmpresa: '+v('empresa')+'\nTeléfono: '+v('fono')+'\nCorreo: '+v('correo'));
+  m.replaceChildren(a)});
+// Menú del sitio: en el celular se cierra al elegir una sección
+document.querySelectorAll('#disenopaginasNav a.nav-link[href^="#"]').forEach(a=>a.addEventListener('click',()=>{const c=document.getElementById('disenopaginasNav');if(c.classList.contains('show'))document.querySelector('.navbar-toggler').click()}));
+}
+</script>
+</Layout>
+
+<style is:global>
+  /* ===== MENÚ Y PIE DEL SITIO, SOLO EN ESTA PÁGINA (igual que en la página de logos) ===== */
+  html:root{scroll-behavior:smooth;scroll-padding-top:92px;overflow-x:clip}
+  html body{overflow-x:clip}
+  header.header-area .container,footer.footer-wrapper .container{max-width:none;padding-left:max(20px,6vw);padding-right:max(20px,6vw)}
+  header.header-area.style-two,header.header-area.style-two.sticky-on{background:#fff;box-shadow:0 1px 0 #e3e7ee}
+  header.header-area.style-two .navbar{background:#fff}
+  header.header-area .navbar-brand img{width:160px;height:auto}
+  @media(min-width:992px){
+    header.header-area.style-two .header-top{height:42px;overflow:hidden;font-size:14px;white-space:nowrap}
+    header.header-area.style-two.sticky-on .header-top{height:0}
+    header.header-area.style-two .navbar,header.header-area.style-two.sticky-on .navbar{height:76px}
+    header.header-area .navbar .navbar-brand{margin-right:1.5rem}
+    header.header-area .navbar .navbar-nav{align-items:center;gap:0}
+    header.header-area .navbar .nav-item+.nav-item{margin-left:clamp(12px,2vw,28px)}
+    header.header-area #disenopaginasNav .nav-link{position:relative;padding:10px 0;font-size:15px;font-weight:500;color:#1e2536;text-transform:none;white-space:nowrap}
+    header.header-area #disenopaginasNav .nav-link::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:2px;background:#447de9;transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.75,.2,1)}
+    header.header-area #disenopaginasNav .nav-link:hover::after,header.header-area #disenopaginasNav .nav-link.on::after{transform:none}
+    header.header-area #disenopaginasNav .nav-item:last-child .nav-link{padding:11px 20px;border-radius:12px;background:linear-gradient(135deg,#447de9,#2f5fa8);color:#fff!important}
+    header.header-area #disenopaginasNav .nav-item:last-child .nav-link::after{display:none}
+  }
+  #disenopaginasNav .nav-link.on{color:#2f5fa8!important}
+  @media(min-width:992px) and (max-width:1150px){header.header-area #disenopaginasNav .nav-link{font-size:14px}}
+
+  /* Base: deja sin efecto el CSS general del sitio dentro de esta página */
+  .iaw{position:relative;z-index:0;overflow-x:clip}
+  .iaw *{box-sizing:border-box;min-width:0}
+  .iaw [hidden]{display:none!important}
+  .iaw p,.iaw li,.iaw a,.iaw blockquote,.iaw footer,.iaw label,.iaw figure,.iaw pre{margin:0;font-size:inherit;line-height:inherit;color:inherit}
+  .iaw a:hover,.iaw a:focus{color:inherit!important}
+
+  /* ===== DISEÑO DE LA PÁGINA ===== */
+  .iaw{color-scheme:light;--ink:#141a26;--tx:#1e2536;--mut:#566074;--ln:#e0e5ee;--blue:#447de9;--deep:#2f5fa8;--sky:#8bb8ff;--gx:20px;--ease:cubic-bezier(.2,.75,.2,1)}
+  .iaw{margin:0;background:#fff;color:var(--tx);font:16px/1.62 Inter,system-ui,sans-serif;overflow-x:clip}
+  .iaw img,.iaw svg{display:block;max-width:100%}
+  .iaw h1,.iaw h2,.iaw h3{margin:0;font-family:Sora,system-ui,sans-serif;font-weight:600;line-height:1.14;letter-spacing:-.02em;text-wrap:balance}
+  .iaw h2{font-size:clamp(28px,3.5vw,46px)}
+  .iaw h3{font-size:20px;line-height:1.3;letter-spacing:-.01em}
+  .iaw p{margin:0;max-width:62ch;text-wrap:pretty}
+  .iaw ul,.iaw ol{list-style:none;margin:0;padding:0}
+  .iaw a{color:inherit;text-underline-offset:4px}
+  .iaw button{font:inherit;color:inherit;cursor:pointer}
+  .iaw :focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+  .iaw .w{max-width:1320px;margin:0 auto;padding:0 var(--gx)}
+  .iaw .bt{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border:1px solid transparent;border-radius:12px;font-weight:600;text-decoration:none;white-space:nowrap;transition:transform .3s var(--ease),box-shadow .3s}
+  .iaw .bt:hover{transform:translateY(-2px)}
+  .iaw .pri{background:linear-gradient(135deg,#447de9,#2f5fa8);color:#fff}
+  .iaw .gh{border-color:rgba(255,255,255,.4);color:#fff}
+  .iaw .li{border-color:#c3d1ea}
+  .iaw .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .iaw .hero{background:radial-gradient(900px 520px at 85% 20%,#27457c,transparent 70%),var(--ink);color:#fff}
+  .iaw .hero .w{display:grid;grid-template-columns:minmax(0,1fr);gap:44px;padding-top:52px;padding-bottom:60px;align-items:center}
+  .iaw .hero h1{font-size:clamp(36px,4.7vw,62px);line-height:1.06;letter-spacing:-.03em}
+  .iaw .hero .ld{margin-top:20px;color:#dbe4f3;font-size:18px}
+  .iaw .facts{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:30px;color:#c3d0e6;font-size:15px}
+  .iaw .facts b{color:#fff;font-weight:600}
+  .iaw .mk{position:relative}
+  .iaw .wd{border-radius:16px;background:#fff;overflow:hidden;box-shadow:0 40px 70px -34px rgba(0,0,0,.8);color:var(--tx)}
+  .iaw .br{display:flex;gap:7px;align-items:center;height:36px;padding:0 14px;background:#e9edf5;font-size:13px;color:#5b6577}
+  .iaw .br i{width:9px;height:9px;border-radius:50%;background:#bcc6d8}
+  .iaw .br span{margin-left:8px}
+  .iaw .st{--v:#0f5563;font-size:14px;line-height:1.4}
+  .iaw .st b,.iaw .lp b,.iaw .out b{font-family:Georgia,serif;font-weight:500;letter-spacing:-.01em}
+  .iaw .st em,.iaw .ph em,.iaw .lp em{display:inline-flex;align-items:center;justify-content:center;border-radius:4px;background:#0f5563;color:#fff;font-style:normal;font-weight:600;transition:background .5s,color .5s}
+  .iaw .sh{display:flex;align-items:center;justify-content:space-between;gap:14px;height:52px;padding:0 18px}
+  .iaw .lo{display:flex;align-items:center;gap:8px;font:500 18px/1 Georgia,serif;white-space:nowrap}
+  .iaw .lo svg{width:22px;flex:none}
+  .iaw .sh li{white-space:nowrap}
+  .iaw .sh ul{display:none;gap:16px;font-size:13px;color:#3d4a46}
+  .iaw .sh em{height:32px;padding:0 13px;font-size:13px}
+  .iaw .fo{position:relative;overflow:hidden;background:#dfe4ed}
+  .iaw .fo img{position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:cover;transition:opacity .7s}
+  .iaw .fo::before{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent 49.7%,#c2cad9 49.7% 50.3%,transparent 50.3%),linear-gradient(to bottom right,transparent 49.7%,#c2cad9 49.7% 50.3%,transparent 50.3%)}
+  .iaw .big{aspect-ratio:16/10}
+  .iaw .big::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,rgba(9,24,22,.74),rgba(9,24,22,.05) 78%);transition:opacity .6s}
+  .iaw .he{position:absolute;z-index:3;left:18px;top:22px;width:62%;color:#fff;transition:color .5s}
+  .iaw .he b{display:block;font-size:clamp(25px,2.5vw,34px);line-height:1.05}
+  .iaw .he span{display:block;margin-top:8px;max-width:24ch}
+  .iaw .bk{position:relative;z-index:4;display:grid;grid-template-columns:1.25fr 1fr auto;align-items:stretch;margin:-28px 14px 0;border-radius:6px;background:#fff;box-shadow:0 12px 26px -14px rgba(9,24,22,.55)}
+  .iaw .bk div{padding:9px 12px;border-right:1px solid #e3e7e4;line-height:1.35}
+  .iaw .bk small{display:block;font-size:13px;color:#61706a}
+  .iaw .bk div span{font-weight:600}
+  .iaw .bk em{margin:7px;padding:0 15px}
+  .iaw .ca{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:18px 14px 20px}
+  .iaw .ca .fo{aspect-ratio:4/3;border-radius:4px}
+  .iaw .ca b{display:block;margin-top:7px;font-size:16px;line-height:1.2}
+  .iaw .ca small{font-size:13px;color:#61706a}
+  .iaw .ph{position:absolute;z-index:6;right:-8px;bottom:-46px;width:27%;max-width:172px;border:5px solid #0c111b;border-radius:22px;background:#fff;color:var(--tx);overflow:hidden;box-shadow:0 26px 44px -18px rgba(0,0,0,.75);transition:opacity .6s,transform .7s var(--ease)}
+  .iaw .ph .lo{justify-content:space-between;gap:4px;height:32px;padding:0 8px;font-size:13px}
+  .iaw .ph .lo svg{width:13px}
+  .iaw .ph .fo{aspect-ratio:1/1}
+  .iaw .ph .fo img{object-position:72% 50%}
+  .iaw .ph .tx{padding:9px 9px 12px}
+  .iaw .ph b{display:block;font:500 15px/1.1 Georgia,serif}
+  .iaw .ph em{display:flex;margin-top:9px;height:32px;font-size:13px}
+  .iaw .no{position:absolute;z-index:7;left:10px;bottom:-26px;padding:10px 14px;border-radius:14px 14px 14px 4px;background:var(--deep);color:#fff;font-size:14px;line-height:1.4;max-width:60%;box-shadow:0 14px 26px -12px rgba(0,0,0,.6);transition:opacity .5s,transform .5s var(--ease)}
+  .iaw .no b{display:block;font-weight:600}
+  .iaw .mk[data-s="1"] .fo img,.iaw .mk[data-s="2"] .fo img,.iaw .mk[data-s="1"] .big::after,.iaw .mk[data-s="2"] .big::after{opacity:0}
+  .iaw .mk[data-s="2"] .he{color:#1f2b28}
+  .iaw .mk[data-s="1"] .st :is(.he b,.he span,.lo,.sh li,.bk small,.bk div span,.ca b,.ca small){color:transparent;background:#cfd6e2;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  .iaw .mk[data-s="1"] .st .lo svg{opacity:0}
+  .iaw .mk[data-s="1"] .st em{color:transparent;background:#b9c2d1}
+  .iaw .mk[data-s="2"] .st em,.iaw .mk[data-s="3"] .st em{background:#d5dbe4;color:#1f2b28}
+  .iaw .mk[data-s="1"] .ph,.iaw .mk[data-s="2"] .ph,.iaw .mk[data-s="3"] .ph{opacity:0;transform:translateY(34px)}
+  .iaw .mk:not([data-s="5"]) .no{opacity:0;transform:translateY(10px)}
+  .iaw .sp{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:62px}
+  .iaw .sp button{min-height:44px;padding:0 2px;border:0;border-top:3px solid rgba(255,255,255,.22);background:none;color:#b9c6dc;font-size:14px;font-weight:500;transition:color .3s,border-color .3s}
+  .iaw .sp [aria-pressed=true]{border-color:var(--sky);color:#fff}
+  .iaw .cap{margin-top:8px;min-height:3.1em;color:#dbe4f3;font-size:15px}
+  .iaw .ya{background:#8bb8ff;color:var(--ink)}
+  .iaw .ya .w{display:grid;gap:20px;align-items:center;padding-top:36px;padding-bottom:36px}
+  .iaw .ya h2{line-height:1.12}
+  .iaw .ya .bt{background:var(--ink);color:#fff}
+  .iaw .s{padding-top:clamp(68px,8vw,120px);padding-bottom:clamp(68px,8vw,120px)}
+  .iaw .hd{max-width:780px;margin-bottom:clamp(30px,4vw,54px)}
+  .iaw .hd p{margin-top:16px;font-size:18px;color:var(--mut)}
+  .iaw .two{display:grid;grid-template-columns:minmax(0,1fr);gap:36px;align-items:center}
+  .iaw .two p{margin-top:16px;color:var(--mut);font-size:17px}
+  .iaw .ck{margin-top:22px}
+  .iaw .ck li{position:relative;padding:9px 0 9px 32px}
+  .iaw .ck li::before{content:"";position:absolute;left:3px;top:14px;width:14px;height:8px;border:solid var(--blue);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
+  .iaw .soft{background:#eef3fc}
+  .iaw .cl{border-radius:18px;background:var(--ink);color:#dbe4f3;padding:20px;box-shadow:0 34px 60px -40px rgba(11,17,27,.7)}
+  .iaw .cl .ask{padding:13px 17px;border-radius:14px 14px 4px 14px;background:#2a3850;color:#fff;font-size:15px;line-height:1.45;margin:0 0 16px auto;max-width:330px}
+  .iaw .cl pre{margin:0;overflow-x:auto;font:13.5px/1.75 ui-monospace,Menlo,Consolas,monospace;color:#b9c8e2}
+  .iaw .cl pre b{color:var(--sky);font-weight:400}
+  .iaw .cl pre i{color:#ffc79f;font-style:normal}
+  .iaw .out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:16px;padding:14px;border-radius:12px;background:#fff;color:var(--tx)}
+  .iaw .out b{font-size:17px;line-height:1.2}
+  .iaw .out div{padding-top:10px;border-top:3px solid #0f5563}
+  .iaw .ch{justify-self:center;width:100%;max-width:470px;border-radius:18px;background:#fff;overflow:hidden;box-shadow:0 34px 60px -40px rgba(11,17,27,.6)}
+  .iaw .cb{padding:15px 20px;background:#0f5563;color:#fff}
+  .iaw .cb b{display:block;font:500 20px/1.2 Georgia,serif}
+  .iaw .cb span{font-size:14px;color:#d3e7ea}
+  .iaw .cm{display:grid;gap:10px;padding:20px}
+  .iaw .two .cm p{max-width:82%;margin:0;padding:11px 15px;border-radius:14px 14px 14px 4px;background:#edf1f6;color:var(--tx);font-size:15px;line-height:1.45}
+  .iaw .two .cm .me{justify-self:end;border-radius:14px 14px 4px 14px;background:#d6ebee}
+  .iaw .ci{display:flex;justify-content:space-between;align-items:center;margin:0 14px 14px;padding:6px 6px 6px 16px;border:1px solid var(--ln);border-radius:12px;font-size:15px;color:#667085}
+  .iaw .ci i{padding:9px 15px;border-radius:8px;background:#0f5563;color:#fff;font-style:normal;font-weight:600;font-size:14px}
+  .iaw .dk{background:var(--deep);color:#fff}
+  .iaw .dk .two p{color:#dfe9fb}
+  .iaw .dk .ck li::before{border-color:#fff}
+  .iaw .lp{position:relative;justify-self:center;width:min(290px,80%);border:9px solid #0c111b;border-radius:36px;background:#fff;color:var(--tx);overflow:hidden;box-shadow:0 44px 70px -34px rgba(4,12,30,.85)}
+  .iaw .lp .a{padding:18px 18px 20px}
+  .iaw .lp b{display:block;font-size:25px;line-height:1.1}
+  .iaw .lp small{display:block;margin-top:7px;font-size:14px;line-height:1.45;color:var(--mut)}
+  .iaw .lp .lo{height:46px;padding:0 18px}
+  .iaw .lp img{width:100%;height:auto;aspect-ratio:10/11;object-fit:cover}
+  .iaw .lp em{display:flex;margin-top:14px;height:46px;font-size:15px}
+  .iaw table{width:100%;border-collapse:collapse}
+  .iaw th,.iaw td{padding:18px 20px 18px 0;border-top:1px solid var(--ln);text-align:left;vertical-align:top}
+  .iaw thead th{border:0;padding-top:0;font:600 18px/1.3 Sora,sans-serif}
+  .iaw tbody th{font-weight:600}
+  .iaw td{color:var(--mut)}
+  .iaw .sv{display:grid;gap:0 6vw}
+  .iaw .sv a{display:block;padding:20px 40px 20px 0;border-top:1px solid var(--ln);text-decoration:none;position:relative}
+  .iaw .sv a::after{content:"→";position:absolute;right:4px;top:18px;font-size:22px;color:var(--blue);transition:transform .3s var(--ease)}
+  .iaw .sv a:hover::after{transform:translateX(5px)}
+  .iaw .sv a:hover h3{color:var(--deep)}
+  .iaw .sv p{margin-top:5px;color:var(--mut)}
+  .iaw .gl{display:grid;gap:30px 24px}
+  .iaw .gl a{text-decoration:none}
+  .iaw .gl img{width:100%;aspect-ratio:480/285;object-fit:cover;object-position:top;border:1px solid var(--ln);border-radius:14px;transition:transform .4s var(--ease)}
+  .iaw .gl a:hover img{transform:translateY(-4px)}
+  .iaw .gl b{display:block;margin-top:12px;font:600 17px/1.3 Sora,sans-serif}
+  .iaw .gl span{color:var(--mut);font-size:15px}
+  .iaw .op{display:grid;gap:30px}
+  .iaw .op blockquote{margin:0;padding-top:20px;border-top:3px solid var(--blue)}
+  .iaw .op p{font-size:17px}
+  .iaw .op footer{margin-top:14px;font-weight:600}
+  .iaw .op footer span{display:block;font-weight:400;color:var(--mut);font-size:15px}
+  .iaw .cer{display:grid;gap:18px;align-items:center;margin-top:56px;padding-top:32px;border-top:1px solid #cddaf0}
+  .iaw .cer p{margin-top:6px;color:var(--mut)}
+  .iaw .cer .bt{justify-self:start;background:#fff}
+  .iaw .pk{display:grid;gap:18px}
+  .iaw .pk article{padding:30px 26px;border:1px solid var(--ln);border-radius:18px;display:flex;flex-direction:column}
+  .iaw .pk strong{display:block;margin:14px 0 2px;font:600 36px/1.1 Sora,sans-serif;letter-spacing:-.03em}
+  .iaw .pk small{font-size:15px;color:var(--mut)}
+  .iaw .pk .ck{margin-bottom:24px}
+  .iaw .pk .bt{margin-top:auto}
+  .iaw .fq{display:grid;gap:28px}
+  .iaw details{border-top:1px solid #cddaf0}
+  .iaw summary{display:flex;justify-content:space-between;gap:18px;padding:18px 0;font-weight:600;font-size:17px;line-height:1.4;cursor:pointer;list-style:none}
+  .iaw summary::-webkit-details-marker{display:none}
+  .iaw summary::after{content:"+";flex:none;font:400 26px/1 Sora,sans-serif;color:var(--blue);transition:transform .3s}
+  .iaw [open]>summary::after{transform:rotate(45deg)}
+  .iaw details p{padding:0 0 22px;color:var(--mut)}
+  .iaw .ct{background:radial-gradient(700px 420px at 50% 0,#2f5191,transparent 72%),var(--ink);color:#fff;text-align:center}
+  .iaw .ct h2{max-width:18em;margin:0 auto}
+  .iaw .ct .w>p{margin:16px auto 0;color:#ccd7ea;font-size:18px}
+  .iaw form{display:grid;gap:16px;max-width:1040px;margin:36px auto 0;text-align:left}
+  .iaw label{display:grid;gap:7px;font-size:15px;color:#ccd7ea}
+  .iaw input{width:100%;min-height:54px;padding:0 16px;border:1px solid rgba(255,255,255,.32);border-radius:12px;background:rgba(255,255,255,.08);color:#fff;font:16px Inter,sans-serif}
+  .iaw input::placeholder{color:#a9b6cc}
+  .iaw input.bad{border-color:#ff9d9d}
+  .iaw #msg{text-align:center;color:#ffd0d0}
+  .iaw #msg a{color:#fff}
+  .iaw .ft{padding-top:26px;padding-bottom:34px;font-size:14px;color:var(--mut)}
+  .iaw .ft p{max-width:90ch}
+  .iaw .ft p+p{margin-top:6px}
+  @media(min-width:640px){
+    .iaw .sh ul{display:flex}
+    .iaw .no{left:-14px;top:-34px;bottom:auto;max-width:230px}
+    .iaw .ph{width:33%;bottom:-30px}
+    .iaw .sp{margin-top:46px}
+    .iaw .gl{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:699px){
+    .iaw thead{display:none}
+    .iaw tr{display:block;padding:18px 0;border-top:1px solid var(--ln)}
+    .iaw tbody th{display:block;padding:0;border:0;font:600 19px/1.3 Sora,sans-serif}
+    .iaw td{display:block;padding:8px 0 0;border:0}
+    .iaw td::before{content:attr(data-l) ": ";font-weight:600;color:var(--tx)}
+    .iaw .cta .bt{width:100%}
+  }
+  @media(min-width:900px){
+    .iaw{--gx:40px}
+    .iaw{font-size:17px}
+    .iaw .hero .w{grid-template-columns:1.05fr 1fr;gap:6vw;padding-top:76px;padding-bottom:84px}
+    .iaw .two{grid-template-columns:1fr 1.06fr;gap:7vw}
+    .iaw .two .fl{order:-1}
+    .iaw .ya .w{grid-template-columns:1fr auto;padding-top:44px;padding-bottom:44px}
+    .iaw .sv{grid-template-columns:1fr 1fr}
+    .iaw .gl,.iaw .pk,.iaw .op{grid-template-columns:repeat(3,1fr)}
+    .iaw .cer{grid-template-columns:1fr auto}
+    .iaw .fq{grid-template-columns:1fr 1.5fr;gap:7vw}
+    .iaw form{grid-template-columns:repeat(3,1fr) auto;align-items:end}
+    .iaw #msg{grid-column:span 4}
+  }
+
+  /* Ajustes sobre custom-colors.css, que usa !important en los títulos */
+  .iaw h1,.iaw h2,.iaw h3{color:inherit;margin:0;letter-spacing:-.02em!important;line-height:1.14!important}
+  .iaw h1{letter-spacing:-.03em!important;line-height:1.06!important}
+  .iaw h3{letter-spacing:-.01em!important;line-height:1.3!important}
+  .iaw.iaw section h2{font-size:clamp(28px,3.5vw,46px)!important}
+  .iaw a.pri:hover,.iaw a.pri:focus,.iaw a.gh:hover,.iaw a.gh:focus,.iaw .ya a.bt:hover,.iaw .ya a.bt:focus{color:#fff!important}
+  .iaw .dk a.li:hover,.iaw .dk a.li:focus,.iaw .pk+p a:hover{color:#2f5fa8!important}
+  .iaw .hero .w{padding-top:138px}
+  @media(min-width:900px){.iaw .hero .w{padding-top:162px}}
+  @media(min-width:992px){.iaw .hero .w{padding-top:194px}}
+</style>
